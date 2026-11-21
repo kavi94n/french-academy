@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { levels } from '../data/levels';
-import { getLesson, getLessons, totalLessonCount } from '../data/lessons';
+import { getLessonSummaries, getLessonSummary, totalLessonCount } from '../data/lesson-catalog';
 import { getOrderedLessons } from '../data/programme';
 import { useAuth } from '../hooks/useAuth';
 import { useProgress } from '../hooks/useProgress';
@@ -98,7 +98,7 @@ function Dashboard() {
       <h3 className="dashboard-subtitle">நிலை வாரியாக</h3>
       <div className="levels-grid">
         {levels.map((item) => {
-          const lessons = getLessons(item.level);
+          const lessons = getLessonSummaries(item.level);
           const done = lessons.filter((lesson) => progress[progressKey(item.level, lesson.id)]).length;
           const percent = lessons.length ? Math.round((done / lessons.length) * 100) : 0;
           return (
@@ -121,7 +121,7 @@ function Dashboard() {
           <h3 className="dashboard-subtitle">சமீபத்திய செயல்பாடு</h3>
           <ul className="recent-list">
             {recent.map((row) => {
-              const lesson = getLesson(row.level, row.lesson_id);
+              const lesson = getLessonSummary(row.level, row.lesson_id);
               return (
                 <li key={progressKey(row.level, row.lesson_id)}>
                   <Link to={`/cours/${row.level}/${row.lesson_id}`}>

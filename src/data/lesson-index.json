@@ -1,0 +1,1473 @@
+{
+  "A1": [
+    {
+      "id": 1,
+      "title": "பிரெஞ்சு எழுத்துக்கள்",
+      "french": "L'alphabet français",
+      "description": "பிரெஞ்சு எழுத்துக்கள் மற்றும் அவற்றின் உச்சரிப்பு.",
+      "cover": "🔤"
+    },
+    {
+      "id": 2,
+      "title": "வாழ்த்துகள்",
+      "french": "Les salutations",
+      "description": "Bonjour, Bonsoir, Salut, Au revoir...",
+      "cover": "👋"
+    },
+    {
+      "id": 3,
+      "title": "சுய அறிமுகம்",
+      "french": "Se présenter",
+      "description": "உங்கள் பெயர், வயது, நாடு மற்றும் தொழிலை அறிமுகப்படுத்துதல்.",
+      "cover": "🙋"
+    },
+    {
+      "id": 4,
+      "title": "எண்கள் மற்றும் தேதிகள்",
+      "french": "Les nombres et les dates",
+      "description": "எண்கள், நாட்கள், மாதங்கள் மற்றும் தேதிகள்.",
+      "cover": "🔢"
+    },
+    {
+      "id": 5,
+      "title": "தனிப்பட்ட சுட்டுப்பெயர்கள்",
+      "french": "Les pronoms personnels",
+      "description": "Je, Tu, Il, Elle, Nous, Vous, Ils, Elles.",
+      "cover": "👥"
+    },
+    {
+      "id": 6,
+      "title": "Être மற்றும் Avoir வினைச்சொற்கள்",
+      "french": "Les verbes être et avoir",
+      "description": "இரண்டு முக்கியமான பிரெஞ்சு வினைச்சொற்களைக் கற்றுக்கொள்ளுங்கள்.",
+      "cover": "⚖️"
+    },
+    {
+      "id": 7,
+      "title": "பெயர்ச்சொற்கள் மற்றும் கட்டுரைகள்",
+      "french": "Les noms et les articles",
+      "description": "Un, Une, Le, La, Les மற்றும் பெயர்ச்சொற்கள்.",
+      "cover": "📘"
+    },
+    {
+      "id": 8,
+      "title": "நிகழ்காலம்",
+      "french": "Le présent",
+      "description": "பிரெஞ்சு நிகழ்காலத்தில் வாக்கியங்களை அமைத்தல்.",
+      "cover": "🗣️"
+    },
+    {
+      "id": 9,
+      "title": "குடும்பம்",
+      "french": "La famille",
+      "description": "குடும்ப உறுப்பினர்கள் மற்றும் உடைமைச் சொற்கள் (mon, ma, mes).",
+      "cover": "👨‍👩‍👧‍👦"
+    },
+    {
+      "id": 10,
+      "title": "நிறங்களும் உடைகளும்",
+      "french": "Les couleurs et les vêtements",
+      "description": "நிறங்கள், உடைகள் மற்றும் பெயரடைகளின் இணக்கம்.",
+      "cover": "🎨"
+    },
+    {
+      "id": 11,
+      "title": "உணவு",
+      "french": "La nourriture",
+      "description": "உணவுச் சொற்கள், விருப்பங்கள் மற்றும் \"pas de\".",
+      "cover": "🍽️"
+    },
+    {
+      "id": 12,
+      "title": "நேரம் சொல்லுதல்",
+      "french": "L’heure",
+      "description": "Quelle heure est-il ? — மணி கேட்பதும் சொல்வதும்.",
+      "cover": "🕒"
+    },
+    {
+      "id": 13,
+      "title": "எதிர்மறை மற்றும் கேள்விகள்",
+      "french": "La négation et les questions",
+      "description": "ne ... pas, Est-ce que, மற்றும் கேள்விச் சொற்கள்.",
+      "cover": "❓"
+    },
+    {
+      "id": 14,
+      "title": "பிரெஞ்சு உச்சரிப்புக் குறிகள்",
+      "french": "Les accents français",
+      "description": "é, è, ê, à, ç, ë — ஒவ்வொரு குறியும் என்ன செய்கிறது?",
+      "cover": "✏️"
+    },
+    {
+      "id": 15,
+      "title": "நிச்சயமற்ற கட்டுரைகள்",
+      "french": "Les articles indéfinis : un, une, des",
+      "description": "\"ஒரு\" மற்றும் \"சில\" — un, une, des.",
+      "cover": "🎁"
+    },
+    {
+      "id": 16,
+      "title": "இணைந்த கட்டுரைகள்",
+      "french": "Les articles contractés : au, aux, du, des",
+      "description": "à + le = au, de + le = du...",
+      "cover": "🔗"
+    },
+    {
+      "id": 17,
+      "title": "ஆண்பால் மற்றும் பெண்பால்",
+      "french": "Le genre masculin et féminin",
+      "description": "பெயர்ச்சொல்லின் பாலைக் கண்டுபிடிப்பது எப்படி?",
+      "cover": "⚧️"
+    },
+    {
+      "id": 18,
+      "title": "ஒருமையும் பன்மையும்",
+      "french": "Le singulier et le pluriel",
+      "description": "பெயர்ச்சொற்களைப் பன்மையாக்குவது எப்படி?",
+      "cover": "🍎"
+    },
+    {
+      "id": 19,
+      "title": "பொதுப்பெயரும் இயற்பெயரும்",
+      "french": "Les noms communs et les noms propres",
+      "description": "பெரிய எழுத்து எப்போது? நாடு, மொழி, மக்கள்.",
+      "cover": "🏷️"
+    },
+    {
+      "id": 20,
+      "title": "பண்புப் பெயரடைகள்",
+      "french": "Les adjectifs qualificatifs",
+      "description": "விவரிக்கும் சொற்கள் — grand, petit, beau...",
+      "cover": "🌟"
+    },
+    {
+      "id": 21,
+      "title": "பெயரடை இணக்கம்",
+      "french": "L’accord des adjectifs",
+      "description": "பெயரடை பால் மற்றும் எண்ணுக்கு ஏற்ப மாறுதல்.",
+      "cover": "🔀"
+    },
+    {
+      "id": 22,
+      "title": "உடைமைப் பெயரடைகள்",
+      "french": "Les adjectifs possessifs : mon, ma, mes",
+      "description": "என், உன், அவனுடைய, நம், உங்கள், அவர்களுடைய.",
+      "cover": "🔑"
+    },
+    {
+      "id": 23,
+      "title": "சுட்டுப் பெயரடைகள்",
+      "french": "Les adjectifs démonstratifs : ce, cet, cette, ces",
+      "description": "\"இந்த / அந்த\" — ce livre, cette table.",
+      "cover": "👉"
+    },
+    {
+      "id": 24,
+      "title": "வலியுறுத்தும் சுட்டுப்பெயர்கள்",
+      "french": "Les pronoms toniques : moi, toi, lui…",
+      "description": "moi, toi, lui, elle, nous, vous, eux, elles.",
+      "cover": "🙋"
+    },
+    {
+      "id": 25,
+      "title": "எளிய கேள்விச் சுட்டுப்பெயர்கள்",
+      "french": "Les pronoms interrogatifs simples",
+      "description": "qui ? que ? quoi ? — நபர் அல்லது பொருள்.",
+      "cover": "🕵️"
+    },
+    {
+      "id": 26,
+      "title": "\"Est-ce que\" கேள்விகள்",
+      "french": "Les questions avec est-ce que",
+      "description": "எந்த வாக்கியத்தையும் கேள்வியாக்கும் எளிய வழி.",
+      "cover": "❔"
+    },
+    {
+      "id": 27,
+      "title": "கேள்விச் சொற்கள்",
+      "french": "Les mots interrogatifs : qui, quoi, où, quand, comment",
+      "description": "où, quand, comment, pourquoi, combien, quel.",
+      "cover": "🧭"
+    },
+    {
+      "id": 28,
+      "title": "இடச் சொற்கள்",
+      "french": "Les prépositions de lieu",
+      "description": "sur, sous, dans, devant, derrière, entre, à côté de, en face de.",
+      "cover": "📦"
+    },
+    {
+      "id": 29,
+      "title": "\"à\" மற்றும் \"de\"",
+      "french": "Les prépositions à et de",
+      "description": "செல்லுதல், வருதல், உடைமை மற்றும் பயன்.",
+      "cover": "↔️"
+    },
+    {
+      "id": 30,
+      "title": "எளிய அளவுச் சொற்கள்",
+      "french": "Les expressions de quantité simples",
+      "description": "un peu de, beaucoup de, un kilo de, une bouteille de...",
+      "cover": "⚖️"
+    },
+    {
+      "id": 31,
+      "title": "C’est அல்லது Il est?",
+      "french": "C’est / Il est / Elle est",
+      "description": "அறிமுகப்படுத்துதலும் விவரித்தலும்.",
+      "cover": "🪪"
+    },
+    {
+      "id": 32,
+      "title": "Il y a — உள்ளது",
+      "french": "Il y a",
+      "description": "இருப்பதைச் சொல்லுதல்: Il y a un parc.",
+      "cover": "🗺️"
+    },
+    {
+      "id": 33,
+      "title": "வாக்கிய வகைகள்",
+      "french": "Les phrases affirmatives, négatives et interrogatives",
+      "description": "ஒரே வாக்கியத்தை மூன்று வழிகளில் சொல்லுதல்.",
+      "cover": "🔄"
+    },
+    {
+      "id": 34,
+      "title": "எளிய வாக்கிய அமைப்பு",
+      "french": "La phrase simple : sujet + verbe + complément",
+      "description": "பிரெஞ்சு சொல் வரிசை தமிழிலிருந்து வேறுபட்டது!",
+      "cover": "🧱"
+    },
+    {
+      "id": 35,
+      "title": "Aller மற்றும் Venir",
+      "french": "Aller et venir",
+      "description": "போதல் மற்றும் வருதல் — இரண்டு முக்கிய ஒழுங்கற்ற வினைகள்.",
+      "cover": "🚶"
+    },
+    {
+      "id": 36,
+      "title": "Faire மற்றும் Prendre",
+      "french": "Faire et prendre",
+      "description": "செய்தல் மற்றும் எடுத்தல் — பல சொற்றொடர்களில் பயன்படும்.",
+      "cover": "🛠️"
+    },
+    {
+      "id": 37,
+      "title": "Vouloir, Pouvoir, Devoir",
+      "french": "Vouloir, pouvoir et devoir",
+      "description": "விரும்புதல், முடிதல், வேண்டியிருத்தல் + infinitif.",
+      "cover": "💪"
+    },
+    {
+      "id": 38,
+      "title": "பிரதிபலிப்பு வினைகள் — நிகழ்காலம்",
+      "french": "Les verbes pronominaux au présent",
+      "description": "se laver, s’appeler, se coucher — தன்னைத்தானே செய்யும் செயல்கள்.",
+      "cover": "🪞"
+    },
+    {
+      "id": 39,
+      "title": "ஒழுங்கான மற்றும் ஒழுங்கற்ற வினைகள்",
+      "french": "Les verbes réguliers et irréguliers courants",
+      "description": "-ER, -IR வினைகள் மற்றும் அடிக்கடி வரும் ஒழுங்கற்றவை.",
+      "cover": "🗂️"
+    },
+    {
+      "id": 40,
+      "title": "கட்டளை வடிவம்",
+      "french": "L’impératif simple",
+      "description": "Viens ! Écoutez ! Allons-y ! — கட்டளை மற்றும் அறிவுரை.",
+      "cover": "📣"
+    },
+    {
+      "id": 41,
+      "title": "விரைவு எதிர்காலம்",
+      "french": "Le futur proche",
+      "description": "aller + infinitif — \"செய்யப் போகிறேன்\".",
+      "cover": "🔜"
+    },
+    {
+      "id": 42,
+      "title": "கடந்த காலம் — அறிமுகம்",
+      "french": "Le passé composé : introduction avec avoir et être",
+      "description": "J’ai mangé, je suis allé — முடிந்த செயல்கள்.",
+      "cover": "⏪"
+    },
+    {
+      "id": 43,
+      "title": "நாட்டினமும் நாடுகளும்",
+      "french": "Nationalités et pays",
+      "description": "நாடுகள், மக்கள் மற்றும் மொழிகள்.",
+      "cover": "🌍"
+    },
+    {
+      "id": 44,
+      "title": "தேதிகள், நாட்கள், மாதங்கள்",
+      "french": "Dates, jours et mois",
+      "description": "lundi, janvier, le 15 août...",
+      "cover": "📅"
+    },
+    {
+      "id": 45,
+      "title": "மனித உடல்",
+      "french": "Corps humain",
+      "description": "உடல் உறுப்புகளின் பெயர்கள்.",
+      "cover": "🧍"
+    },
+    {
+      "id": 46,
+      "title": "உடைகள்",
+      "french": "Vêtements",
+      "description": "உடைகள், காலணிகள் மற்றும் அணிகலன்கள்.",
+      "cover": "👕"
+    },
+    {
+      "id": 47,
+      "title": "வீடும் தளவாடங்களும்",
+      "french": "Maison et meubles",
+      "description": "அறைகள் மற்றும் வீட்டுப் பொருட்கள்.",
+      "cover": "🛋️"
+    },
+    {
+      "id": 48,
+      "title": "பள்ளியும் படிப்பும்",
+      "french": "École et études",
+      "description": "வகுப்பறைப் பொருட்கள், பாடங்கள், கல்வி.",
+      "cover": "🎒"
+    },
+    {
+      "id": 49,
+      "title": "தொழில்கள்",
+      "french": "Professions",
+      "description": "வேலைகள் மற்றும் தொழில்களின் பெயர்கள்.",
+      "cover": "👩‍⚕️"
+    },
+    {
+      "id": 50,
+      "title": "போக்குவரத்து",
+      "french": "Transports",
+      "description": "வாகனங்கள் மற்றும் பயணச் சொற்கள்.",
+      "cover": "🚌"
+    },
+    {
+      "id": 51,
+      "title": "நகரமும் பொது இடங்களும்",
+      "french": "Ville et lieux publics",
+      "description": "நகரத்தில் உள்ள கட்டடங்கள் மற்றும் இடங்கள்.",
+      "cover": "🏙️"
+    },
+    {
+      "id": 52,
+      "title": "பொழுதுபோக்குகள்",
+      "french": "Loisirs",
+      "description": "விருப்பமான செயல்கள் மற்றும் விளையாட்டுகள்.",
+      "cover": "🎨"
+    },
+    {
+      "id": 53,
+      "title": "வானிலை",
+      "french": "Météo",
+      "description": "Quel temps fait-il ? — வானிலையைப் பற்றிப் பேசுதல்.",
+      "cover": "🌦️"
+    },
+    {
+      "id": 54,
+      "title": "விலங்குகள்",
+      "french": "Animaux",
+      "description": "வீட்டு விலங்குகள், பண்ணை மற்றும் காட்டு விலங்குகள்.",
+      "cover": "🐘"
+    },
+    {
+      "id": 55,
+      "title": "கடைகளும் பொருட்கள் வாங்குதலும்",
+      "french": "Courses et magasins",
+      "description": "கடைகளின் பெயர்கள் மற்றும் வாங்கும்போது பேசும் சொற்றொடர்கள்.",
+      "cover": "🛍️"
+    },
+    {
+      "id": 56,
+      "title": "அன்றாடச் செயல்கள்",
+      "french": "Activités quotidiennes",
+      "description": "ஒரு சாதாரண நாளில் நாம் செய்வது.",
+      "cover": "🗓️"
+    }
+  ],
+  "A2": [
+    {
+      "id": 1,
+      "title": "கடந்த காலம் (Passé composé)",
+      "french": "Le passé composé",
+      "description": "முடிந்த செயல்களைப் பற்றிப் பேசுதல்.",
+      "cover": "⏪"
+    },
+    {
+      "id": 2,
+      "title": "உணவகத்தில்",
+      "french": "Au restaurant",
+      "description": "உணவு ஆர்டர் செய்தல், பில் கேட்டல்.",
+      "cover": "🍴"
+    },
+    {
+      "id": 3,
+      "title": "திசைகள் கேட்டல்",
+      "french": "Demander son chemin",
+      "description": "நகரத்தில் வழி கேட்பதும் சொல்வதும்.",
+      "cover": "🧭"
+    },
+    {
+      "id": 4,
+      "title": "அன்றாட வழக்கம்",
+      "french": "La routine quotidienne",
+      "description": "Se réveiller, se lever... பிரதிபலிப்பு வினைச்சொற்கள்.",
+      "cover": "⏰"
+    },
+    {
+      "id": 5,
+      "title": "எதிர்காலத் திட்டங்கள்",
+      "french": "Le futur proche",
+      "description": "Aller + வினைச்சொல் — விரைவில் நடக்கப்போவது.",
+      "cover": "🔜"
+    },
+    {
+      "id": 6,
+      "title": "ஷாப்பிங்",
+      "french": "Faire les courses",
+      "description": "விலை கேட்டல், அளவுகள், வாங்குதல்.",
+      "cover": "🛒"
+    },
+    {
+      "id": 7,
+      "title": "மருத்துவரிடம்",
+      "french": "Chez le médecin",
+      "description": "உடல் உறுப்புகள், உடல்நலம் மற்றும் \"avoir mal à\".",
+      "cover": "🩺"
+    },
+    {
+      "id": 8,
+      "title": "வீடும் இடச்சொற்களும்",
+      "french": "Le logement et les prépositions de lieu",
+      "description": "வீட்டின் அறைகள், \"il y a\" மற்றும் sur, sous, dans...",
+      "cover": "🏠"
+    },
+    {
+      "id": 9,
+      "title": "பொருள் சுட்டுப்பெயர்கள்",
+      "french": "Les pronoms COD et COI",
+      "description": "le, la, les, lui, leur — பெயர்ச்சொல்லை மீண்டும் சொல்லாமல் இருக்க.",
+      "cover": "🎯"
+    },
+    {
+      "id": 10,
+      "title": "ஒப்பீடுகள்",
+      "french": "Le comparatif et le superlatif",
+      "description": "plus ... que, moins ... que, aussi ... que, le meilleur.",
+      "cover": "📊"
+    },
+    {
+      "id": 11,
+      "title": "பயணமும் போக்குவரத்தும்",
+      "french": "Les transports et les voyages",
+      "description": "en train, à pied, en France, au Canada...",
+      "cover": "✈️"
+    },
+    {
+      "id": 12,
+      "title": "பகுதிக் கட்டுரைகள்",
+      "french": "Les articles partitifs : du, de la, de l’, des",
+      "description": "எண்ண முடியாத அளவுகள் — \"கொஞ்சம்\".",
+      "cover": "🥖"
+    },
+    {
+      "id": 13,
+      "title": "அளவைக் குறிக்கும் சொற்கள்",
+      "french": "La quantité : beaucoup de, peu de, assez de",
+      "description": "நிறைய, கொஞ்சம், போதுமான, அதிகம்.",
+      "cover": "📏"
+    },
+    {
+      "id": 14,
+      "title": "Y மற்றும் En — அறிமுகம்",
+      "french": "Les pronoms y et en : introduction",
+      "description": "இடத்துக்கு y, அளவுக்கு en.",
+      "cover": "📍"
+    },
+    {
+      "id": 15,
+      "title": "எளிய தொடர்புச் சுட்டுப்பெயர்கள்",
+      "french": "Les pronoms relatifs simples : qui, que, où",
+      "description": "இரண்டு வாக்கியங்களை ஒன்றாக இணைத்தல்.",
+      "cover": "🔗"
+    },
+    {
+      "id": 16,
+      "title": "உடைமைச் சொற்கள் — ஆழமாக",
+      "french": "Les adjectifs possessifs approfondis",
+      "description": "son/sa/ses, leur/leurs மற்றும் பொதுவான குழப்பங்கள்.",
+      "cover": "🗝️"
+    },
+    {
+      "id": 17,
+      "title": "சுட்டுச் சொற்கள் — ஆழமாக",
+      "french": "Les adjectifs démonstratifs approfondis",
+      "description": "ce...-ci, ce...-là — அருகிலும் தொலைவிலும்.",
+      "cover": "👆"
+    },
+    {
+      "id": 18,
+      "title": "அடிக்கடி — அதிர்வெண் வினையடைகள்",
+      "french": "Les adverbes de fréquence",
+      "description": "toujours, souvent, parfois, rarement, jamais.",
+      "cover": "🔁"
+    },
+    {
+      "id": 19,
+      "title": "-ment வினையடைகள்",
+      "french": "Les adverbes de manière en -ment",
+      "description": "lent → lentement — \"எப்படி\" என்பதைக் காட்டுதல்.",
+      "cover": "🐢"
+    },
+    {
+      "id": 20,
+      "title": "நேர முன்னிடைச் சொற்கள்",
+      "french": "Les prépositions de temps",
+      "description": "à, en, pendant, depuis, il y a, dans, avant, après.",
+      "cover": "⏱️"
+    },
+    {
+      "id": 21,
+      "title": "இடமும் இயக்கமும்",
+      "french": "Les prépositions de lieu et de déplacement",
+      "description": "aller à / en / chez, venir de, partir pour...",
+      "cover": "🧳"
+    },
+    {
+      "id": 22,
+      "title": "கால அளவு",
+      "french": "Les expressions de durée",
+      "description": "pendant, depuis, en, pour, ça fait... que.",
+      "cover": "⌛"
+    },
+    {
+      "id": 23,
+      "title": "பொதுச் சுட்டுப்பெயர்கள்",
+      "french": "Les pronoms indéfinis : quelqu’un, personne, rien",
+      "description": "யாரோ, யாருமில்லை, ஏதோ, எதுவுமில்லை.",
+      "cover": "👻"
+    },
+    {
+      "id": 24,
+      "title": "எதிர்மறையின் பிற வடிவங்கள்",
+      "french": "La négation : ne… jamais, plus, rien, personne",
+      "description": "ஒருபோதும் இல்லை, இனி இல்லை, எதுவுமில்லை, யாருமில்லை.",
+      "cover": "🚫"
+    },
+    {
+      "id": 25,
+      "title": "இடமாற்றக் கேள்விகள்",
+      "french": "L’interrogation avec inversion",
+      "description": "Parlez-vous français ? — முறைசார் கேள்வி.",
+      "cover": "🎩"
+    },
+    {
+      "id": 26,
+      "title": "être உடன் participe இணக்கம்",
+      "french": "L’accord du participe passé avec être",
+      "description": "allé, allée, allés, allées — எழுவாய்க்கு ஏற்ப.",
+      "cover": "👫"
+    },
+    {
+      "id": 27,
+      "title": "avoir உடன் participe இணக்கம்",
+      "french": "L’accord du participe passé : introduction avec avoir",
+      "description": "பொதுவாக மாறாது — ஆனால் COD முன்னால் வந்தால்...",
+      "cover": "🧩"
+    },
+    {
+      "id": 28,
+      "title": "வினை + infinitif",
+      "french": "Les verbes suivis de l’infinitif",
+      "description": "aimer danser, vouloir partir, savoir nager...",
+      "cover": "➡️"
+    },
+    {
+      "id": 29,
+      "title": "à அல்லது de உடன் வரும் வினைகள்",
+      "french": "Les verbes suivis de à et de",
+      "description": "commencer à, apprendre à, décider de, essayer de...",
+      "cover": "🔀"
+    },
+    {
+      "id": 30,
+      "title": "காரணம் சொல்லுதல்",
+      "french": "Les expressions de cause simples",
+      "description": "parce que, car, à cause de, grâce à.",
+      "cover": "❓"
+    },
+    {
+      "id": 31,
+      "title": "நோக்கம் சொல்லுதல்",
+      "french": "Les expressions de but simples",
+      "description": "pour, afin de — \"... க்காக\".",
+      "cover": "🎯"
+    },
+    {
+      "id": 32,
+      "title": "ஒழுங்கற்ற வினைகள் — நிகழ்காலம்",
+      "french": "Présent des verbes irréguliers",
+      "description": "voir, savoir, connaître, dire, mettre, boire, écrire...",
+      "cover": "🧗"
+    },
+    {
+      "id": 33,
+      "title": "être உடன் கடந்த காலம்",
+      "french": "Passé composé avec être",
+      "description": "இயக்க வினைகளும் பிரதிபலிப்பு வினைகளும்.",
+      "cover": "🚪"
+    },
+    {
+      "id": 34,
+      "title": "Imparfait — அறிமுகம்",
+      "french": "Imparfait : introduction",
+      "description": "கடந்த காலப் பழக்கம், விவரணை, பின்னணி.",
+      "cover": "🎞️"
+    },
+    {
+      "id": 35,
+      "title": "Passé composé அல்லது Imparfait?",
+      "french": "Passé composé et imparfait : première distinction",
+      "description": "நிகழ்வு vs பின்னணி.",
+      "cover": "🎬"
+    },
+    {
+      "id": 36,
+      "title": "Futur simple — அறிமுகம்",
+      "french": "Futur simple : introduction",
+      "description": "je parlerai, tu finiras — எதிர்காலம்.",
+      "cover": "🔭"
+    },
+    {
+      "id": 37,
+      "title": "கட்டளை — நேர்மறையும் எதிர்மறையும்",
+      "french": "Impératif affirmatif et négatif",
+      "description": "Fais-le ! Ne le fais pas ! — சுட்டுப்பெயர்களுடன்.",
+      "cover": "🛑"
+    },
+    {
+      "id": 38,
+      "title": "பிரதிபலிப்பு வினைகள் — கடந்த காலம்",
+      "french": "Les verbes pronominaux au passé composé",
+      "description": "Je me suis levé(e) — எப்போதும் être உடன்.",
+      "cover": "🪞"
+    },
+    {
+      "id": 39,
+      "title": "மரியாதை நிபந்தனை வினை",
+      "french": "Conditionnel de politesse : je voudrais, j’aimerais",
+      "description": "மரியாதையாகக் கேட்பதும் விரும்புவதும்.",
+      "cover": "🎩"
+    },
+    {
+      "id": 40,
+      "title": "Devoir, Pouvoir, Vouloir — எல்லாக் காலங்களிலும்",
+      "french": "Les verbes devoir, pouvoir, vouloir",
+      "description": "நிகழ்காலம், கடந்த காலம், எதிர்காலம், நிபந்தனை.",
+      "cover": "🧭"
+    },
+    {
+      "id": 41,
+      "title": "வேலையும் நிறுவனமும்",
+      "french": "Travail et entreprise",
+      "description": "அலுவலகம், சக ஊழியர்கள், பணி நேரம்.",
+      "cover": "🏢"
+    },
+    {
+      "id": 42,
+      "title": "ஹோட்டலும் முன்பதிவும்",
+      "french": "Hôtel et réservation",
+      "description": "அறை முன்பதிவு, வரவேற்பில் பேசுதல்.",
+      "cover": "🏨"
+    },
+    {
+      "id": 43,
+      "title": "வங்கியும் பணமும்",
+      "french": "Banque et argent",
+      "description": "கணக்கு, அட்டை, பணம் எடுத்தல், அனுப்புதல்.",
+      "cover": "🏦"
+    },
+    {
+      "id": 44,
+      "title": "பிரெஞ்சு நிர்வாகம்",
+      "french": "Administration française",
+      "description": "ஆவணங்கள், படிவங்கள், அலுவலகங்கள்.",
+      "cover": "🗃️"
+    },
+    {
+      "id": 45,
+      "title": "தொலைபேசியும் தொடர்பும்",
+      "french": "Téléphone et communication",
+      "description": "அழைத்தல், செய்தி அனுப்புதல், தொலைபேசி உரையாடல்.",
+      "cover": "📞"
+    },
+    {
+      "id": 46,
+      "title": "தொழில்நுட்பமும் இணையமும்",
+      "french": "Technologie et Internet",
+      "description": "கணினி, இணையம், செயலிகள்.",
+      "cover": "💻"
+    },
+    {
+      "id": 47,
+      "title": "விளையாட்டுகளும் உடற்பயிற்சியும்",
+      "french": "Sports et activités physiques",
+      "description": "விளையாட்டுகள், போட்டிகள், உடல்நலம்.",
+      "cover": "⚽"
+    },
+    {
+      "id": 48,
+      "title": "உணர்ச்சிகள்",
+      "french": "Émotions et sentiments",
+      "description": "மகிழ்ச்சி, சோகம், கோபம், பயம், ஆச்சரியம்.",
+      "cover": "🥰"
+    },
+    {
+      "id": 49,
+      "title": "சமூக உறவுகள்",
+      "french": "Relations sociales",
+      "description": "நண்பர்கள், அண்டை வீட்டார், சந்திப்புகள்.",
+      "cover": "🤝"
+    },
+    {
+      "id": 50,
+      "title": "சுற்றுச்சூழல்",
+      "french": "Environnement",
+      "description": "இயற்கை, மாசு, மறுசுழற்சி.",
+      "cover": "🌱"
+    },
+    {
+      "id": 51,
+      "title": "பொதுச் சேவைகள்",
+      "french": "Services publics",
+      "description": "அஞ்சல், காவல், மருத்துவமனை, போக்குவரத்து.",
+      "cover": "🏛️"
+    },
+    {
+      "id": 52,
+      "title": "சம்பவங்களும் பிரச்சினைகளும்",
+      "french": "Incidents et problèmes",
+      "description": "தொலைத்தல், திருட்டு, விபத்து, பழுது.",
+      "cover": "⚠️"
+    },
+    {
+      "id": 53,
+      "title": "அழைப்புகளும் நிகழ்வுகளும்",
+      "french": "Invitations et événements",
+      "description": "அழைத்தல், ஏற்றல், மறுத்தல், கொண்டாட்டங்கள்.",
+      "cover": "🎉"
+    }
+  ],
+  "B1": [
+    {
+      "id": 1,
+      "title": "Imparfait vs Passé composé",
+      "french": "L’imparfait et le passé composé",
+      "description": "கடந்த காலத்தின் இரண்டு வடிவங்களை வேறுபடுத்துதல்.",
+      "cover": "⏳"
+    },
+    {
+      "id": 2,
+      "title": "கருத்துத் தெரிவித்தல்",
+      "french": "Exprimer son opinion",
+      "description": "உடன்படுதல், மறுத்தல், கருத்துச் சொல்லுதல்.",
+      "cover": "💬"
+    },
+    {
+      "id": 3,
+      "title": "எதிர்காலம் (Futur simple)",
+      "french": "Le futur simple",
+      "description": "தொலைவான எதிர்காலத் திட்டங்கள் மற்றும் கணிப்புகள்.",
+      "cover": "🔮"
+    },
+    {
+      "id": 4,
+      "title": "தொடர்புச் சுட்டுப்பெயர்கள்",
+      "french": "Les pronoms relatifs : qui, que, où, dont",
+      "description": "வாக்கியங்களை இணைத்தல்.",
+      "cover": "🔗"
+    },
+    {
+      "id": 5,
+      "title": "வேலை மற்றும் நேர்காணல்",
+      "french": "Le travail et l’entretien d’embauche",
+      "description": "பணி, நேர்காணல் மற்றும் தொழில்முறை உரையாடல்.",
+      "cover": "💼"
+    },
+    {
+      "id": 6,
+      "title": "நிபந்தனை வினை (Conditionnel)",
+      "french": "Le conditionnel présent",
+      "description": "மரியாதை, விருப்பம், அறிவுரை — je voudrais, tu devrais...",
+      "cover": "🙏"
+    },
+    {
+      "id": 7,
+      "title": "முற்றிய கடந்த காலம்",
+      "french": "Le plus-que-parfait",
+      "description": "கடந்த காலத்தில் இன்னொரு செயலுக்கு முன் நடந்தது.",
+      "cover": "⏮️"
+    },
+    {
+      "id": 8,
+      "title": "Y மற்றும் En",
+      "french": "Les pronoms y et en",
+      "description": "இடம் மற்றும் அளவைக் குறிக்கும் சிறு சுட்டுப்பெயர்கள்.",
+      "cover": "📍"
+    },
+    {
+      "id": 9,
+      "title": "உணர்வுகளை வெளிப்படுத்துதல்",
+      "french": "Exprimer ses sentiments",
+      "description": "மகிழ்ச்சி, பயம், ஏமாற்றம் — உணர்வுகளைச் சொல்லுதல்.",
+      "cover": "😊"
+    },
+    {
+      "id": 10,
+      "title": "ஊடகங்களும் செய்திகளும்",
+      "french": "Les médias et l’actualité",
+      "description": "செய்திகளைப் புரிந்துகொள்ளுதல் மற்றும் விவாதித்தல்.",
+      "cover": "📰"
+    },
+    {
+      "id": 11,
+      "title": "COD மற்றும் COI — ஆழமாக",
+      "french": "Les pronoms COD et COI approfondis",
+      "description": "கடந்த காலம், கட்டளை, infinitif உடன் சுட்டுப்பெயர்களின் இடம்.",
+      "cover": "🎯"
+    },
+    {
+      "id": 12,
+      "title": "இரட்டைச் சுட்டுப்பெயர்கள்",
+      "french": "La double pronominalisation",
+      "description": "Je te le donne. Je le lui donne. — இரண்டு சுட்டுப்பெயர்கள் ஒன்றாக.",
+      "cover": "👯"
+    },
+    {
+      "id": 13,
+      "title": "சுட்டுப் பெயர்ச்சொற்கள்",
+      "french": "Les pronoms démonstratifs",
+      "description": "celui, celle, ceux, celles — \"இது / அது / ... உடையது\".",
+      "cover": "☝️"
+    },
+    {
+      "id": 14,
+      "title": "உடைமைப் பெயர்ச்சொற்கள்",
+      "french": "Les pronoms possessifs",
+      "description": "le mien, la tienne, les nôtres — \"என்னுடையது\".",
+      "cover": "🗝️"
+    },
+    {
+      "id": 15,
+      "title": "பொதுச் சுட்டுப்பெயர்கள்",
+      "french": "Les pronoms indéfinis",
+      "description": "chacun, plusieurs, certains, quelques-uns, aucun, n’importe qui.",
+      "cover": "🌫️"
+    },
+    {
+      "id": 16,
+      "title": "கேள்விப் பெயரடைகளும் சுட்டுப்பெயர்களும்",
+      "french": "Les adjectifs et pronoms interrogatifs",
+      "description": "quel / quelle ? lequel / laquelle ? — \"எந்த? எது?\"",
+      "cover": "🤔"
+    },
+    {
+      "id": 17,
+      "title": "தொடர்பு உட்பிரிவுகள்",
+      "french": "Les propositions subordonnées relatives",
+      "description": "ce qui, ce que, ce dont — \"எது ... அது\".",
+      "cover": "🧷"
+    },
+    {
+      "id": 18,
+      "title": "Que உடன் வரும் உட்பிரிவுகள்",
+      "french": "Les propositions complétives",
+      "description": "Je pense que... / Je veux que... — indicatif அல்லது subjonctif?",
+      "cover": "📩"
+    },
+    {
+      "id": 19,
+      "title": "காரணம்",
+      "french": "La cause : parce que, puisque, comme, étant donné que",
+      "description": "காரணத்தை வெவ்வேறு நுணுக்கங்களுடன் சொல்லுதல்.",
+      "cover": "🔍"
+    },
+    {
+      "id": 20,
+      "title": "விளைவு",
+      "french": "La conséquence : donc, alors, si bien que",
+      "description": "அதனால், ஆகவே, அதன் விளைவாக.",
+      "cover": "➡️"
+    },
+    {
+      "id": 21,
+      "title": "நோக்கம்",
+      "french": "Le but : pour que, afin que, pour",
+      "description": "pour + infinitif / pour que + subjonctif.",
+      "cover": "🎯"
+    },
+    {
+      "id": 22,
+      "title": "எதிர்மறைக் கருத்து",
+      "french": "L’opposition : mais, pourtant, cependant",
+      "description": "இரண்டு எதிர்க் கருத்துகளை இணைத்தல்.",
+      "cover": "⚔️"
+    },
+    {
+      "id": 23,
+      "title": "விட்டுக்கொடுப்பு",
+      "french": "La concession : bien que, même si, malgré",
+      "description": "\"... இருந்தாலும்\" — மூன்று அமைப்புகள்.",
+      "cover": "🌂"
+    },
+    {
+      "id": 24,
+      "title": "நிபந்தனை — உண்மையானது",
+      "french": "La condition : si + présent, futur",
+      "description": "Si tu viens, on ira au cinéma.",
+      "cover": "🔮"
+    },
+    {
+      "id": 25,
+      "title": "நிபந்தனை — கற்பனையானது",
+      "french": "La condition : si + imparfait, conditionnel",
+      "description": "Si j’étais riche, je voyagerais.",
+      "cover": "💭"
+    },
+    {
+      "id": 26,
+      "title": "அறிவிப்புப் பேச்சு மற்றும் கால இணக்கம்",
+      "french": "Le discours indirect",
+      "description": "Il dit que... / Il a dit que... — காலங்கள் எப்படி மாறும்.",
+      "cover": "🗨️"
+    },
+    {
+      "id": 27,
+      "title": "செயப்பாட்டு வினை — அறிமுகம்",
+      "french": "La voix passive : introduction",
+      "description": "Le gâteau est préparé par ma mère.",
+      "cover": "🔁"
+    },
+    {
+      "id": 28,
+      "title": "Gérondif",
+      "french": "Le gérondif",
+      "description": "en + -ant — ஒரே நேரத்தில், வழிமுறை, நிபந்தனை.",
+      "cover": "🎧"
+    },
+    {
+      "id": 29,
+      "title": "நிகழ்கால வினையெச்சம்",
+      "french": "Les participes présents",
+      "description": "\"en\" இல்லாத -ant — விவரித்தல் மற்றும் காரணம்.",
+      "cover": "🏃"
+    },
+    {
+      "id": 30,
+      "title": "தர்க்க இணைப்புச் சொற்கள்",
+      "french": "Les connecteurs logiques",
+      "description": "கருத்துகளை வரிசைப்படுத்துதல், சேர்த்தல், உதாரணம் தருதல்.",
+      "cover": "🧩"
+    },
+    {
+      "id": 31,
+      "title": "வலியுறுத்தல்",
+      "french": "La mise en relief : c’est… qui / que",
+      "description": "ஒரு பகுதியை முன்னிலைப்படுத்துதல்.",
+      "cover": "🔦"
+    },
+    {
+      "id": 32,
+      "title": "கருதுகோளை வெளிப்படுத்துதல்",
+      "french": "L’expression de l’hypothèse",
+      "description": "au cas où, à condition que, en cas de, supposons que.",
+      "cover": "🎲"
+    },
+    {
+      "id": 33,
+      "title": "நிகழ்காலம் — ஆழமாக",
+      "french": "Présent approfondi",
+      "description": "எழுத்து மாற்றங்கள், -yer, -eler வினைகள், நிகழ்காலத்தின் பயன்கள்.",
+      "cover": "🔬"
+    },
+    {
+      "id": 34,
+      "title": "முன் எதிர்காலம் — அறிமுகம்",
+      "french": "Futur antérieur : introduction",
+      "description": "J’aurai fini — எதிர்காலத்தில் முடிந்திருக்கும் செயல்.",
+      "cover": "🏁"
+    },
+    {
+      "id": 35,
+      "title": "கடந்த நிபந்தனை — அறிமுகம்",
+      "french": "Conditionnel passé : introduction",
+      "description": "J’aurais aimé... — வருத்தம், நடக்காத கடந்த காலம்.",
+      "cover": "😔"
+    },
+    {
+      "id": 36,
+      "title": "Subjonctif நிகழ்காலம்",
+      "french": "Subjonctif présent",
+      "description": "உருவாக்கம் மற்றும் அடிப்படைப் பயன்கள்.",
+      "cover": "🌈"
+    },
+    {
+      "id": 37,
+      "title": "கட்டளை வடிவம் — ஆழமாக",
+      "french": "Impératif approfondi",
+      "description": "சுட்டுப்பெயர்களுடன், y / en உடன், மரியாதை மாற்றுகள்.",
+      "cover": "📣"
+    },
+    {
+      "id": 38,
+      "title": "அண்மைக் கடந்த காலம்",
+      "french": "Passé récent",
+      "description": "venir de + infinitif — \"இப்போதுதான் ... செய்தேன்\".",
+      "cover": "⏮️"
+    },
+    {
+      "id": 39,
+      "title": "தொழில்முறை உலகம்",
+      "french": "Monde professionnel",
+      "description": "நிறுவன அமைப்பு, திட்டங்கள், தொழில் வளர்ச்சி.",
+      "cover": "💼"
+    },
+    {
+      "id": 40,
+      "title": "பயிற்சியும் கல்வியும்",
+      "french": "Formation et éducation",
+      "description": "பட்டங்கள், தேர்வுகள், கல்வி முறை.",
+      "cover": "🎓"
+    },
+    {
+      "id": 41,
+      "title": "சமூகமும் கூட்டு வாழ்க்கையும்",
+      "french": "Société et vie collective",
+      "description": "குடிமக்கள், சங்கங்கள், சமூகப் பிரச்சினைகள்.",
+      "cover": "🏘️"
+    },
+    {
+      "id": 42,
+      "title": "சுற்றுச்சூழலும் சூழலியலும்",
+      "french": "Environnement et écologie",
+      "description": "காலநிலை, ஆற்றல், நிலைத்தன்மை.",
+      "cover": "🌍"
+    },
+    {
+      "id": 43,
+      "title": "சமூக ஊடகங்கள்",
+      "french": "Réseaux sociaux",
+      "description": "பதிவிடுதல், பகிர்தல், நன்மைகளும் ஆபத்துகளும்.",
+      "cover": "📱"
+    },
+    {
+      "id": 44,
+      "title": "தொழில்நுட்பமும் செயற்கை நுண்ணறிவும்",
+      "french": "Technologie et intelligence artificielle",
+      "description": "AI, ரோபோக்கள், தரவு, டிஜிட்டல் உலகம்.",
+      "cover": "🤖"
+    },
+    {
+      "id": 45,
+      "title": "பண்பாடும் மரபுகளும்",
+      "french": "Culture et traditions",
+      "description": "திருவிழாக்கள், பழக்க வழக்கங்கள், பிரெஞ்சு மற்றும் தமிழ் மரபுகள்.",
+      "cover": "🪔"
+    },
+    {
+      "id": 46,
+      "title": "பொருளாதாரமும் நுகர்வும்",
+      "french": "Économie et consommation",
+      "description": "விலைகள், வாங்கும் திறன், நுகர்வோர் உரிமைகள்.",
+      "cover": "🛒"
+    },
+    {
+      "id": 47,
+      "title": "குடியேற்றமும் ஒருங்கிணைவும்",
+      "french": "Immigration et intégration",
+      "description": "புதிய நாட்டில் வாழ்க்கை, ஆவணங்கள், ஒருங்கிணைவு.",
+      "cover": "🧳"
+    },
+    {
+      "id": 48,
+      "title": "மனித உறவுகள்",
+      "french": "Relations humaines",
+      "description": "நட்பு, காதல், குடும்ப உறவுகள், முரண்பாடுகள்.",
+      "cover": "💞"
+    },
+    {
+      "id": 49,
+      "title": "உடல்நலமும் தடுப்பும்",
+      "french": "Santé et prévention",
+      "description": "ஆரோக்கியமான வாழ்க்கை, தடுப்பூசி, மருத்துவப் பரிசோதனை.",
+      "cover": "🩺"
+    },
+    {
+      "id": 50,
+      "title": "நிகழ்வுகளும் அனுபவங்களும்",
+      "french": "Événements et expériences",
+      "description": "வாழ்க்கை நிகழ்வுகள், மறக்க முடியாத அனுபவங்களை விவரித்தல்.",
+      "cover": "🎢"
+    },
+    {
+      "id": 51,
+      "title": "பயணங்களும் கண்டுபிடிப்புகளும்",
+      "french": "Voyages et découvertes",
+      "description": "சுற்றுலா, சாகசம், புதிய பண்பாடுகளைக் கண்டறிதல்.",
+      "cover": "🗺️"
+    },
+    {
+      "id": 52,
+      "title": "நீதியும் சமூக விதிகளும்",
+      "french": "Justice et règles sociales",
+      "description": "சட்டம், உரிமைகள், கடமைகள், குற்றம்.",
+      "cover": "⚖️"
+    },
+    {
+      "id": 53,
+      "title": "பிரச்சினைகளும் தீர்வுகளும்",
+      "french": "Problèmes et solutions",
+      "description": "பிரச்சினையை விவரித்தல், தீர்வு முன்மொழிதல்.",
+      "cover": "🛠️"
+    },
+    {
+      "id": 54,
+      "title": "பொதுவான மரபுத்தொடர்கள்",
+      "french": "Expressions idiomatiques courantes",
+      "description": "அன்றாடப் பேச்சில் வரும் வேடிக்கையான தொடர்கள்.",
+      "cover": "🐸"
+    }
+  ],
+  "B2": [
+    {
+      "id": 1,
+      "title": "Subjonctif",
+      "french": "Le subjonctif présent",
+      "description": "விருப்பம், தேவை, உணர்வு ஆகியவற்றை வெளிப்படுத்துதல்.",
+      "cover": "🌈"
+    },
+    {
+      "id": 2,
+      "title": "நிபந்தனை வாக்கியங்கள்",
+      "french": "Les phrases hypothétiques avec « si »",
+      "description": "Si + imparfait, conditionnel — கற்பனைச் சூழ்நிலைகள்.",
+      "cover": "🤔"
+    },
+    {
+      "id": 3,
+      "title": "செயப்பாட்டு வினை",
+      "french": "La voix passive",
+      "description": "Être + participe passé — செயலை முன்னிலைப்படுத்துதல்.",
+      "cover": "🔁"
+    },
+    {
+      "id": 4,
+      "title": "இணைப்புச் சொற்கள்",
+      "french": "Les connecteurs logiques",
+      "description": "கட்டுரை மற்றும் விவாதங்களில் கருத்துக்களை இணைத்தல்.",
+      "cover": "🧩"
+    },
+    {
+      "id": 5,
+      "title": "அறிவிப்புப் பேச்சு",
+      "french": "Le discours indirect",
+      "description": "மற்றவர்கள் சொன்னதை அறிவித்தல்.",
+      "cover": "📢"
+    },
+    {
+      "id": 6,
+      "title": "Gérondif",
+      "french": "Le gérondif",
+      "description": "en + participe présent — ஒரே நேரத்தில் நடக்கும் செயல்கள்.",
+      "cover": "🎧"
+    },
+    {
+      "id": 7,
+      "title": "வாதக் கட்டுரை அமைத்தல்",
+      "french": "Organiser une argumentation",
+      "description": "DELF B2 கட்டுரைக்கான அமைப்பு மற்றும் சொற்கள்.",
+      "cover": "🏛️"
+    },
+    {
+      "id": 8,
+      "title": "மரபுத்தொடர்கள்",
+      "french": "Les expressions idiomatiques",
+      "description": "நேரடிப் பொருள் இல்லாத பிரபலமான பிரெஞ்சு மரபுத்தொடர்கள்.",
+      "cover": "🐰"
+    },
+    {
+      "id": 9,
+      "title": "விட்டுக்கொடுப்பு வாக்கியங்கள்",
+      "french": "Exprimer la concession",
+      "description": "bien que, malgré, même si, avoir beau.",
+      "cover": "🌂"
+    },
+    {
+      "id": 10,
+      "title": "முறைசார் கடிதம்",
+      "french": "La lettre formelle",
+      "description": "அலுவல் கடிதம் மற்றும் மின்னஞ்சல் எழுதும் முறை.",
+      "cover": "✉️"
+    },
+    {
+      "id": 11,
+      "title": "கடந்த Subjonctif",
+      "french": "Subjonctif passé",
+      "description": "que j’aie fini, qu’il soit parti — முடிந்த செயலைப் பற்றிய உணர்வு.",
+      "cover": "🕰️"
+    },
+    {
+      "id": 12,
+      "title": "Indicatif அல்லது Subjonctif?",
+      "french": "Indicatif ou subjonctif",
+      "description": "உறுதி vs அகநிலை — நுணுக்கமான தேர்வுகள்.",
+      "cover": "⚖️"
+    },
+    {
+      "id": 13,
+      "title": "கால இணக்கம்",
+      "french": "Concordance des temps",
+      "description": "முக்கிய வினையின் காலத்துக்கு ஏற்ப உட்பிரிவின் காலம்.",
+      "cover": "🔗"
+    },
+    {
+      "id": 14,
+      "title": "நிபந்தனை வினை — நிகழ் மற்றும் கடந்த",
+      "french": "Conditionnel présent et passé",
+      "description": "கற்பனை, மரியாதை, வருத்தம், உறுதிப்படுத்தப்படாத தகவல்.",
+      "cover": "🌗"
+    },
+    {
+      "id": 15,
+      "title": "Plus-que-parfait — ஆழமாக",
+      "french": "Plus-que-parfait approfondi",
+      "description": "கதை சொல்லல், வருத்தம், நிபந்தனை, அறிவிப்புப் பேச்சு.",
+      "cover": "⏳"
+    },
+    {
+      "id": 16,
+      "title": "முன் எதிர்காலம்",
+      "french": "Futur antérieur",
+      "description": "முடிந்திருக்கும் எதிர்காலச் செயல், அனுமானம்.",
+      "cover": "🏁"
+    },
+    {
+      "id": 17,
+      "title": "Passé simple",
+      "french": "Passé simple : compréhension et emploi",
+      "description": "இலக்கியம் மற்றும் வரலாற்றின் கடந்த காலம்.",
+      "cover": "📜"
+    },
+    {
+      "id": 18,
+      "title": "இரட்டைச் சுட்டுப்பெயர்கள் — ஆழமாக",
+      "french": "Double pronominalisation approfondie",
+      "description": "கடந்த காலம், infinitif, கட்டளை, y + en.",
+      "cover": "👯‍♀️"
+    },
+    {
+      "id": 19,
+      "title": "கூட்டுத் தொடர்புச் சுட்டுப்பெயர்கள்",
+      "french": "Pronoms relatifs composés : lequel, auquel, duquel",
+      "description": "முன்னிடைச் சொல் + lequel.",
+      "cover": "🧬"
+    },
+    {
+      "id": 20,
+      "title": "சிக்கலான தொடர்புச் சுட்டுப்பெயர்கள்",
+      "french": "Pronoms relatifs complexes",
+      "description": "ce à quoi, ce dont, quoi, où (நேரம்), dont (உடைமை).",
+      "cover": "🕸️"
+    },
+    {
+      "id": 21,
+      "title": "Participe présent மற்றும் வினைப் பெயரடை",
+      "french": "Participes présents et adjectifs verbaux",
+      "description": "fatiguant vs fatigant — நுணுக்கமான எழுத்து வேறுபாடுகள்.",
+      "cover": "🏷️"
+    },
+    {
+      "id": 22,
+      "title": "கடந்த infinitif",
+      "french": "Infinitif passé",
+      "description": "avoir / être + participe — \"... செய்த பிறகு\".",
+      "cover": "⏮️"
+    },
+    {
+      "id": 23,
+      "title": "பெயர்ச்சொல்லாக்கம்",
+      "french": "Nominalisation",
+      "description": "வினை / பெயரடை → பெயர்ச்சொல் — தலைப்புகள், முறைசார் எழுத்து.",
+      "cover": "🔤"
+    },
+    {
+      "id": 24,
+      "title": "வலியுறுத்தலும் அழுத்தமும்",
+      "french": "Mise en relief et emphase",
+      "description": "ce qui... c’est, dislocation, ne... que.",
+      "cover": "📢"
+    },
+    {
+      "id": 25,
+      "title": "சிக்கலான காரணமும் விளைவும்",
+      "french": "Cause et conséquence complexes",
+      "description": "faute de, sous prétexte que, d’où, au point que...",
+      "cover": "🎯"
+    },
+    {
+      "id": 26,
+      "title": "சிக்கலான நிபந்தனையும் கருதுகோளும்",
+      "french": "Condition et hypothèse complexes",
+      "description": "à moins que, pour peu que, quand bien même, sinon...",
+      "cover": "🧮"
+    },
+    {
+      "id": 27,
+      "title": "உயர்நிலை மற்றும் அன்றாட மொழி நடை",
+      "french": "Registre soutenu et registre courant",
+      "description": "familier, courant, soutenu — சூழலுக்கு ஏற்ற மொழி.",
+      "cover": "🎭"
+    },
+    {
+      "id": 28,
+      "title": "பொருள் நுணுக்கமும் சொல் துல்லியமும்",
+      "french": "Nuances de sens et précision lexicale",
+      "description": "பொதுவான சொற்களுக்குப் பதில் துல்லியமான சொற்கள்.",
+      "cover": "🎯"
+    },
+    {
+      "id": 29,
+      "title": "கடந்த காலங்களின் பொருள் நுணுக்கங்கள்",
+      "french": "Valeurs et nuances des temps du passé",
+      "description": "passé composé, imparfait, plus-que-parfait, passé simple — ஒப்பீடு.",
+      "cover": "🎞️"
+    },
+    {
+      "id": 30,
+      "title": "அரசியலும் நிறுவனங்களும்",
+      "french": "Politique et institutions",
+      "description": "பிரெஞ்சு அரசியல் அமைப்பு, தேர்தல்கள், ஜனநாயகம்.",
+      "cover": "🏛️"
+    },
+    {
+      "id": 31,
+      "title": "பொருளாதாரமும் உலகமயமாக்கலும்",
+      "french": "Économie et mondialisation",
+      "description": "உலக வர்த்தகம், பன்னாட்டு நிறுவனங்கள், நன்மை தீமைகள்.",
+      "cover": "🌐"
+    },
+    {
+      "id": 32,
+      "title": "அறிவியலும் கண்டுபிடிப்புகளும்",
+      "french": "Sciences et innovations",
+      "description": "ஆராய்ச்சி, கண்டுபிடிப்பு, அறிவியல் முன்னேற்றம்.",
+      "cover": "🔬"
+    },
+    {
+      "id": 33,
+      "title": "செயற்கை நுண்ணறிவும் டிஜிட்டல் உலகமும்",
+      "french": "Intelligence artificielle et numérique",
+      "description": "AI இன் சவால்கள், டிஜிட்டல் மாற்றம், நெறிமுறைகள்.",
+      "cover": "🤖"
+    },
+    {
+      "id": 34,
+      "title": "நெறிமுறையும் சமூகமும்",
+      "french": "Éthique et société",
+      "description": "அறம், உரிமைகள், சமூக விவாதங்கள்.",
+      "cover": "🧭"
+    },
+    {
+      "id": 35,
+      "title": "சுற்றுச்சூழல் சவால்கள்",
+      "french": "Enjeux environnementaux",
+      "description": "காலநிலை நெருக்கடி, பல்லுயிர், ஆற்றல் மாற்றம்.",
+      "cover": "🌡️"
+    },
+    {
+      "id": 36,
+      "title": "கல்வியும் சம வாய்ப்பும்",
+      "french": "Éducation et égalité des chances",
+      "description": "கல்வி அமைப்பு, சமத்துவமின்மை, சீர்திருத்தங்கள்.",
+      "cover": "🎓"
+    },
+    {
+      "id": 37,
+      "title": "சட்டமும் குடியுரிமையும்",
+      "french": "Droit et citoyenneté",
+      "description": "உரிமைகள், கடமைகள், குடிமக்கள் பங்கேற்பு.",
+      "cover": "📜"
+    },
+    {
+      "id": 38,
+      "title": "வேலையும் தொழில்முறை மாற்றங்களும்",
+      "french": "Travail et transformations professionnelles",
+      "description": "தொலைவேலை, தானியக்கம், புதிய தொழில்கள், வேலை-வாழ்க்கை சமநிலை.",
+      "cover": "🔄"
+    },
+    {
+      "id": 39,
+      "title": "ஊடகங்களும் தவறான தகவல்களும்",
+      "french": "Médias et désinformation",
+      "description": "போலிச் செய்திகள், சதிக் கோட்பாடுகள், ஊடகக் கல்வி.",
+      "cover": "🕵️"
+    },
+    {
+      "id": 40,
+      "title": "பண்பாடும் பாரம்பரியமும்",
+      "french": "Culture et patrimoine",
+      "description": "பாரம்பரியச் சின்னங்கள், அருங்காட்சியகங்கள், பண்பாட்டுப் பாதுகாப்பு.",
+      "cover": "🏰"
+    },
+    {
+      "id": 41,
+      "title": "இலக்கியமும் கலைகளும்",
+      "french": "Littérature et arts",
+      "description": "நூல்கள், கலை வடிவங்கள், விமர்சனம்.",
+      "cover": "📚"
+    },
+    {
+      "id": 42,
+      "title": "உளவியலும் நடத்தையும்",
+      "french": "Psychologie et comportement",
+      "description": "குணநலன்கள், மனநலம், நடத்தைகள்.",
+      "cover": "🧠"
+    },
+    {
+      "id": 43,
+      "title": "சர்வதேச உறவுகள்",
+      "french": "Relations internationales",
+      "description": "ராஜதந்திரம், ஒப்பந்தங்கள், உலக அமைப்புகள்.",
+      "cover": "🌏"
+    },
+    {
+      "id": 44,
+      "title": "சமூக விவாதங்கள்",
+      "french": "Débats de société",
+      "description": "விவாதத்தில் பங்கேற்றல், குறுக்கிடுதல், மறுத்தல்.",
+      "cover": "🎙️"
+    },
+    {
+      "id": 45,
+      "title": "நுணுக்கமான ஒத்த சொற்களும் எதிர்ச் சொற்களும்",
+      "french": "Synonymes et antonymes nuancés",
+      "description": "ஒரே பொருள் — வெவ்வேறு தீவிரம், நடை.",
+      "cover": "🎨"
+    },
+    {
+      "id": 46,
+      "title": "கருத்துச் சொற்கள்",
+      "french": "Vocabulaire abstrait",
+      "description": "சிந்தனை, கருத்து, மதிப்பீடுகளைக் குறிக்கும் சொற்கள்.",
+      "cover": "💭"
+    }
+  ]
+}

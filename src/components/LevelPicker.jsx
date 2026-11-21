@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LevelCard from './LevelCard';
 import { levels } from '../data/levels';
-import { getLessons } from '../data/lessons';
+import { getLessonSummaries } from '../data/lesson-catalog';
 
 // Grid of level cards + "start" button. Used on the home page and /cours.
 // `progress` (optional) is the map from useProgress().
@@ -14,7 +14,7 @@ function LevelPicker({ progress }) {
     <>
       <div className="levels-grid">
         {levels.map((item) => {
-          const lessons = getLessons(item.level);
+          const lessons = getLessonSummaries(item.level);
           const done = progress
             ? lessons.filter((lesson) => progress[`${item.level}-${lesson.id}`]).length
             : null;

@@ -1,30 +1,66 @@
-import { useState } from 'react';
+import { Component, Suspense, use, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import LessonVisual from '../components/LessonVisual';
 import Quiz from '../components/Quiz';
 import SpeakButton from '../components/SpeakButton';
-import { getLesson } from '../data/lessons';
+import { loadLevelLessons } from '../data/content-loader';
+import { getLessonSummary } from '../data/lesson-catalog';
 import { findTopic, getOrderedLessons } from '../data/programme';
-import { getLessonVisuals } from '../data/visuals';
 import { useAuth } from '../hooks/useAuth';
 import { saveLessonResult } from '../lib/progress';
 import NotFound from './NotFound';
 
 function Lesson() {
   const { niveau, lessonId } = useParams();
-  const lesson = getLesson(niveau, lessonId);
+  // The light index tells at once whether the lesson exists; its full content is loaded per level.
+  const summary = getLessonSummary(niveau, lessonId);
 
+  if (!summary) return <NotFound />;
+
+  // key resets quiz + save-message state (and a failed load) when moving to another lesson
+  return (
+    <LessonLoadBoundary key={`${niveau}-${summary.id}`}>
+      <Suspense fallback={<p className="page-loading">ஏற்றுகிறது...</p>}>
+        <LessonContent niveau={niveau} lessonId={summary.id} />
+      </Suspense>
+    </LessonLoadBoundary>
+  );
+}
+
+// Reads the level's content (src/data/levels/<level>.js), downloaded only when a lesson is opened.
+function LessonContent({ niveau, lessonId }) {
+  const lessons = use(loadLevelLessons(niveau));
+  const lesson = lessons.find((item) => item.id === lessonId);
   if (!lesson) return <NotFound />;
+  return <LessonView niveau={niveau} lesson={lesson} />;
+}
 
-  // key resets quiz + save-message state when moving to another lesson
-  return <LessonView key={`${niveau}-${lesson.id}`} niveau={niveau} lesson={lesson} />;
+// Shown when the level's content cannot be downloaded (e.g. the connection dropped).
+class LessonLoadBoundary extends Component {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <section className="lesson-page section">
+        <p className="hint error">பாடத்தை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.</p>
+        <button type="button" className="primary-button" onClick={() => this.setState({ failed: false })}>
+          மீண்டும் முயலுங்கள்
+        </button>
+      </section>
+    );
+  }
 }
 
 function LessonView({ niveau, lesson }) {
   const { user } = useAuth();
   const [saveMessage, setSaveMessage] = useState('');
 
-  const { cover, visuals } = getLessonVisuals(niveau, lesson.id);
+  const { cover, visuals } = lesson; // resolved by buildLevel (src/data/level-data.js)
   const found = findTopic(niveau, lesson.id);
   const hasPictureVocab = lesson.vocabulary.some((item) => item.emoji);
   const lessons = getOrderedLessons(niveau);

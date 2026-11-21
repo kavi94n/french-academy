@@ -46,7 +46,7 @@ try {
         if (new Set(q.options).size !== q.options.length) warn(`${key}: quiz ${index + 1} duplicate options`);
       });
 
-      const { cover, visuals } = getLessonVisuals(level, lesson.id);
+      const { cover, visuals } = getLessonVisuals(level, lesson);
       if (!cover || cover === '📖') warn(`${key}: no cover picture`);
       for (const visual of visuals) {
         if (!VISUAL_TYPES.includes(visual.type)) warn(`${key}: unknown visual type "${visual.type}"`);
@@ -65,6 +65,14 @@ try {
   }
 
   if (missingTopics) console.log(`Programme references ${missingTopics} lesson ids that have no content yet (shown as "coming soon").`);
+
+  // The light index used by the app (src/data/lesson-index.json) must match the content.
+  const { renderLessonIndex } = await import('./build-lesson-index.mjs');
+  const { readFileSync } = await import('node:fs');
+  const indexFile = new URL('../src/data/lesson-index.json', import.meta.url);
+  if (readFileSync(indexFile, 'utf8') !== (await renderLessonIndex(server))) {
+    warn('src/data/lesson-index.json is out of date: run "npm run build:index"');
+  }
 } finally {
   await server.close();
 }

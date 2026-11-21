@@ -4,7 +4,7 @@
 // the topic; several topics may share a lesson. Lesson ids never change once published
 // because saved progress refers to them.
 
-import { getLessons } from './lessons';
+import { getLessonSummaries } from './lesson-catalog';
 
 const S = (key, title, ta, topics) => ({ key, title, ta, topics });
 const T = (n, fr, lessons) => ({ n, fr, lessons });
@@ -294,9 +294,10 @@ export const programme = {
   }
 };
 
-// Lesson objects of a level in programme order (used for prev/next and "next lesson").
+// Lesson summaries (id, title, french, description, cover) of a level in programme order
+// (used for prev/next and "next lesson"). Full content: content-loader.js.
 export function getOrderedLessons(level) {
-  const lessons = getLessons(level);
+  const lessons = getLessonSummaries(level);
   const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
   return getOrderedLessonIds(level, [...byId.keys()]).map((id) => byId.get(id));
 }

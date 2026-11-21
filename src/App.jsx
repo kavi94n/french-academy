@@ -1,19 +1,22 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollManager from './components/ScrollManager';
-import CourseDetail from './pages/CourseDetail';
-import Courses from './pages/Courses';
-import Dashboard from './pages/Dashboard';
-import ForgotPassword from './pages/ForgotPassword';
 import Home from './pages/Home';
-import Lesson from './pages/Lesson';
-import Login from './pages/Login';
-import NotFound from './pages/NotFound';
-import ResetPassword from './pages/ResetPassword';
-import Signup from './pages/Signup';
-import Tutor from './pages/Tutor';
+
+// Pages loaded on demand (each one is a separate file in the build); the home page stays immediate.
+const CourseDetail = lazy(() => import('./pages/CourseDetail'));
+const Courses = lazy(() => import('./pages/Courses'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const Lesson = lazy(() => import('./pages/Lesson'));
+const Login = lazy(() => import('./pages/Login'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
+const Signup = lazy(() => import('./pages/Signup'));
+const Tutor = lazy(() => import('./pages/Tutor'));
 import './App.css';
 
 function App() {
@@ -23,6 +26,7 @@ function App() {
       <Header />
 
       <main className="main-content">
+        <Suspense fallback={<p className="page-loading">ஏற்றுகிறது...</p>}>
         <Routes>
           <Route path="/" element={<Home />} />
 
@@ -57,6 +61,7 @@ function App() {
 
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </main>
 
       <Footer />

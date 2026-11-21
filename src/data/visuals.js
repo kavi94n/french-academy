@@ -11,7 +11,6 @@
 //   positions { title, items: [{ pos, fr, ta }] }                ball-and-box diagrams (sur, sous, dans...)
 //   letter    { title, lines: [{ label, fr }] }                  annotated letter layout
 
-import { getLesson } from './lessons';
 
 export const lessonVisuals = {
   // ---------------- A1 ----------------
@@ -980,10 +979,10 @@ export const lessonVisuals = {
 };
 
 // Programme lessons (src/data/content/) carry their own `cover` and `visuals`;
-// the original 44 lessons use the map above.
-export function getLessonVisuals(level, lessonId) {
-  const mapped = lessonVisuals[`${level}-${lessonId}`];
+// the original 44 lessons use the map above. `lesson` is the lesson object itself, so this file
+// does not import the lesson data (which would pull every level into the same bundle).
+export function getLessonVisuals(level, lesson) {
+  const mapped = lesson ? lessonVisuals[`${level}-${lesson.id}`] : undefined;
   if (mapped) return mapped;
-  const lesson = getLesson(level, lessonId);
   return { cover: lesson?.cover ?? '📖', visuals: lesson?.visuals ?? [] };
 }

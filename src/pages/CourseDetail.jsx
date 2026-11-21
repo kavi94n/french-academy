@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getLevel } from '../data/levels';
-import { getLesson, getLessons } from '../data/lessons';
+import { getLessonSummaries, getLessonSummary } from '../data/lesson-catalog';
 import { getProgramme, referencedLessonIds } from '../data/programme';
-import { getLessonVisuals } from '../data/visuals';
 import { useAuth } from '../hooks/useAuth';
 import { useProgress } from '../hooks/useProgress';
 import { progressKey } from '../lib/progress';
@@ -12,7 +11,7 @@ import NotFound from './NotFound';
 const SECTION_ICONS = { grammaire: '📐', conjugaison: '🔄', vocabulaire: '🗂️', extra: '➕' };
 
 function TopicCard({ level, topic, sectionTitle, progress }) {
-  const lessons = topic.lessons.map((id) => getLesson(level, id)).filter(Boolean);
+  const lessons = topic.lessons.map((id) => getLessonSummary(level, id)).filter(Boolean);
 
   if (lessons.length === 0) {
     return (
@@ -35,7 +34,7 @@ function TopicCard({ level, topic, sectionTitle, progress }) {
     <div className={`lesson-card topic-card ${allDone ? 'completed' : ''}`}>
       <Link to={`/cours/${level}/${main.id}`} className="topic-card-link">
         <span className="lesson-card-cover" aria-hidden="true">
-          {getLessonVisuals(level, main.id).cover}
+          {main.cover}
         </span>
         <span className="lesson-number">
           {sectionTitle} · {topic.n}
@@ -74,7 +73,7 @@ function CourseDetail() {
 
   if (!level || !programme) return <NotFound />;
 
-  const lessons = getLessons(level.level);
+  const lessons = getLessonSummaries(level.level);
   const doneCount = lessons.filter((lesson) => progress[progressKey(level.level, lesson.id)]).length;
   const percent = lessons.length ? Math.round((doneCount / lessons.length) * 100) : 0;
 

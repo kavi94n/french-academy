@@ -10,6 +10,7 @@
     "build:test": "vite build --mode test",
     "lint": "eslint .",
     "check:content": "node scripts/check-content.mjs",
+    "build:index": "node scripts/build-lesson-index.mjs",
     "test:security": "node --test scripts/test-hardening.mjs",
     "test:db": "node --test scripts/test-db.mjs",
     "preview": "vite preview"
