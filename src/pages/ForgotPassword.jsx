@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import supabase from '../supabase';
+import { translateAuthError } from '../lib/auth-errors';
 
 function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -21,7 +22,7 @@ function ForgotPassword() {
     setIsError(Boolean(error));
     setMessage(
       error
-        ? error.message
+        ? translateAuthError(error)
         : 'கடவுச்சொல்லை மாற்றுவதற்கான இணைப்பு உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்டது.'
     );
   }

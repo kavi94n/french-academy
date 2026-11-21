@@ -14,6 +14,7 @@ const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const Lesson = lazy(() => import('./pages/Lesson'));
 const Login = lazy(() => import('./pages/Login'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Profile = lazy(() => import('./pages/Profile'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const Signup = lazy(() => import('./pages/Signup'));
 const Tutor = lazy(() => import('./pages/Tutor'));
@@ -55,6 +56,15 @@ function App() {
             element={
               <ProtectedRoute>
                 <Tutor />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/profil"
+            element={
+              <ProtectedRoute>
+                <Profile />
               </ProtectedRoute>
             }
           />

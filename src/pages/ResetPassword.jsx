@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import supabase from '../supabase';
 import { useAuth } from '../hooks/useAuth';
+import { translateAuthError } from '../lib/auth-errors';
 
 // Landing page for the password-reset email link. Supabase signs the user in
 // from the link, so we only need to set the new password.
@@ -38,7 +39,7 @@ function ResetPassword() {
     const { error } = await supabase.auth.updateUser({ password });
     setLoading(false);
     if (error) {
-      setMessage(error.message);
+      setMessage(translateAuthError(error));
       return;
     }
     navigate('/tableau-de-bord', { replace: true });
@@ -74,7 +75,7 @@ function ResetPassword() {
         </button>
       </form>
 
-      {message && <p className="auth-message error">{message}</p>}
+      {message && <p className="auth-message error" role="alert">{message}</p>}
     </section>
   );
 }

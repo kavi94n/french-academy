@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import supabase from '../supabase';
 import { useAuth } from '../hooks/useAuth';
+import { translateAuthError } from '../lib/auth-errors';
 
 function Signup() {
   const navigate = useNavigate();
@@ -45,8 +46,9 @@ function Signup() {
         data: {
           full_name: fullName.trim(),
           gender,
-          date_of_birth: dateOfBirth,
-          phone: phone.trim()
+          // Optional (data minimisation): left empty, they become NULL in profiles.
+          date_of_birth: dateOfBirth || null,
+          phone: phone.trim() || null
         }
       }
     });
@@ -55,7 +57,7 @@ function Signup() {
 
     if (error) {
       setIsError(true);
-      setMessage(error.message);
+      setMessage(translateAuthError(error));
       return;
     }
 
@@ -93,6 +95,7 @@ function Signup() {
           autoComplete="name"
           placeholder="உங்கள் முழுப் பெயர்"
           value={fullName}
+          maxLength={100}
           onChange={(event) => setFullName(event.target.value)}
           required
         />
@@ -101,9 +104,9 @@ function Signup() {
           className="auth-input"
           value={gender}
           onChange={(event) => setGender(event.target.value)}
-          required
+          aria-label="பாலினம் (விருப்பத்தேர்வு)"
         >
-          <option value="">பாலினத்தைத் தேர்வு செய்யுங்கள்</option>
+          <option value="">பாலினம் (விருப்பத்தேர்வு)</option>
           <option value="male">ஆண்</option>
           <option value="female">பெண்</option>
           <option value="other">மற்றவை</option>
@@ -111,27 +114,32 @@ function Signup() {
         </select>
 
         <label className="auth-label" htmlFor="dob">
-          பிறந்த தேதி
+          பிறந்த தேதி (விருப்பத்தேர்வு)
         </label>
         <input
           id="dob"
           className="auth-input"
           type="date"
           value={dateOfBirth}
+          min="1900-01-01"
           max={new Date().toISOString().slice(0, 10)}
           onChange={(event) => setDateOfBirth(event.target.value)}
-          required
         />
 
         <input
           className="auth-input"
           type="tel"
           autoComplete="tel"
-          placeholder="தொலைபேசி எண்"
+          placeholder="தொலைபேசி எண் (விருப்பத்தேர்வு)"
           value={phone}
+          maxLength={30}
           onChange={(event) => setPhone(event.target.value)}
-          required
         />
+
+        <p className="hint">
+          பெயர், மின்னஞ்சல், கடவுச்சொல் மட்டுமே கட்டாயம். மற்ற தகவல்கள் விருப்பத்தேர்வு; அவற்றை எப்போது
+          வேண்டுமானாலும் உங்கள் சுயவிவரத்தில் மாற்றலாம் அல்லது நீக்கலாம்.
+        </p>
 
         <input
           className="auth-input"

@@ -34,6 +34,9 @@ const HARDENING = process.env.TEST_HARDENING_FILE
 const GRANTS = process.env.TEST_GRANTS_FILE
   ? readFileSync(process.env.TEST_GRANTS_FILE, 'utf8')
   : migration('20261123000000_api_grants.sql');
+// Migrations suivantes, appliquées dans l'ordre après les droits (sauf withLater: false).
+const LATER_NAMES = ['20261124000000_delete_account.sql'];
+const LATER = LATER_NAMES.map(migration);
 
 const A = '11111111-1111-4111-8111-111111111111';
 const B = '22222222-2222-4222-8222-222222222222';
@@ -72,13 +75,14 @@ const LEGACY_DEFAULTS = `
   alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 `;
 
-async function freshDatabase({ withInit = true, withHardening = true, withGrants = true, defaults = 'supabase' } = {}) {
+async function freshDatabase({ withInit = true, withHardening = true, withGrants = true, withLater = withGrants, defaults = 'supabase' } = {}) {
   const db = new PGlite();
   await db.exec(SUPABASE_SHIM);
   await db.exec(defaults === 'legacy' ? LEGACY_DEFAULTS : SUPABASE_DEFAULTS);
   if (withInit) await db.exec(INIT);
   if (withHardening) await db.exec(HARDENING);
   if (withGrants) await db.exec(GRANTS);
+  if (withLater) for (const sql of LATER) await db.exec(sql);
   return db;
 }
 
@@ -167,8 +171,9 @@ describe('migrations exécutées dans PostgreSQL', () => {
       where n.nspname = 'public' order by 1`);
     const byName = Object.fromEntries(rows.map((r) => [r.proname, r]));
     assert.deepEqual(Object.keys(byName),
-      ['handle_new_user', 'increment_tutor_usage', 'save_lesson_result', 'touch_updated_at']);
-    for (const name of ['handle_new_user', 'increment_tutor_usage', 'save_lesson_result']) {
+      ['delete_my_account', 'handle_new_user', 'increment_tutor_usage', 'save_lesson_result', 'touch_updated_at']);
+    assert.deepEqual([byName.delete_my_account.anon, byName.delete_my_account.authenticated], [false, true]);
+    for (const name of ['delete_my_account', 'handle_new_user', 'increment_tutor_usage', 'save_lesson_result']) {
       assert.equal(byName[name].prosecdef, true, name);
     }
     for (const row of rows) assert.equal(row.config, '{"search_path=\\"\\""}', row.proname);
@@ -670,6 +675,105 @@ describe('droits de lecture de l’API (20261123000000_api_grants.sql)', () => {
     const db = await freshDatabase({ withGrants: false });
     try {
       await assert.rejects(db.exec(SCRIPT), /ÉCHEC G01/);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe('suppression du compte (20261124000000_delete_account.sql)', () => {
+  const counts = async (db, id) => (await db.query(`
+    select (select count(*)::int from auth.users where id = $1) as users,
+           (select count(*)::int from public.profiles where id = $1) as profiles,
+           (select count(*)::int from public.lesson_progress where user_id = $1) as progress,
+           (select count(*)::int from public.tutor_usage where user_id = $1) as usage`, [id])).rows[0];
+
+  test('l’élève supprime son compte : toutes ses données disparaissent, celles des autres restent', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, { full_name: 'Élève A', phone: '0600000000' });
+      await signup(db, B, { full_name: 'Élève B' });
+      for (const sub of [A, B]) {
+        await as(db, student(sub), (q) => save(q, 'A1', 1, 2, 3), { commit: true });
+        await as(db, student(sub), (q) => q('select public.increment_tutor_usage()'), { commit: true });
+      }
+      await as(db, student(A), (q) => q('select public.delete_my_account()'), { commit: true });
+      assert.deepEqual(await counts(db, A), { users: 0, profiles: 0, progress: 0, usage: 0 });
+      assert.deepEqual(await counts(db, B), { users: 1, profiles: 1, progress: 1, usage: 1 });
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('visiteur (anon) : exécution refusée ; appel sans identité : refusé (28000)', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await expectError(as(db, anon, (q) => q('select public.delete_my_account()')), '42501');
+      await expectError(as(db, { role: 'authenticated' }, (q) => q('select public.delete_my_account()')), '28000');
+      assert.equal((await counts(db, A)).users, 1);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('aucun moyen de viser un autre compte : la fonction n’a pas de paramètre', async () => {
+    const db = await freshDatabase();
+    try {
+      const { rows } = await db.query(`
+        select pronargs, prosecdef, proconfig,
+               has_function_privilege('anon', p.oid, 'execute') as anon_exec,
+               has_function_privilege('authenticated', p.oid, 'execute') as auth_exec
+        from pg_proc p where proname = 'delete_my_account'`);
+      assert.deepEqual(rows, [{ pronargs: 0, prosecdef: true, proconfig: ['search_path=""'], anon_exec: false, auth_exec: true }]);
+      await expectError(as(db, student(A), (q) => q('select public.delete_my_account($1)', [B])), '42883');
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('la migration est réexécutable', async () => {
+    const db = await freshDatabase();
+    try {
+      await db.exec(LATER[0]);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe('inscription minimale (champs facultatifs envoyés à null par Signup.jsx)', () => {
+  test('date de naissance, téléphone et genre absents ou null : profil créé avec NULL', async () => {
+    const db = await freshDatabase();
+    try {
+      assert.deepEqual(await signup(db, A, { full_name: 'Kavi', gender: '', date_of_birth: null, phone: null }),
+        { full_name: 'Kavi', gender: null, date_of_birth: null, phone: null, current_level: 'A1' });
+      assert.deepEqual(await signup(db, B, { full_name: 'Mani' }),
+        { full_name: 'Mani', gender: null, date_of_birth: null, phone: null, current_level: 'A1' });
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe('script de vérification destiné à TEST (supabase/verification/tests-suppression-compte.sql)', () => {
+  const SCRIPT = readFileSync(new URL('../supabase/verification/tests-suppression-compte.sql', import.meta.url), 'utf8');
+
+  test('réussit et ne laisse aucune donnée (ROLLBACK)', async () => {
+    const db = await freshDatabase();
+    try {
+      const results = await db.exec(SCRIPT);
+      assert.ok(results.some((r) => r.rows?.[0]?.resultat === 'TOUS LES TESTS DE SUPPRESSION RÉUSSIS'));
+      assert.equal((await db.query('select count(*)::int as n from auth.users')).rows[0].n, 0);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('échoue sans la migration de suppression', async () => {
+    const db = await freshDatabase({ withLater: false });
+    try {
+      await assert.rejects(db.exec(SCRIPT), /delete_my_account/);
     } finally {
       await db.close();
     }

@@ -1833,3 +1833,125 @@ a.lesson-card {
     padding: 14px;
   }
 }
+/* =========================
+   14. MENU MOBILE, PROFIL
+========================= */
+
+.menu-toggle {
+  display: none;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.header-user-name {
+  color: var(--text);
+}
+
+.header-user-name:hover,
+.header-user-name.active {
+  color: var(--primary);
+}
+
+@media (max-width: 650px) {
+  .header {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  /* Menu replié par défaut ; ouvert, il prend toute la largeur sous le logo. */
+  .navigation {
+    display: none;
+  }
+
+  .header.menu-open .navigation {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    order: 3;
+    width: 100%;
+  }
+
+  .header.menu-open .navigation a {
+    padding: 14px 4px;
+    font-size: 16px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  /* Le nom est masqué, l'icône reste un lien vers le profil. */
+  .header-user-name {
+    display: inline-flex;
+    max-width: none;
+  }
+
+  .header-user-name span {
+    display: none;
+  }
+}
+
+.profile-page {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.profile-page .lesson-block {
+  margin-bottom: 24px;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-form .primary-button {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.danger-zone {
+  border: 1px solid #fecaca;
+}
+
+.danger-zone h2 {
+  color: #b91c1c;
+}
+
+.danger-button {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.danger-button:hover {
+  background: #b91c1c;
+}
+
+.danger-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

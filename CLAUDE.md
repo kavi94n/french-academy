@@ -35,7 +35,10 @@ Run these from `french-academy/`:
 **Frontend (`src/`)**
 - `main.jsx` nests the providers as `BrowserRouter` → `AuthProvider` → `App`. `App.jsx` is only the layout and route table.
 - Auth state comes from `useAuth()` (`hooks/useAuth.js`). The context object is in `context/auth-context.js` and the provider in `context/AuthProvider.jsx`. They are split this way to satisfy `react-refresh/only-export-components`. The provider exposes `user`, `profile` (a row from `public.profiles`), `displayName`, `loading`, `updateProfile`, and `signOut`.
-- `ProtectedRoute` guards `/tableau-de-bord` and `/tuteur`. It redirects to `/connexion` with `state.from`, and `Login` sends the user back there afterwards.
+- `ProtectedRoute` guards `/tableau-de-bord`, `/tuteur` and `/profil`.
+- **Errors shown to students are always Tamil:** Supabase Auth errors go through `translateAuthError()` (`lib/auth-errors.js`, by `error.code` then message, with a generic Tamil fallback), database errors through `translateDbError()` (`lib/account.js`). Never display `error.message` directly.
+- **Account and GDPR (`pages/Profile.jsx`, `lib/account.js`):** profile editing validated with the same bounds as the DB constraints (`validateProfile`), JSON export of all the student's data (art. 20), and account deletion (art. 17) through the `delete_my_account()` RPC after the password is re-entered. At signup only name, email and password are required; gender, date of birth and phone are optional and sent as `null`.
+- The Header has a mobile menu (`.menu-toggle`, `aria-expanded`) below 650px; the student's name links to `/profil`. It redirects to `/connexion` with `state.from`, and `Login` sends the user back there afterwards.
 - `ScrollManager` handles `#hash` scrolling and scroll-to-top, because React Router does neither.
 - **The course follows the official programme** in `data/programme.js`. Each level (A1–B2) has three sections, `grammaire`, `conjugaison` and `vocabulaire`, and their topics keep the programme's numbering. Each topic lists the lesson ids that teach it; several topics can share a lesson. The level page (`pages/CourseDetail.jsx`) is drawn from this file. Lesson prev/next and the dashboard's "next lesson" both follow programme order, via `getOrderedLessons()`. A lesson the programme doesn't reference is shown under "Compléments".
 - **Course content is static data**, not stored in the database. Each lesson has these fields:
@@ -60,6 +63,8 @@ Run these from `french-academy/`:
 
 **Backend (`supabase/`)**
 - `migrations/` holds the schema, RLS policies, and triggers. `handle_new_user` copies signup metadata (`full_name`, `gender`, `date_of_birth`, `phone`) from `auth.users.raw_user_meta_data` into `profiles`. All tables use RLS that limits each user to their own rows. `tutor_usage` can only be written through the `increment_tutor_usage()` RPC, which is `security definer`.
+- **New Supabase projects grant nothing by default** (tables: only `Dxtm` to `anon`/`authenticated`; functions: no `EXECUTE`). Every new table or RPC needs explicit `grant`s in its migration, and `scripts/test-db.mjs` (which reproduces those defaults) must cover them; add each new migration to `LATER_NAMES` there.
+- `supabase/verification/*.sql` are single-transaction scripts ending in `ROLLBACK`, run on the TEST project with `npx supabase db query --linked -f <file>` and also locally by `test:db`.
 - `functions/ai-tutor/index.ts` is a Deno edge function that works like this:
   - It authenticates the caller's JWT and enforces the `TUTOR_DAILY_LIMIT` cap through the RPC.
   - It calls Claude (`claude-opus-5-5`, `effort: low`, with server-side refusal fallbacks enabled).

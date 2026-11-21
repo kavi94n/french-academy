@@ -1,0 +1,116 @@
+import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Route, Routes } from 'react-router-dom';
+import { renderWithProviders, signedIn } from '../test/render';
+
+const account = vi.hoisted(() => ({ deleteMyAccount: vi.fn(), exportMyData: vi.fn() }));
+vi.mock('../lib/account', async (importOriginal) => ({ ...(await importOriginal()), ...account }));
+vi.mock('../supabase', () => ({ default: {} }));
+
+const { default: Profile } = await import('./Profile');
+
+function page(auth) {
+  return renderWithProviders(
+    <Routes>
+      <Route path="/profil" element={<Profile />} />
+      <Route path="/" element={<p>accueil</p>} />
+    </Routes>,
+    { auth, route: '/profil' }
+  );
+}
+
+beforeEach(() => {
+  account.deleteMyAccount.mockReset();
+  account.exportMyData.mockReset();
+});
+
+describe('profil', () => {
+  it('pré-remplit le formulaire et enregistre les changements normalisés', async () => {
+    const user = userEvent.setup();
+    const updateProfile = vi.fn().mockResolvedValue({ error: null });
+    page(signedIn({ updateProfile, profile: { id: 'x', full_name: 'Kavi', current_level: 'A2', phone: '0600' } }));
+
+    expect(screen.getByLabelText('முழுப் பெயர்')).toHaveValue('Kavi');
+    expect(screen.getByLabelText('என் நிலை')).toHaveValue('A2');
+    await user.selectOptions(screen.getByLabelText('என் நிலை'), 'B1');
+    await user.clear(screen.getByLabelText(/தொலைபேசி/));
+    await user.click(screen.getByRole('button', { name: 'சேமி' }));
+
+    expect(updateProfile).toHaveBeenCalledWith({
+      full_name: 'Kavi', gender: null, date_of_birth: null, phone: null, current_level: 'B1'
+    });
+    expect(await screen.findByText('உங்கள் சுயவிவரம் சேமிக்கப்பட்டது.')).toBeInTheDocument();
+  });
+
+  it('valeur invalide : message tamoul, rien n’est envoyé', async () => {
+    const user = userEvent.setup();
+    const updateProfile = vi.fn();
+    page(signedIn({ updateProfile }));
+    await user.type(screen.getByLabelText(/தொலைபேசி/), 'abc');
+    await user.click(screen.getByRole('button', { name: 'சேமி' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('தொலைபேசி');
+    expect(updateProfile).not.toHaveBeenCalled();
+  });
+
+  it('erreur de la base : message tamoul, sans détail technique', async () => {
+    const user = userEvent.setup();
+    const updateProfile = vi.fn().mockResolvedValue({ error: { code: '23514', message: 'violates check constraint' } });
+    page(signedIn({ updateProfile }));
+    await user.click(screen.getByRole('button', { name: 'சேமி' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('உள்ளிட்ட தகவல் செல்லாது.');
+  });
+});
+
+describe('suppression du compte', () => {
+  async function openDelete(user) {
+    await user.click(screen.getByRole('button', { name: 'என் கணக்கை நீக்கு' }));
+    await user.type(screen.getByLabelText('உங்கள் கடவுச்சொல்'), 'mot-de-passe');
+  }
+
+  it('exige le mot de confirmation', async () => {
+    const user = userEvent.setup();
+    page(signedIn());
+    await openDelete(user);
+    await user.type(screen.getByLabelText(/உறுதிப்படுத்த/), 'oui');
+    await user.click(screen.getByRole('button', { name: 'நிரந்தரமாக நீக்கு' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('நீக்கு');
+    expect(account.deleteMyAccount).not.toHaveBeenCalled();
+  });
+
+  it('mot de passe faux : erreur traduite, l’élève reste sur la page', async () => {
+    const user = userEvent.setup();
+    account.deleteMyAccount.mockResolvedValue({ error: { code: 'invalid_credentials' }, step: 'password' });
+    page(signedIn());
+    await openDelete(user);
+    await user.type(screen.getByLabelText(/உறுதிப்படுத்த/), 'நீக்கு');
+    await user.click(screen.getByRole('button', { name: 'நிரந்தரமாக நீக்கு' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு.');
+    expect(account.deleteMyAccount).toHaveBeenCalledWith({ email: 'eleve@test.invalid', password: 'mot-de-passe' });
+  });
+
+  it('suppression réussie : retour à l’accueil', async () => {
+    const user = userEvent.setup();
+    account.deleteMyAccount.mockResolvedValue({ error: null });
+    page(signedIn());
+    await openDelete(user);
+    await user.type(screen.getByLabelText(/உறுதிப்படுத்த/), 'நீக்கு');
+    await user.click(screen.getByRole('button', { name: 'நிரந்தரமாக நீக்கு' }));
+    expect(await screen.findByText('accueil')).toBeInTheDocument();
+  });
+});
+
+describe('export des données', () => {
+  it('télécharge un fichier JSON', async () => {
+    const user = userEvent.setup();
+    account.exportMyData.mockResolvedValue({ data: { profile: { full_name: 'Kavi' } } });
+    URL.createObjectURL = vi.fn(() => 'blob:fictif');
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    page(signedIn());
+    await user.click(screen.getByRole('button', { name: 'என் தரவைப் பதிவிறக்கு' }));
+    expect(click).toHaveBeenCalled();
+    expect(URL.createObjectURL.mock.calls[0][0]).toBeInstanceOf(Blob);
+    expect(await screen.findByText('உங்கள் தரவு பதிவிறக்கம் செய்யப்பட்டது.')).toBeInTheDocument();
+  });
+});

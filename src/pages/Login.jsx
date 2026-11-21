@@ -2,11 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import supabase from '../supabase';
 import { useAuth } from '../hooks/useAuth';
-
-const ERRORS = {
-  'Invalid login credentials': 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு.',
-  'Email not confirmed': 'உங்கள் மின்னஞ்சலை முதலில் உறுதிப்படுத்துங்கள்.'
-};
+import { translateAuthError } from '../lib/auth-errors';
 
 function Login() {
   const navigate = useNavigate();
@@ -34,7 +30,7 @@ function Login() {
     setLoading(false);
 
     if (error) {
-      setMessage(ERRORS[error.message] ?? error.message);
+      setMessage(translateAuthError(error));
       return;
     }
     navigate(redirectTo, { replace: true });
@@ -70,7 +66,7 @@ function Login() {
         </button>
       </form>
 
-      {message && <p className="auth-message error">{message}</p>}
+      {message && <p className="auth-message error" role="alert">{message}</p>}
 
       <p className="hint">
         <Link to="/mot-de-passe-oublie">கடவுச்சொல் மறந்துவிட்டதா?</Link>

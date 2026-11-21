@@ -55,16 +55,46 @@ describe('inscription', () => {
   it('refuse deux mots de passe différents sans contacter Supabase', async () => {
     const user = userEvent.setup();
     const { container } = renderWithProviders(<Signup />, { auth: signedOut, route: '/inscription' });
-    // Tous les champs sont obligatoires : on les remplit pour ne tester que la différence de mot de passe.
     await user.type(screen.getByPlaceholderText('உங்கள் முழுப் பெயர்'), 'Kavi');
     await user.selectOptions(container.querySelector('select'), 'female');
     await user.type(container.querySelector('input[type="date"]'), '2001-04-12');
-    await user.type(screen.getByPlaceholderText('தொலைபேசி எண்'), '0612345678');
+    await user.type(screen.getByPlaceholderText(/தொலைபேசி எண்/), '0612345678');
     await user.type(screen.getByPlaceholderText('உங்கள் மின்னஞ்சல்'), 'eleve@test.invalid');
     await user.type(screen.getByPlaceholderText('கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)'), 'premier-mot');
     await user.type(screen.getByPlaceholderText('கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்'), 'second-mot');
     await user.click(screen.getByRole('button', { name: 'கணக்கை உருவாக்குங்கள்' }));
     expect(await screen.findByText('இரண்டு கடவுச்சொற்களும் ஒன்றாக இல்லை!')).toBeInTheDocument();
     expect(auth.signUp).not.toHaveBeenCalled();
+  });
+});
+
+describe('inscription minimale (RGPD : minimisation des données)', () => {
+  it('nom, e-mail et mot de passe suffisent ; les champs facultatifs partent à null', async () => {
+    const user = userEvent.setup();
+    auth.signUp.mockResolvedValue({ data: { session: null }, error: null });
+    renderWithProviders(<Signup />, { auth: signedOut, route: '/inscription' });
+    await user.type(screen.getByPlaceholderText('உங்கள் முழுப் பெயர்'), 'Kavi');
+    await user.type(screen.getByPlaceholderText('உங்கள் மின்னஞ்சல்'), 'eleve@test.invalid');
+    await user.type(screen.getByPlaceholderText('கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)'), 'mot-de-passe');
+    await user.type(screen.getByPlaceholderText('கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்'), 'mot-de-passe');
+    await user.click(screen.getByRole('button', { name: 'கணக்கை உருவாக்குங்கள்' }));
+    expect(auth.signUp).toHaveBeenCalledTimes(1);
+    expect(auth.signUp.mock.calls[0][0].options.data).toEqual({
+      full_name: 'Kavi', gender: '', date_of_birth: null, phone: null
+    });
+    expect(await screen.findByText(/மின்னஞ்சலைச் சரிபாருங்கள்/)).toBeInTheDocument();
+  });
+
+  it('compte existant : erreur traduite en tamoul', async () => {
+    const user = userEvent.setup();
+    auth.signUp.mockResolvedValue({ data: {}, error: { code: 'user_already_exists', message: 'User already registered' } });
+    renderWithProviders(<Signup />, { auth: signedOut, route: '/inscription' });
+    await user.type(screen.getByPlaceholderText('உங்கள் முழுப் பெயர்'), 'Kavi');
+    await user.type(screen.getByPlaceholderText('உங்கள் மின்னஞ்சல்'), 'eleve@test.invalid');
+    await user.type(screen.getByPlaceholderText('கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)'), 'mot-de-passe');
+    await user.type(screen.getByPlaceholderText('கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்'), 'mot-de-passe');
+    await user.click(screen.getByRole('button', { name: 'கணக்கை உருவாக்குங்கள்' }));
+    expect(await screen.findByText(/ஏற்கனவே ஒரு கணக்கு உள்ளது/)).toBeInTheDocument();
+    expect(screen.queryByText(/User already registered/)).not.toBeInTheDocument();
   });
 });
