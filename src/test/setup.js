@@ -1,0 +1,17 @@
+// Préparation commune des tests de composants (Vitest + Testing Library + jsdom).
+import '@testing-library/jest-dom/vitest';
+import { cleanup } from '@testing-library/react';
+import { afterEach, beforeEach, vi } from 'vitest';
+
+// Aucun appel réseau dans les tests de composants : Supabase et le tuteur sont simulés.
+beforeEach(() => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.reject(new Error('Réseau interdit dans les tests de composants')))
+  );
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});

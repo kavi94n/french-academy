@@ -9,7 +9,7 @@ French Academy (பிரெஞ்சு அகாடமி) teaches French (CEF
 - the French language content is in French
 - route paths and many code comments are in French (`/cours`, `/connexion`, `/tableau-de-bord`, `/tuteur`)
 
-The frontend is React 19 + Vite + react-router-dom v7, in plain JS/JSX (no TypeScript). The backend is Supabase. There is no test framework. Setup and deploy steps are in [README.md](README.md).
+The frontend is React 19 + Vite + react-router-dom v7, in plain JS/JSX (no TypeScript). The backend is Supabase. Tests use Vitest + Testing Library (components), PGlite (database) and `node:test` (static checks). Setup and deploy steps are in [README.md](README.md).
 
 ## Commands
 
@@ -21,6 +21,8 @@ Run these from `french-academy/`:
 - `npm run build:index`: regenerate `src/data/lesson-index.json` after editing lessons
 - `npm run test:db`: runs the migrations for real in an in-memory PostgreSQL (PGlite) that reproduces the Supabase default privileges observed on the TEST project, and tests RLS, RPCs and permissions
 - `npm run test:security`: static checks of the hardening migration and of `src/lib/progress.js`
+- `npm test`: Vitest component tests (`src/**/*.test.{js,jsx}`, jsdom). Supabase URL/key are fake and `fetch` is blocked (`src/test/setup.js`); render with `renderWithProviders` from `src/test/render.jsx`. A component that suspends on `use()` must be rendered inside an awaited `act`.
+- `npm run test:all`: lint, content check, component, security and database tests, then the build
 - `npm run lint`: ESLint (flat config: recommended rules, `react-hooks`, `react-refresh`). It only lints `*.js`/`*.jsx`, not the Deno function.
 - `npm run check:content`: validate the lesson data against the programme
 - `npx supabase db push`: apply migrations to the linked project

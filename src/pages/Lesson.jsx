@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import LessonVisual from '../components/LessonVisual';
 import Quiz from '../components/Quiz';
 import SpeakButton from '../components/SpeakButton';
-import { loadLevelLessons } from '../data/content-loader';
+import { forgetFailedLevel, loadLevelLessons } from '../data/content-loader';
 import { getLessonSummary } from '../data/lesson-catalog';
 import { findTopic, getOrderedLessons } from '../data/programme';
 import { useAuth } from '../hooks/useAuth';
@@ -19,7 +19,7 @@ function Lesson() {
 
   // key resets quiz + save-message state (and a failed load) when moving to another lesson
   return (
-    <LessonLoadBoundary key={`${niveau}-${summary.id}`}>
+    <LessonLoadBoundary key={`${niveau}-${summary.id}`} onRetry={() => forgetFailedLevel(niveau)}>
       <Suspense fallback={<p className="page-loading">ஏற்றுகிறது...</p>}>
         <LessonContent niveau={niveau} lessonId={summary.id} />
       </Suspense>
@@ -48,7 +48,10 @@ class LessonLoadBoundary extends Component {
     return (
       <section className="lesson-page section">
         <p className="hint error">பாடத்தை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.</p>
-        <button type="button" className="primary-button" onClick={() => this.setState({ failed: false })}>
+        <button type="button" className="primary-button" onClick={() => {
+            this.props.onRetry?.();
+            this.setState({ failed: false });
+          }}>
           மீண்டும் முயலுங்கள்
         </button>
       </section>

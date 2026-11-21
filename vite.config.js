@@ -26,5 +26,17 @@ export default defineConfig(({ mode }) => {
   assertTestEnvironment(mode)
   return {
     plugins: [react()],
+    // Vitest (npm test) : composants React dans un DOM simulé (jsdom), sans aucun projet Supabase réel.
+    test: {
+      environment: 'jsdom',
+      include: ['src/**/*.test.{js,jsx}'],
+      setupFiles: ['./src/test/setup.js'],
+      // Adresses factices : elles priment sur .env.test.local, que Vitest charge aussi (mode `test`).
+      env: {
+        VITE_SUPABASE_URL: 'http://supabase.invalid',
+        VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_vitest',
+      },
+      restoreMocks: true,
+    },
   }
 })
