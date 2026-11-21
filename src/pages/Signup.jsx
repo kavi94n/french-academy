@@ -1,0 +1,182 @@
+import { useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import supabase from '../supabase';
+import { useAuth } from '../hooks/useAuth';
+
+function Signup() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+
+  const [fullName, setFullName] = useState('');
+  const [gender, setGender] = useState('');
+  const [dateOfBirth, setDateOfBirth] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+
+  const [message, setMessage] = useState('');
+  const [isError, setIsError] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
+
+  if (user && !done) return <Navigate to="/tableau-de-bord" replace />;
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setMessage('');
+    setIsError(false);
+
+    if (password !== confirmPassword) {
+      setIsError(true);
+      setMessage('இரண்டு கடவுச்சொற்களும் ஒன்றாக இல்லை!');
+      return;
+    }
+
+    setLoading(true);
+
+    // Profile fields go into user metadata; a database trigger copies them
+    // into public.profiles (see supabase/migrations).
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: {
+        emailRedirectTo: `${window.location.origin}/tableau-de-bord`,
+        data: {
+          full_name: fullName.trim(),
+          gender,
+          date_of_birth: dateOfBirth,
+          phone: phone.trim()
+        }
+      }
+    });
+
+    setLoading(false);
+
+    if (error) {
+      setIsError(true);
+      setMessage(error.message);
+      return;
+    }
+
+    if (!data.session) {
+      // Email confirmation is enabled in Supabase.
+      setDone(true);
+      setMessage(
+        'பதிவு வெற்றிகரமாக முடிந்தது! உங்கள் மின்னஞ்சலைத் திறந்து உறுதிப்படுத்தல் இணைப்பைக் கிளிக் செய்யுங்கள்.'
+      );
+    } else {
+      navigate('/tableau-de-bord', { replace: true });
+    }
+  }
+
+  if (done) {
+    return (
+      <section className="auth-section">
+        <h2>📧 மின்னஞ்சலைச் சரிபாருங்கள்</h2>
+        <p className="auth-message">{message}</p>
+        <p className="hint">
+          <Link to="/connexion">உள்நுழைவுப் பக்கத்திற்குச் செல்லுங்கள்</Link>
+        </p>
+      </section>
+    );
+  }
+
+  return (
+    <section className="auth-section">
+      <h2>புதிய கணக்கை உருவாக்குங்கள்</h2>
+
+      <form onSubmit={handleSubmit}>
+        <input
+          className="auth-input"
+          type="text"
+          autoComplete="name"
+          placeholder="உங்கள் முழுப் பெயர்"
+          value={fullName}
+          onChange={(event) => setFullName(event.target.value)}
+          required
+        />
+
+        <select
+          className="auth-input"
+          value={gender}
+          onChange={(event) => setGender(event.target.value)}
+          required
+        >
+          <option value="">பாலினத்தைத் தேர்வு செய்யுங்கள்</option>
+          <option value="male">ஆண்</option>
+          <option value="female">பெண்</option>
+          <option value="other">மற்றவை</option>
+          <option value="prefer_not_to_say">குறிப்பிட விரும்பவில்லை</option>
+        </select>
+
+        <label className="auth-label" htmlFor="dob">
+          பிறந்த தேதி
+        </label>
+        <input
+          id="dob"
+          className="auth-input"
+          type="date"
+          value={dateOfBirth}
+          max={new Date().toISOString().slice(0, 10)}
+          onChange={(event) => setDateOfBirth(event.target.value)}
+          required
+        />
+
+        <input
+          className="auth-input"
+          type="tel"
+          autoComplete="tel"
+          placeholder="தொலைபேசி எண்"
+          value={phone}
+          onChange={(event) => setPhone(event.target.value)}
+          required
+        />
+
+        <input
+          className="auth-input"
+          type="email"
+          autoComplete="email"
+          placeholder="உங்கள் மின்னஞ்சல்"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          required
+        />
+
+        <input
+          className="auth-input"
+          type="password"
+          autoComplete="new-password"
+          placeholder="கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          minLength={6}
+          required
+        />
+
+        <input
+          className="auth-input"
+          type="password"
+          autoComplete="new-password"
+          placeholder="கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்"
+          value={confirmPassword}
+          onChange={(event) => setConfirmPassword(event.target.value)}
+          minLength={6}
+          required
+        />
+
+        <button className="auth-submit" type="submit" disabled={loading}>
+          {loading ? 'காத்திருக்கவும்...' : 'கணக்கை உருவாக்குங்கள்'}
+        </button>
+      </form>
+
+      {message && <p className={`auth-message ${isError ? 'error' : ''}`}>{message}</p>}
+
+      <p className="hint">
+        ஏற்கனவே கணக்கு உள்ளதா? <Link to="/connexion">உள்நுழையுங்கள்</Link>
+      </p>
+    </section>
+  );
+}
+
+export default Signup;

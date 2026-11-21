@@ -1,0 +1,9 @@
+# Fins de ligne LF partout, quel que soit le réglage core.autocrlf du poste :
+# les migrations SQL sont vérifiées par empreinte SHA-256 (tests et déploiements),
+# une conversion CRLF les rendrait différentes de celles appliquées sur Supabase.
+* text=auto eol=lf
+
+# Fichiers binaires
+*.png binary
+*.jpg binary
+*.ico binary
