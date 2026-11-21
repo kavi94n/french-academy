@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:test": "vite --mode test",
     "build": "vite build",
+    "build:test": "vite build --mode test",
     "lint": "eslint .",
     "check:content": "node scripts/check-content.mjs",
     "test:security": "node --test scripts/test-hardening.mjs",
