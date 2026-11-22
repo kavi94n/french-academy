@@ -2,6 +2,7 @@ import { Component, Suspense, use, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import LessonVisual from '../components/LessonVisual';
 import LevelLock from '../components/LevelLock';
+import Practice from '../components/practice/Practice';
 import Quiz from '../components/Quiz';
 import SpeakButton from '../components/SpeakButton';
 import { forgetFailedLevel, loadLevelLessons } from '../data/content-loader';
@@ -10,6 +11,7 @@ import { findTopic, getOrderedLessons } from '../data/programme';
 import { useAuth } from '../hooks/useAuth';
 import { useLevelAccess } from '../hooks/useLevelAccess';
 import { saveLessonResult } from '../lib/progress';
+import { TAMIL } from '../lib/speech';
 import NotFound from './NotFound';
 
 function Lesson() {
@@ -133,7 +135,7 @@ function LessonView({ niveau, lesson }) {
                   {item.emoji ?? '💬'}
                 </span>
                 <strong lang="fr">{item.fr}</strong>
-                <small>{item.ta}</small>
+                <small>{item.ta} <SpeakButton text={item.ta} lang={TAMIL} /></small>
                 <SpeakButton text={item.fr} />
               </div>
             ))}
@@ -144,15 +146,17 @@ function LessonView({ niveau, lesson }) {
               <li key={item.fr}>
                 <SpeakButton text={item.fr} />
                 <span className="vocab-fr">{item.fr}</span>
-                <span className="vocab-ta">{item.ta}</span>
+                <span className="vocab-ta">{item.ta} <SpeakButton text={item.ta} lang={TAMIL} /></span>
               </li>
             ))}
           </ul>
         )}
       </section>
 
+      <Practice vocabulary={lesson.vocabulary} />
+
       <section className="lesson-block">
-        <h3>✍️ பயிற்சி</h3>
+        <h3>✍️ வினாடி வினா</h3>
         <Quiz questions={lesson.quiz} onFinish={handleFinish} />
 
         {saveMessage === 'login' && (

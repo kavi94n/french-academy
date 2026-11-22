@@ -1,0 +1,78 @@
+import { useEffect, useRef, useState } from 'react';
+import SpeakButton from '../SpeakButton';
+import { bestPronunciationScore, buildPronunciation } from '../../lib/exercises';
+import { canListen, listenFrench, speechErrorMessage } from '../../lib/speech';
+
+function verdict(score) {
+  if (score >= 85) return { text: 'மிகச் சிறப்பு! 🌟', kind: 'success' };
+  if (score >= 60) return { text: 'நல்லது! இன்னும் ஒருமுறை முயலுங்கள்.', kind: 'success' };
+  return { text: 'மீண்டும் கேட்டு, மெதுவாகச் சொல்லுங்கள்.', kind: 'error' };
+}
+
+// Prononcer : la reconnaissance vocale du navigateur (fr-FR) compare ce qu'elle entend à la cible.
+function Pronunciation({ vocabulary, onRestart }) {
+  const [items] = useState(() => buildPronunciation(vocabulary));
+  const [index, setIndex] = useState(0);
+  const [listening, setListening] = useState(false);
+  const [heard, setHeard] = useState(null); // { text, score }
+  const [error, setError] = useState('');
+  const stopRef = useRef(null);
+
+  useEffect(() => () => stopRef.current?.(), []);
+
+  if (!canListen) {
+    return (
+      <p className="hint">
+        இந்த உலாவியில் குரல் அடையாளம் இல்லை. உச்சரிப்புப் பயிற்சிக்கு Chrome, Edge அல்லது Safari பயன்படுத்துங்கள்.
+      </p>
+    );
+  }
+
+  if (index >= items.length) {
+    return (
+      <div className="practice-done" role="status">
+        <p>🎉 உச்சரிப்புப் பயிற்சி முடிந்தது!</p>
+        <button type="button" className="secondary-button" onClick={onRestart}>புதிய சுற்று</button>
+      </div>
+    );
+  }
+
+  const item = items[index];
+
+  function record() {
+    setError('');
+    setHeard(null);
+    setListening(true);
+    stopRef.current = listenFrench({
+      onResult: (best, alternatives) => setHeard({ text: best, score: bestPronunciationScore(alternatives, item.fr) }),
+      onError: (code) => setError(speechErrorMessage(code)),
+      onEnd: () => setListening(false)
+    });
+  }
+
+  const result = heard && verdict(heard.score);
+
+  return (
+    <div className="pronunciation">
+      <p className="hint">{index + 1} / {items.length} · முதலில் கேளுங்கள், பிறகு மைக்கை அழுத்திச் சொல்லுங்கள்.</p>
+      <p className="typing-prompt"><strong lang="fr">{item.fr}</strong> <SpeakButton text={item.fr} /></p>
+      <p className="hint">{item.ta}</p>
+      <button type="button" className={`primary-button mic-button ${listening ? 'listening' : ''}`} onClick={record} disabled={listening}>
+        {listening ? '🎙️ கேட்கிறது...' : '🎙️ சொல்லுங்கள்'}
+      </button>
+      <p className="hint small">உங்கள் குரல் உலாவியின் குரல் அடையாளச் சேவையால் செயலாக்கப்படும்; நாங்கள் அதைச் சேமிப்பதில்லை.</p>
+      {error && <p className="hint error" role="alert">{error}</p>}
+      {heard && (
+        <div role="status">
+          <p>கேட்டது: <strong lang="fr">«{heard.text}»</strong> · {heard.score}%</p>
+          <p className={`hint ${result.kind}`}>{result.text}</p>
+        </div>
+      )}
+      <button type="button" className="secondary-button" onClick={() => { setIndex((i) => i + 1); setHeard(null); setError(''); }}>
+        அடுத்தது →
+      </button>
+    </div>
+  );
+}
+
+export default Pronunciation;

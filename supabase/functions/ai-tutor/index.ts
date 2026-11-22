@@ -118,7 +118,11 @@ Deno.serve(async (req) => {
   try {
     const response = await anthropic.beta.messages.create({
       model: "claude-opus-5-5",
-      max_tokens: 1024, // replies are deliberately short (read aloud)
+      // Replies are short (read aloud), but thinking is always on with this model and counts
+      // toward max_tokens: leave headroom so a reply is never cut off.
+      max_tokens: 4096,
+      // Automatic caching of the conversation prefix (history resent on every turn).
+      cache_control: { type: "ephemeral" },
       output_config: { effort: "low" },
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",

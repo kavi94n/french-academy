@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import SpeakButton from '../components/SpeakButton';
 import { LEVEL_CODES } from '../data/levels';
 import { useAuth } from '../hooks/useAuth';
-import { askTutor } from '../lib/tutor';
-import { canListen, canSpeak, listenFrench, speakFrench, stopSpeaking } from '../lib/speech';
+import { askTutor, tutorEnabled } from '../lib/tutor';
+import { canListen, canSpeak, FRENCH, listen, speakFrench, speechErrorMessage, stopSpeaking, TAMIL } from '../lib/speech';
 
 const ERROR_MESSAGES = {
   daily_limit: 'இன்றைய AI பயிற்சி வரம்பை அடைந்துவிட்டீர்கள். நாளை மீண்டும் வாருங்கள்!',
+  origin_not_allowed: 'AI ஆசிரியர் இந்தத் தளத்திலிருந்து அணுக முடியாது.',
   busy: 'AI ஆசிரியர் இப்போது பிஸியாக உள்ளார். சிறிது நேரம் கழித்து முயற்சிக்கவும்.',
   tutor_unavailable: 'AI ஆசிரியரைத் தொடர்புகொள்ள முடியவில்லை. மீண்டும் முயற்சிக்கவும்.'
 };
@@ -18,7 +20,7 @@ const GREETING = {
 };
 
 function Tutor() {
-  const { profile } = useAuth();
+  const { profile, entitlements, refreshEntitlements } = useAuth();
   const [searchParams] = useSearchParams();
 
   const paramLevel = searchParams.get('niveau');
@@ -33,6 +35,7 @@ function Tutor() {
   const [listening, setListening] = useState(false);
   const [autoSpeak, setAutoSpeak] = useState(true);
   const [error, setError] = useState('');
+  const [micLang, setMicLang] = useState(FRENCH);
 
   const stopListeningRef = useRef(null);
   const endRef = useRef(null);
@@ -71,9 +74,11 @@ function Tutor() {
     setSending(false);
 
     if (result.error) {
-      setError(ERROR_MESSAGES[result.error] ?? ERROR_MESSAGES.tutor_unavailable);
+      setError(result.error);
+      if (result.error === 'daily_limit') refreshEntitlements?.();
       return;
     }
+    refreshEntitlements?.(); // compteur du jour (lu côté serveur)
 
     setMessages((prev) => [
       ...prev,
@@ -90,11 +95,11 @@ function Tutor() {
     stopSpeaking();
     setError('');
     setListening(true);
-    stopListeningRef.current = listenFrench({
+    stopListeningRef.current = listen({
+      lang: micLang,
       onResult: (transcript) => send(transcript),
       onError: (code) => {
-        if (code === 'not-allowed') setError('மைக்ரோஃபோன் அனுமதி தேவை.');
-        else if (code !== 'no-speech' && code !== 'aborted') setError('குரலை அடையாளம் காண முடியவில்லை.');
+        if (code !== 'aborted') setError(speechErrorMessage(code));
       },
       onEnd: () => setListening(false)
     });
@@ -148,16 +153,43 @@ function Tutor() {
           </label>
         )}
 
+        {canListen && (
+          <label>
+            மைக்:{' '}
+            <select value={micLang} onChange={(event) => setMicLang(event.target.value)} aria-label="பேசும் மொழி">
+              <option value={FRENCH}>பிரெஞ்சு</option>
+              <option value={TAMIL}>தமிழ்</option>
+            </select>
+          </label>
+        )}
+
+        {entitlements && (
+          <span className="tutor-quota" role="status">
+            இன்று: {entitlements.tutor_used_today} / {entitlements.tutor_daily_limit}
+          </span>
+        )}
+
         <button type="button" className="link-button" onClick={restart}>
           புதிய உரையாடல்
         </button>
       </div>
 
+      {!tutorEnabled && (
+        <div className="subscription-banner free" role="status">
+          <span>🛠️ AI ஆசிரியர் விரைவில் தொடங்கும். அதுவரை பாடங்களில் உள்ள பயிற்சிகளையும் உச்சரிப்புப் பயிற்சியையும் பயன்படுத்துங்கள்.</span>
+          <Link to="/cours">பாடங்கள்</Link>
+        </div>
+      )}
+
       <div className="chat-window" aria-live="polite">
         {messages.map((message, index) => (
           <div key={index} className={`chat-bubble ${message.role}`}>
             <p lang={message.role === 'assistant' ? 'fr' : undefined}>{message.content}</p>
-            {message.tamil && <p className="chat-tamil">💡 {message.tamil}</p>}
+            {message.tamil && (
+              <p className="chat-tamil">
+                💡 {message.tamil} <SpeakButton text={message.tamil} lang={TAMIL} />
+              </p>
+            )}
             {message.role === 'assistant' && canSpeak && (
               <button
                 type="button"
@@ -174,7 +206,14 @@ function Tutor() {
         <div ref={endRef} />
       </div>
 
-      {error && <p className="hint error">{error}</p>}
+      {error && (
+        <p className="hint error" role="alert">
+          {ERROR_MESSAGES[error] ?? (error.includes('_') ? ERROR_MESSAGES.tutor_unavailable : error)}
+          {error === 'daily_limit' && entitlements?.plan_id === 'free' && (
+            <> <Link to="/abonnement">பிரீமியத்தில் நாளுக்கு அதிகச் செய்திகள் →</Link></>
+          )}
+        </p>
+      )}
 
       <form
         className="chat-input"
@@ -188,8 +227,8 @@ function Tutor() {
             type="button"
             className={`mic-button ${listening ? 'listening' : ''}`}
             onClick={toggleListening}
-            disabled={sending}
-            aria-label={listening ? 'கேட்பதை நிறுத்து' : 'பிரெஞ்சில் பேசுங்கள்'}
+            disabled={sending || !tutorEnabled}
+            aria-label={listening ? 'கேட்பதை நிறுத்து' : micLang === TAMIL ? 'தமிழில் பேசுங்கள்' : 'பிரெஞ்சில் பேசுங்கள்'}
           >
             {listening ? '⏹️' : '🎤'}
           </button>
@@ -198,13 +237,13 @@ function Tutor() {
           className="auth-input"
           type="text"
           lang="fr"
-          placeholder={listening ? 'கேட்கிறது... பிரெஞ்சில் பேசுங்கள்' : 'பிரெஞ்சில் எழுதுங்கள்...'}
+          placeholder={listening ? 'கேட்கிறது...' : 'பிரெஞ்சில் (அல்லது தமிழில்) எழுதுங்கள்...'}
           value={input}
           maxLength={1000}
           onChange={(event) => setInput(event.target.value)}
-          disabled={sending}
+          disabled={sending || !tutorEnabled}
         />
-        <button type="submit" className="primary-button" disabled={sending || !input.trim()}>
+        <button type="submit" className="primary-button" disabled={sending || !input.trim() || !tutorEnabled}>
           அனுப்பு
         </button>
       </form>
@@ -213,6 +252,9 @@ function Tutor() {
         <p className="hint">
           குரல் உள்ளீட்டுக்கு Chrome அல்லது Edge உலாவியைப் பயன்படுத்துங்கள்.
         </p>
+      )}
+      {canListen && (
+        <p className="hint small">மைக்கைப் பயன்படுத்தும்போது உங்கள் குரல் உலாவியின் குரல் அடையாளச் சேவையால் செயலாக்கப்படும்; உரை மட்டுமே AI ஆசிரியருக்கு அனுப்பப்படும்.</p>
       )}
     </section>
   );
