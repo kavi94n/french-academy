@@ -25,6 +25,15 @@ export async function fetchEntitlements() {
   return { entitlements: row ?? null, error: null };
 }
 
+// Période de lancement gratuite (migration 20261128000000_launch_offer.sql) : { active, starts_at, ends_at }.
+// Lisible par les visiteurs. En cas d'erreur, l'offre est considérée inactive.
+export async function fetchLaunchOffer() {
+  const { data, error } = await supabase.rpc('launch_offer');
+  if (error) return { active: false, starts_at: null, ends_at: null };
+  const row = Array.isArray(data) ? data[0] : data;
+  return { active: Boolean(row?.active), starts_at: row?.starts_at ?? null, ends_at: row?.ends_at ?? null };
+}
+
 export async function fetchPlans() {
   const { data, error } = await supabase
     .from('plans')

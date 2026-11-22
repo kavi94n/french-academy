@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import supabase from '../supabase';
-import { fetchEntitlements } from '../lib/subscription';
+import { fetchEntitlements, fetchLaunchOffer } from '../lib/subscription';
 import { AuthContext } from './auth-context';
 
 export function AuthProvider({ children }) {
@@ -12,6 +12,18 @@ export function AuthProvider({ children }) {
   // { userId, value } : droits (formule effective) lus par my_entitlements() ; value null si erreur.
   const [entitlementsState, setEntitlementsState] = useState({ userId: null, value: null });
   const [entitlementsVersion, setEntitlementsVersion] = useState(0);
+  const [launchOffer, setLaunchOffer] = useState(null);
+
+  // Launch offer (free period): read once, for visitors too. The server decides the actual rights.
+  useEffect(() => {
+    let cancelled = false;
+    fetchLaunchOffer().then((offer) => {
+      if (!cancelled) setLaunchOffer(offer);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const user = session?.user ?? null;
   const userId = user?.id ?? null;
@@ -108,12 +120,13 @@ export function AuthProvider({ children }) {
       profileLoading,
       entitlements,
       entitlementsLoading,
+      launchOffer,
       refreshEntitlements,
       updateProfile,
       signOut
     }),
     [session, user, currentProfile, displayName, loading, profileLoading, entitlements, entitlementsLoading,
-      refreshEntitlements, updateProfile, signOut]
+      launchOffer, refreshEntitlements, updateProfile, signOut]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

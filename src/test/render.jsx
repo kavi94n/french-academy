@@ -12,6 +12,7 @@ export const signedOut = {
   profileLoading: false,
   entitlements: null,
   entitlementsLoading: false,
+  launchOffer: null,
   refreshEntitlements: () => {},
   updateProfile: async () => ({ error: null }),
   signOut: async () => {}

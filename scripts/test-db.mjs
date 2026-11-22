@@ -35,7 +35,7 @@ const GRANTS = process.env.TEST_GRANTS_FILE
   ? readFileSync(process.env.TEST_GRANTS_FILE, 'utf8')
   : migration('20261123000000_api_grants.sql');
 // Migrations suivantes, appliquées dans l'ordre après les droits (sauf withLater: false).
-const LATER_NAMES = ['20261124000000_delete_account.sql', '20261125000000_subscriptions.sql', '20261126000000_subscriptions_index.sql', '20261127000000_beta_invites.sql'];
+const LATER_NAMES = ['20261124000000_delete_account.sql', '20261125000000_subscriptions.sql', '20261126000000_subscriptions_index.sql', '20261127000000_beta_invites.sql', '20261128000000_launch_offer.sql'];
 const LATER = LATER_NAMES.map(migration);
 
 const A = '11111111-1111-4111-8111-111111111111';
@@ -181,15 +181,17 @@ describe('migrations exécutées dans PostgreSQL', () => {
     const byName = Object.fromEntries(rows.map((r) => [r.proname, r]));
     assert.deepEqual(Object.keys(byName),
       ['consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'enforce_beta_invite', 'handle_new_user',
-        'increment_tutor_usage', 'my_entitlements', 'save_lesson_result', 'start_trial', 'touch_updated_at']);
+        'increment_tutor_usage', 'launch_offer', 'launch_offer_active', 'my_entitlements', 'save_lesson_result',
+        'setting_timestamp', 'start_trial', 'touch_updated_at']);
+    assert.deepEqual([byName.launch_offer.anon, byName.launch_offer.authenticated], [true, true], 'état public de l’offre');
     for (const name of ['consume_tutor_message', 'delete_my_account', 'my_entitlements']) {
       assert.deepEqual([byName[name].anon, byName[name].authenticated], [false, true], name);
     }
-    for (const name of ['effective_plan_id', 'enforce_beta_invite', 'start_trial']) {
+    for (const name of ['effective_plan_id', 'enforce_beta_invite', 'launch_offer_active', 'setting_timestamp', 'start_trial']) {
       assert.deepEqual([byName[name].anon, byName[name].authenticated], [false, false], name);
     }
     for (const name of ['consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'enforce_beta_invite', 'handle_new_user',
-      'increment_tutor_usage', 'my_entitlements', 'save_lesson_result', 'start_trial']) {
+      'increment_tutor_usage', 'launch_offer', 'launch_offer_active', 'my_entitlements', 'save_lesson_result', 'setting_timestamp', 'start_trial']) {
       assert.equal(byName[name].prosecdef, true, name);
     }
     for (const row of rows) assert.equal(row.config, '{"search_path=\\"\\""}', row.proname);
@@ -1067,6 +1069,92 @@ describe('script de vérification destiné à TEST (supabase/verification/tests-
       assert.equal((await db.query('select count(*)::int as n from auth.users')).rows[0].n, 0);
       assert.deepEqual((await db.query("select value from public.app_settings where key = 'beta_invite_only'")).rows, [{ value: false }]);
       assert.equal((await db.query('select count(*)::int as n from public.beta_invites')).rows[0].n, 0);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe('période de lancement gratuite (20261128000000_launch_offer.sql)', () => {
+  const setDates = (db, start, end) => db.query(`update public.app_settings set value = $1::jsonb where key = 'launch_free_start';
+    update public.app_settings set value = $2::jsonb where key = 'launch_free_end'`.split(';')[0], [JSON.stringify(start)])
+    .then(() => db.query("update public.app_settings set value = $1::jsonb where key = 'launch_free_end'", [JSON.stringify(end)]));
+  const offer = (db, who) => as(db, who, (q) => q('select * from public.launch_offer()').then((r) => r.rows[0]));
+  const plan = (db, sub) => as(db, student(sub), (q) => q('select plan_id, levels from public.my_entitlements()').then((r) => r.rows[0]));
+
+  test('non démarrée par défaut : rien ne change, l’offre est inactive', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await db.query("update public.subscriptions set trial_ends_at = now() - interval '1 second'");
+      assert.deepEqual(await offer(db, anon), { active: false, starts_at: null, ends_at: null });
+      assert.equal((await plan(db, A)).plan_id, 'free');
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('pendant la période : tout est ouvert (premium, A1–B2) même essai fini ; visiteur voit l’offre', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await db.query("update public.subscriptions set trial_ends_at = now() - interval '1 second'");
+      await setDates(db, new Date(Date.now() - 86_400_000).toISOString(), new Date(Date.now() + 30 * 86_400_000).toISOString());
+      assert.equal((await offer(db, anon)).active, true);
+      assert.deepEqual(await plan(db, A), { plan_id: 'premium', levels: ['A1', 'A2', 'B1', 'B2'] });
+      assert.equal((await as(db, student(A), (q) => q('select * from public.consume_tutor_message()'), { commit: true })).rows[0].daily_limit, 30);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('avant le début, après la fin, dates inversées ou invalides : règles d’abonnement normales', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await db.query("update public.subscriptions set trial_ends_at = now() - interval '1 second'");
+      const day = 86_400_000;
+      for (const [start, end] of [
+        [new Date(Date.now() + day).toISOString(), new Date(Date.now() + 30 * day).toISOString()],
+        [new Date(Date.now() - 30 * day).toISOString(), new Date(Date.now() - day).toISOString()],
+        [new Date(Date.now() + day).toISOString(), new Date(Date.now() - day).toISOString()],
+        ['pas-une-date', new Date(Date.now() + day).toISOString()]
+      ]) {
+        await setDates(db, start, end);
+        assert.equal((await offer(db, anon)).active, false, `${start} -> ${end}`);
+        assert.equal((await plan(db, A)).plan_id, 'free', `${start} -> ${end}`);
+      }
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('protection : aucun client ne lit ni ne modifie les dates, fonctions internes fermées', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      for (const who of [anon, student(A)]) {
+        await expectError(as(db, who, (q) => q("update public.app_settings set value = '\"2000-01-01\"' where key = 'launch_free_start'")), '42501');
+        await expectError(as(db, who, (q) => q('select * from public.app_settings')), '42501');
+        await expectError(as(db, who, (q) => q('select public.launch_offer_active()')), '42501');
+        await expectError(as(db, who, (q) => q("select public.setting_timestamp('launch_free_start')")), '42501');
+      }
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe('script de vérification destiné à TEST (supabase/verification/tests-offre-lancement.sql)', () => {
+  test('réussit puis tout est annulé (dates toujours vides)', async () => {
+    const SCRIPT = readFileSync(new URL('../supabase/verification/tests-offre-lancement.sql', import.meta.url), 'utf8');
+    const db = await freshDatabase();
+    try {
+      const results = await db.exec(SCRIPT);
+      assert.ok(results.some((r) => r.rows?.[0]?.resultat === "TOUS LES TESTS DE L'OFFRE DE LANCEMENT RÉUSSIS"));
+      assert.deepEqual((await db.query("select key, value from public.app_settings where key like 'launch%' order by key")).rows,
+        [{ key: 'launch_free_end', value: null }, { key: 'launch_free_start', value: null }]);
+      assert.equal((await db.query('select count(*)::int as n from auth.users')).rows[0].n, 0);
     } finally {
       await db.close();
     }

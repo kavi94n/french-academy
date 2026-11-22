@@ -164,3 +164,23 @@ describe('accès par formule (premier mois gratuit, puis A1 gratuit)', () => {
     expect(await screen.findByRole('heading', { name: B1.title })).toBeInTheDocument();
   });
 });
+
+describe('période de lancement gratuite', () => {
+  const B2 = lessonsByLevel.B2[0];
+  const launch = { active: true, starts_at: '2026-11-01T00:00:00Z', ends_at: '2026-12-01T00:00:00Z' };
+
+  it('active : un visiteur ouvre B2 sans verrou', async () => {
+    await openLesson(`/cours/B2/${B2.id}`, { ...signedOut, launchOffer: launch });
+    expect(await screen.findByRole('heading', { name: B2.title })).toBeInTheDocument();
+  });
+
+  it('active : un élève en formule gratuite ouvre B2', async () => {
+    await openLesson(`/cours/B2/${B2.id}`, signedIn({ entitlements: freeEntitlements, launchOffer: launch }));
+    expect(await screen.findByRole('heading', { name: B2.title })).toBeInTheDocument();
+  });
+
+  it('inactive : verrou habituel', async () => {
+    await openLesson(`/cours/B2/${B2.id}`, { ...signedOut, launchOffer: { ...launch, active: false } });
+    expect(screen.getByRole('heading', { name: /B2 நிலை பிரீமியம்/ })).toBeInTheDocument();
+  });
+});

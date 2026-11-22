@@ -4,7 +4,18 @@ import { daysLeft } from '../lib/subscription';
 
 // État de l'abonnement de l'élève connecté (essai, gratuit, premium).
 function SubscriptionBanner() {
-  const { entitlements } = useAuth();
+  const { entitlements, launchOffer } = useAuth();
+  if (launchOffer?.active) {
+    return (
+      <div className="subscription-banner trial" role="status">
+        <span>
+          🎉 வெளியீட்டுச் சலுகை: {new Date(launchOffer.ends_at).toLocaleDateString('ta-IN', { day: 'numeric', month: 'long' })} வரை
+          எல்லா நிலைகளும் எல்லாப் பாடங்களும் இலவசம்.
+        </span>
+        <Link to="/cours">பாடங்கள்</Link>
+      </div>
+    );
+  }
   if (!entitlements) return null;
 
   if (entitlements.is_trial) {
