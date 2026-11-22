@@ -2,14 +2,18 @@
 import { getLessonVisuals } from './visuals';
 
 // Leçons d'origine + leçons du programme (tableaux), triées par id.
-export function mergeLevel(original, contentArrays) {
-  return [...original, ...contentArrays.flat()].sort((a, b) => a.id - b.id);
+// `tamilNotes` (data/tamil-notes/<niveau>.js, par id) : notes contrastives pour les tamoulophones,
+// ajoutées aux leçons concernées.
+export function mergeLevel(original, contentArrays, tamilNotes = {}) {
+  return [...original, ...contentArrays.flat()]
+    .sort((a, b) => a.id - b.id)
+    .map((lesson) => (tamilNotes[lesson.id] ? { ...lesson, tamilNotes: tamilNotes[lesson.id] } : lesson));
 }
 
 // Leçons d'un niveau prêtes à afficher : couverture et illustrations résolues
 // (les leçons du programme portent les leurs, les 44 d'origine les prennent dans visuals.js).
-export function buildLevel(level, original, contentArrays) {
-  return mergeLevel(original, contentArrays).map((lesson) => ({
+export function buildLevel(level, original, contentArrays, tamilNotes = {}) {
+  return mergeLevel(original, contentArrays, tamilNotes).map((lesson) => ({
     ...lesson,
     ...getLessonVisuals(level, lesson)
   }));

@@ -33,6 +33,12 @@ try {
       if (!lesson.explanation?.length) warn(`${key}: no explanation`);
       if (!lesson.vocabulary?.length) warn(`${key}: no vocabulary`);
       if (!lesson.quiz?.length) warn(`${key}: no quiz`);
+      if (lesson.tamilNotes) {
+        const notes = lesson.tamilNotes;
+        if (typeof notes.contrast !== 'string' || notes.contrast.length < 40) warn(`${key}: tamilNotes.contrast missing or too short`);
+        for (const m of notes.mistakes ?? []) if (!m.wrong || !m.right || !m.why || m.wrong === m.right) warn(`${key}: invalid tamilNotes mistake`);
+        for (const e of notes.examples ?? []) if (!e.fr || !e.ta) warn(`${key}: invalid tamilNotes example`);
+      }
 
       const vocabKeys = (lesson.vocabulary ?? []).map((item) => item.fr);
       if (new Set(vocabKeys).size !== vocabKeys.length) warn(`${key}: duplicate vocabulary entries`);

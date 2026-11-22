@@ -9,6 +9,10 @@ import A2 from './original/a2';
 import B1 from './original/b1';
 import B2 from './original/b2';
 import { mergeLevel } from './level-data';
+import notesA1 from './tamil-notes/a1';
+import notesA2 from './tamil-notes/a2';
+import notesB1 from './tamil-notes/b1';
+import notesB2 from './tamil-notes/b2';
 
 // Programme lessons live in ./content/<level>-<section>.js (e.g. a1-grammaire.js),
 // each exporting `default` an array of lessons. They are merged here by level.
@@ -22,10 +26,10 @@ function contentFor(level) {
 }
 
 export const lessonsByLevel = {
-  A1: mergeLevel(A1, contentFor('A1')),
-  A2: mergeLevel(A2, contentFor('A2')),
-  B1: mergeLevel(B1, contentFor('B1')),
-  B2: mergeLevel(B2, contentFor('B2'))
+  A1: mergeLevel(A1, contentFor('A1'), notesA1),
+  A2: mergeLevel(A2, contentFor('A2'), notesA2),
+  B1: mergeLevel(B1, contentFor('B1'), notesB1),
+  B2: mergeLevel(B2, contentFor('B2'), notesB2)
 };
 
 export function getLessons(level) {

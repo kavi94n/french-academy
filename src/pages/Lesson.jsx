@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import LessonVisual from '../components/LessonVisual';
 import LevelLock from '../components/LevelLock';
 import Practice from '../components/practice/Practice';
+import TamilNotes from '../components/TamilNotes';
 import Quiz from '../components/Quiz';
 import SpeakButton from '../components/SpeakButton';
 import { forgetFailedLevel, loadLevelLessons } from '../data/content-loader';
@@ -124,6 +125,8 @@ function LessonView({ niveau, lesson }) {
           <LessonVisual key={visualIndex} visual={visual} />
         ))}
       </section>
+
+      <TamilNotes notes={lesson.tamilNotes} />
 
       <section className="lesson-block">
         <h3>🗣️ சொற்களும் சொற்றொடர்களும்</h3>

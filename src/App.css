@@ -2241,3 +2241,42 @@ a.lesson-card {
     padding: 8px;
   }
 }
+
+/* =========================
+   17. NOTES POUR TAMOULOPHONES
+========================= */
+
+.tamil-notes {
+  border-left: 4px solid var(--primary);
+}
+
+.tamil-notes h4 {
+  margin: 16px 0 8px;
+}
+
+.mistake-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.mistake-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.mistake-list small {
+  flex-basis: 100%;
+  color: var(--text-light);
+}
+
+.mistake-wrong {
+  color: #b42318;
+}
+
+.mistake-right {
+  color: #067647;
+}
