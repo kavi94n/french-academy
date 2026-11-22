@@ -1,4 +1,6 @@
+import '../config/env-local-guard.js';
 import { readFileSync } from 'node:fs';
+import { assertAllowedRef, assertAllowedSupabaseEnv } from '../config/allowed-project.js';
 import process from 'node:process';
 import { expect } from '@playwright/test';
 
@@ -24,14 +26,12 @@ export function levelLessons(page, level) {
 }
 
 // --- Appels directs à l'API du projet TEST (clé publique seulement, comme un navigateur) ---
-const TEST_REF = 'pheosjvetkelgtaprlyh';
 
 export function testEnv() {
-  const env = Object.fromEntries(readFileSync('.env.test.local', 'utf8').split(/\r?\n/)
+  const env = Object.fromEntries(readFileSync('env/.env.test.local', 'utf8').split(/\r?\n/)
     .filter((line) => line.includes('='))
     .map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1)]));
-  if (env.VITE_SUPABASE_URL !== `https://${TEST_REF}.supabase.co`) throw new Error('ARRÊT : .env.test.local ne vise pas le projet TEST');
-  if (!env.VITE_SUPABASE_PUBLISHABLE_KEY?.startsWith('sb_publishable_')) throw new Error('ARRÊT : clé non publique');
+  assertAllowedSupabaseEnv(env);
   return { url: env.VITE_SUPABASE_URL, key: env.VITE_SUPABASE_PUBLISHABLE_KEY };
 }
 
@@ -70,8 +70,7 @@ export async function rest(path, { token, method = 'GET', body, prefer } = {}) {
 export async function runTestSql(sql) {
   const { execFileSync } = await import('node:child_process');
   const { writeFileSync } = await import('node:fs');
-  const ref = readFileSync('supabase/.temp/project-ref', 'utf8').trim();
-  if (ref !== TEST_REF) throw new Error(`ARRÊT : projet lié ${ref}, attendu ${TEST_REF}`);
+  assertAllowedRef(readFileSync('supabase/.temp/project-ref', 'utf8'));
   writeFileSync('e2e-results/state.sql', sql);
   return execFileSync('npx', ['--yes', 'supabase@2.122.1', 'db', 'query', '--linked', '-f', 'e2e-results/state.sql'],
     { encoding: 'utf8', shell: true, stdio: ['ignore', 'pipe', 'pipe'] });

@@ -7,13 +7,13 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import process from 'node:process';
+import '../config/env-local-guard.js';
+import { assertAllowedRef } from '../config/allowed-project.js';
 
-const TEST_REF = 'pheosjvetkelgtaprlyh';
 const target = process.argv[2];
 if (!target) throw new Error('Usage : node scripts/e2e-seed.mjs <fichier-des-comptes.json> (hors du dépôt)');
 if (resolve(target).startsWith(resolve('.'))) throw new Error('ARRÊT : le fichier des comptes doit être HORS du dépôt');
-const ref = readFileSync('supabase/.temp/project-ref', 'utf8').trim();
-if (ref !== TEST_REF) throw new Error(`ARRÊT : projet lié ${ref}, attendu ${TEST_REF}`);
+assertAllowedRef(readFileSync('supabase/.temp/project-ref', 'utf8'));
 
 const stamp = Date.now().toString(36);
 const users = ['a', 'b'].map((key) => ({

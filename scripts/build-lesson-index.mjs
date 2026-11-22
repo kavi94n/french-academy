@@ -27,7 +27,7 @@ export async function renderLessonIndex(server) {
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
-  const server = await createServer({ root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
+  const server = await createServer({ mode: 'test', root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
   try {
     const content = await renderLessonIndex(server);
     if (process.argv.includes('--check')) {

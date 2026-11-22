@@ -153,7 +153,7 @@ test('bornes : la contrainte de table correspond aux bornes de la fonction', () 
 // ---------------------------------------------------------------- vraies leçons : aucune donnée légitime refusée
 
 test('données légitimes : toutes les vraies leçons passent les bornes', async () => {
-  const server = await createServer({ root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
+  const server = await createServer({ mode: 'test', root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
   try {
     const { lessonsByLevel } = await server.ssrLoadModule('/src/data/lessons.js');
     let count = 0;
@@ -327,7 +327,7 @@ test('migration réexécutable : chaque contrainte est supprimée avant d’êtr
 // ---------------------------------------------------------------- progress.js exécuté réellement
 
 async function loadProgressModule() {
-  const server = await createServer({
+  const server = await createServer({ mode: 'test',
     root,
     logLevel: 'error',
     server: { middlewareMode: true },

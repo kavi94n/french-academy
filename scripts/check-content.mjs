@@ -3,7 +3,7 @@
 // Loads the data through Vite so `import.meta.glob` in src/data/lessons.js works.
 import { createServer } from 'vite';
 
-const server = await createServer({
+const server = await createServer({ mode: 'test',
   logLevel: 'error',
   server: { middlewareMode: true },
   appType: 'custom'

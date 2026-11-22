@@ -1,6 +1,7 @@
 // Tests de bout en bout dans un VRAI navigateur (Chrome installé), contre le serveur Vite en mode
 // `test` (.env.test.local -> projet Supabase TEST uniquement, garde-fou dans vite.config.js).
 // Comptes fictifs : fichier JSON hors du dépôt, chemin dans E2E_CREDS (voir e2e/README.md).
+import './config/env-local-guard.js';
 import process from 'node:process';
 import { defineConfig, devices } from '@playwright/test';
 

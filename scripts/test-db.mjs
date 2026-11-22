@@ -352,7 +352,7 @@ describe('save_lesson_result avec deux élèves', () => {
   });
 
   test('toutes les vraies leçons (209) sont acceptées par la fonction', async () => {
-    const server = await createServer({ root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
+    const server = await createServer({ mode: 'test', root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
     let count = 0;
     try {
       const { lessonsByLevel } = await server.ssrLoadModule('/src/data/lessons.js');
