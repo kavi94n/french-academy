@@ -1,0 +1,24 @@
+﻿
+node : [1A[2K[WebServer] (node:20200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env 
+being set.
+Au caractère Ligne:1 : 102
++ ... = 'unused'; node node_modules/@playwright/test/cli.js test e2e/08-csp ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([1A[2K[We... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+
+
+[1A[2K(node:26560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1A[2K(node:26560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/1] [desktop-chrome] ÔÇ║ e2e\08-csp.spec.js:11:1 ÔÇ║ CSP de production : aucune violation sur les pages principales, exercices compris
+[1A[2K  1 passed (8.1s)
+
