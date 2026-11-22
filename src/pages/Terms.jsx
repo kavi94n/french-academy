@@ -41,7 +41,7 @@ function Terms() {
       <p><Link to="/confidentialite">தனியுரிமைக் கொள்கையைப்</Link> பாருங்கள்.</p>
 
       <h2>10. சட்டம்</h2>
-      <p>பிரெஞ்சுச் சட்டம் பொருந்தும். நுகர்வோர் தகராறுகளுக்கு இலவச நுகர்வோர் நடுவர் (médiateur de la consommation) உதவியை நாடலாம்: {PLACEHOLDER}.</p>
+      <p>பிரெஞ்சுச் சட்டம் பொருந்தும். நுகர்வோர் தகராறுகளுக்கு இலவச நுகர்வோர் நடுவர் (médiateur de la consommation) உதவியை நாடலாம்: {LEGAL.mediator ?? PLACEHOLDER}.</p>
     </article>
   );
 }

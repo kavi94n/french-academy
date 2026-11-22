@@ -2,7 +2,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/cours', '/cours/A1', '/cours/A1/3', '/cours/B1/1', '/abonnement', '/connexion', '/inscription', '/conditions', '/confidentialite', '/tuteur'];
+const PAGES = ['/', '/cours', '/cours/A1', '/cours/A1/3', '/cours/B1/1', '/abonnement', '/connexion', '/inscription', '/conditions', '/confidentialite', '/mentions-legales', '/tuteur'];
 
 test('aucun défilement horizontal, sur toutes les pages publiques', async ({ page }) => {
   const overflow = [];

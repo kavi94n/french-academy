@@ -418,3 +418,12 @@ enabled = true
 # Stripe webhook: Stripe sends no JWT; authenticity comes from the Stripe-Signature check.
 [functions.stripe-webhook]
 verify_jwt = false
+
+# French Academy: Tamil auth emails (local CLI stack only; for the hosted project, paste them in the dashboard).
+[auth.email.template.confirmation]
+subject = "பிரெஞ்சு அகாடமி: உங்கள் கணக்கை உறுதிப்படுத்துங்கள்"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "பிரெஞ்சு அகாடமி: கடவுச்சொல்லை மாற்றுதல்"
+content_path = "./supabase/templates/recovery.html"

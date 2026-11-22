@@ -131,6 +131,16 @@ describe('paramètres de Stripe Checkout', () => {
   });
 });
 
+describe('scénarios de coût du tuteur (scripts/cost-scenarios.mjs, théoriques)', () => {
+  test('formule : entrée × prix + sortie × prix, cache seulement pour Opus', async () => {
+    const { messageCost } = await import('./cost-scenarios.mjs');
+    assert.equal(messageCost('claude-opus-5-5', { input: 1500, output: 300 }), 0.012);
+    assert.equal(messageCost('claude-haiku-5-5', { input: 1500, output: 300 }), 0.0003);
+    assert.equal(messageCost('claude-opus-5-5', { input: 1000, output: 0, cachedShare: 0.5 }), (500 * 4 + 500 * 0.2) / 1e6);
+    assert.equal(messageCost('claude-haiku-5-5', { input: 1000, output: 0, cachedShare: 0.5 }), 1000 * 0.1 / 1e6);
+  });
+});
+
 describe('vérifications statiques des fonctions Edge', () => {
   const functions = ['ai-tutor', 'stripe-checkout', 'stripe-portal', 'stripe-webhook'];
 

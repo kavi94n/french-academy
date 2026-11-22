@@ -28,6 +28,8 @@ Généré par `node scripts/audit-tamil.mjs`. **Contrôle mécanique uniquement*
 - B2-11 : paragraphe 1 sans écriture tamoule
 - B2-22 : paragraphe 1 sans écriture tamoule
 
+Les paragraphes « sans écriture tamoule » restants sont des formules ou conjugaisons françaises (ex. « je parle, tu parles… ») : acceptables, une glose tamoule reste souhaitable.
+
 ## Explications les plus courtes (à approfondir en priorité)
 - B2-4 : 196 caractères
 - B1-2 : 235 caractères

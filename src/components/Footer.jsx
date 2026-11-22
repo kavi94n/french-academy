@@ -7,6 +7,7 @@ function Footer() {
         <Link to="/abonnement">சந்தா</Link>
         <Link to="/conditions">பயன்பாட்டு விதிமுறைகள்</Link>
         <Link to="/confidentialite">தனியுரிமைக் கொள்கை</Link>
+        <Link to="/mentions-legales">சட்டத் தகவல்கள்</Link>
       </nav>
       <p>© {new Date().getFullYear()} பிரெஞ்சு அகாடமி. பிரெஞ்சு மொழியைக் கற்றுக்கொள்வோம்!</p>
     </footer>
