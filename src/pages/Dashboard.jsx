@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import SubscriptionBanner from '../components/SubscriptionBanner';
+import { currentStage, stageProgress } from '../data/stages';
 import { levels } from '../data/levels';
 import { getLessonSummaries, getLessonSummary, totalLessonCount } from '../data/lesson-catalog';
 import { getOrderedLessons } from '../data/programme';
@@ -75,6 +76,8 @@ function Dashboard() {
           </select>
         </div>
       </div>
+
+      <CurrentStage level={profile?.current_level ?? 'A1'} progress={progress} />
 
       {nextLesson ? (
         <div className="next-lesson">
@@ -153,3 +156,33 @@ function Dashboard() {
 }
 
 export default Dashboard;
+
+// Étape en cours du niveau choisi : progression et prochaines leçons recommandées.
+function CurrentStage({ level, progress }) {
+  const stage = currentStage(level, progress, progressKey);
+  if (!stage) return null;
+  const p = stageProgress(stage, progress, progressKey);
+  return (
+    <div className="lesson-block current-stage">
+      <span className="lesson-number">என் படிநிலை · {stage.id}</span>
+      <h3>{stage.ta}</h3>
+      <p lang="fr" className="hint">{stage.fr}</p>
+      <div className="progress-bar" aria-hidden="true">
+        <div className="progress-bar-fill" style={{ width: `${p.percent}%` }} />
+      </div>
+      <p>{p.done} / {p.total} பாடங்கள் முடிந்தன ({p.percent}%){p.average !== null && ` · சராசரி ${p.average}%`}</p>
+      {p.next.length > 0 && (
+        <>
+          <h4>பரிந்துரைக்கப்பட்ட அடுத்த பாடங்கள்</h4>
+          <ul className="stage-lessons">
+            {p.next.map((id) => {
+              const lesson = getLessonSummary(level, id);
+              return <li key={id}><Link to={`/cours/${level}/${id}`}>{lesson?.cover} {lesson?.title}</Link></li>;
+            })}
+          </ul>
+        </>
+      )}
+      <Link to={`/cours/${level}`} className="secondary-button">எல்லாப் படிநிலைகளும் →</Link>
+    </div>
+  );
+}

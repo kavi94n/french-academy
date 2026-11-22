@@ -56,6 +56,13 @@ describe('tableau de bord', () => {
     expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument(); // jamais le détail technique
   });
 
+  it('étape en cours : identifiant, progression et prochaines leçons recommandées', () => {
+    renderWithProviders(<Dashboard />, { auth: signedIn() });
+    expect(screen.getByText(/என் படிநிலை · A1\.1/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'பிரெஞ்சில் முதல் அடிகள்' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'பரிந்துரைக்கப்பட்ட அடுத்த பாடங்கள்' })).toBeInTheDocument();
+  });
+
   it('bandeau d’abonnement : jours d’essai restants', () => {
     renderWithProviders(<Dashboard />, { auth: signedIn() });
     expect(screen.getByText(/இலவச முதல் மாதம்/)).toHaveTextContent('10 நாட்கள்');

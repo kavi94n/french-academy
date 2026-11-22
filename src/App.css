@@ -2374,3 +2374,98 @@ a.lesson-card {
 .speak-button.playing {
   outline: 2px solid var(--primary);
 }
+
+/* =========================
+   20. ÉTAPES ET TESTS
+========================= */
+
+.stage-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.stage-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+
+.stage-card.completed {
+  border-color: #abefc6;
+}
+
+.stage-card summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+}
+
+.stage-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.stage-id {
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.stage-titles {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.stage-titles small {
+  color: var(--text-light);
+}
+
+.stage-progress {
+  font-weight: 700;
+  color: var(--primary-dark);
+  white-space: nowrap;
+}
+
+.stage-lessons {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.stage-lessons li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.stage-lessons a {
+  color: var(--text);
+  padding: 6px 0;
+}
+
+.stage-lessons li.done a {
+  color: #067647;
+}
+
+.level-evaluation {
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .stage-lessons small {
+    display: none;
+  }
+}

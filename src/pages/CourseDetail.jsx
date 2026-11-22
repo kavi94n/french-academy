@@ -5,6 +5,7 @@ import { getLessonSummaries, getLessonSummary } from '../data/lesson-catalog';
 import { getProgramme, referencedLessonIds } from '../data/programme';
 import { useAuth } from '../hooks/useAuth';
 import { useLevelAccess } from '../hooks/useLevelAccess';
+import StageList from '../components/StageList';
 import { useProgress } from '../hooks/useProgress';
 import { progressKey } from '../lib/progress';
 import NotFound from './NotFound';
@@ -70,7 +71,7 @@ function CourseDetail() {
   const programme = getProgramme(niveau);
   const { user } = useAuth();
   const { progress } = useProgress();
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState('stages');
   const access = useLevelAccess(niveau);
 
   if (!level || !programme) return <NotFound />;
@@ -142,6 +143,15 @@ function CourseDetail() {
         <button
           type="button"
           role="tab"
+          aria-selected={filter === 'stages'}
+          className={filter === 'stages' ? 'active' : ''}
+          onClick={() => setFilter('stages')}
+        >
+          🪜 படிநிலைகள்
+        </button>
+        <button
+          type="button"
+          role="tab"
           aria-selected={filter === 'all'}
           className={filter === 'all' ? 'active' : ''}
           onClick={() => setFilter('all')}
@@ -163,7 +173,9 @@ function CourseDetail() {
         ))}
       </div>
 
-      {visibleSections.map((section) => {
+      {filter === 'stages' && <StageList level={level.level} progress={progress} signedIn={Boolean(user)} />}
+
+      {filter !== 'stages' && visibleSections.map((section) => {
         const sectionLessonIds = [...new Set(section.topics.flatMap((t) => t.lessons))];
         const sectionDone = sectionLessonIds.filter((id) => progress[progressKey(level.level, id)]).length;
 

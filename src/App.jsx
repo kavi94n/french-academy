@@ -19,6 +19,7 @@ const Subscription = lazy(() => import('./pages/Subscription'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const LegalNotice = lazy(() => import('./pages/LegalNotice'));
+const StageTest = lazy(() => import('./pages/StageTest'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const Signup = lazy(() => import('./pages/Signup'));
 const Tutor = lazy(() => import('./pages/Tutor'));
@@ -38,6 +39,8 @@ function App() {
           {/* Courses (public) */}
           <Route path="/cours" element={<Courses />} />
           <Route path="/cours/:niveau" element={<CourseDetail />} />
+          <Route path="/cours/:niveau/etape/:etape" element={<StageTest />} />
+          <Route path="/cours/:niveau/evaluation" element={<StageTest />} />
           <Route path="/cours/:niveau/:lessonId" element={<Lesson />} />
           <Route path="/abonnement" element={<Subscription />} />
           <Route path="/confidentialite" element={<Privacy />} />
