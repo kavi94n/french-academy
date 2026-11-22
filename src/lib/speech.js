@@ -282,6 +282,13 @@ export function speakTamil(text, options = {}) {
 
 export function stopSpeaking() {
   session += 1;
+  // The interrupted utterance must not call back into a reading that no longer exists.
+  if (liveUtterance && typeof liveUtterance.onend === 'function') {
+    const finish = liveUtterance.onend;
+    liveUtterance.onerror = null;
+    liveUtterance.onend = null;
+    finish(); // resolves the pending segment promise so the sequence ends cleanly (not completed)
+  }
   liveUtterance = null;
   if (canSpeak) window.speechSynthesis.cancel();
 }
