@@ -1,0 +1,183 @@
+{
+ "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+ "frenchVoices": [
+  "Microsoft Hortense - French (France) (fr-FR, locale)",
+  "Microsoft Julie - French (France) (fr-FR, locale)",
+  "Microsoft Paul - French (France) (fr-FR, locale)"
+ ],
+ "chosenVoice": "Microsoft Hortense - French (France)",
+ "levels": {
+  "A1": {
+   "words": 10,
+   "before": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 1,
+    "totalMs": 6152,
+    "speakingMs": 5882,
+    "silenceMs": 270,
+    "wordsPerMinuteSpeaking": 102,
+    "wordsPerMinuteOverall": 98,
+    "completed": true
+   },
+   "slow": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 3,
+    "totalMs": 8606,
+    "speakingMs": 6652,
+    "silenceMs": 1954,
+    "wordsPerMinuteSpeaking": 90,
+    "wordsPerMinuteOverall": 70,
+    "completed": true
+   },
+   "normal": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 2,
+    "totalMs": 6439,
+    "speakingMs": 5892,
+    "silenceMs": 546,
+    "wordsPerMinuteSpeaking": 102,
+    "wordsPerMinuteOverall": 93,
+    "completed": true
+   },
+   "repeat": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 4,
+    "totalMs": 11329,
+    "speakingMs": 7709,
+    "silenceMs": 3620,
+    "wordsPerMinuteSpeaking": 78,
+    "wordsPerMinuteOverall": 53,
+    "completed": true
+   }
+  },
+  "A2": {
+   "words": 12,
+   "before": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 1,
+    "totalMs": 4856,
+    "speakingMs": 4690,
+    "silenceMs": 166,
+    "wordsPerMinuteSpeaking": 154,
+    "wordsPerMinuteOverall": 148,
+    "completed": true
+   },
+   "slow": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 3,
+    "totalMs": 8083,
+    "speakingMs": 6513,
+    "silenceMs": 1569,
+    "wordsPerMinuteSpeaking": 111,
+    "wordsPerMinuteOverall": 89,
+    "completed": true
+   },
+   "normal": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 1,
+    "totalMs": 4844,
+    "speakingMs": 4690,
+    "silenceMs": 153,
+    "wordsPerMinuteSpeaking": 154,
+    "wordsPerMinuteOverall": 149,
+    "completed": true
+   },
+   "repeat": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 4,
+    "totalMs": 10987,
+    "speakingMs": 7656,
+    "silenceMs": 3330,
+    "wordsPerMinuteSpeaking": 94,
+    "wordsPerMinuteOverall": 66,
+    "completed": true
+   }
+  },
+  "B1": {
+   "words": 13,
+   "before": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 1,
+    "totalMs": 4826,
+    "speakingMs": 4674,
+    "silenceMs": 152,
+    "wordsPerMinuteSpeaking": 167,
+    "wordsPerMinuteOverall": 162,
+    "completed": true
+   },
+   "slow": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 2,
+    "totalMs": 6265,
+    "speakingMs": 5411,
+    "silenceMs": 853,
+    "wordsPerMinuteSpeaking": 144,
+    "wordsPerMinuteOverall": 125,
+    "completed": true
+   },
+   "normal": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 1,
+    "totalMs": 4837,
+    "speakingMs": 4674,
+    "silenceMs": 163,
+    "wordsPerMinuteSpeaking": 167,
+    "wordsPerMinuteOverall": 161,
+    "completed": true
+   },
+   "repeat": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 3,
+    "totalMs": 8930,
+    "speakingMs": 6676,
+    "silenceMs": 2254,
+    "wordsPerMinuteSpeaking": 117,
+    "wordsPerMinuteOverall": 87,
+    "completed": true
+   }
+  },
+  "B2": {
+   "words": 13,
+   "before": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 1,
+    "totalMs": 5524,
+    "speakingMs": 5351,
+    "silenceMs": 173,
+    "wordsPerMinuteSpeaking": 146,
+    "wordsPerMinuteOverall": 141,
+    "completed": true
+   },
+   "slow": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 3,
+    "totalMs": 9019,
+    "speakingMs": 7441,
+    "silenceMs": 1578,
+    "wordsPerMinuteSpeaking": 105,
+    "wordsPerMinuteOverall": 86,
+    "completed": true
+   },
+   "normal": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 1,
+    "totalMs": 5504,
+    "speakingMs": 5354,
+    "silenceMs": 150,
+    "wordsPerMinuteSpeaking": 146,
+    "wordsPerMinuteOverall": 142,
+    "completed": true
+   },
+   "repeat": {
+    "voice": "Microsoft Hortense - French (France)",
+    "segments": 3,
+    "totalMs": 9548,
+    "speakingMs": 7280,
+    "silenceMs": 2268,
+    "wordsPerMinuteSpeaking": 107,
+    "wordsPerMinuteOverall": 82,
+    "completed": true
+   }
+  }
+ }
+}

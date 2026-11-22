@@ -29,12 +29,12 @@ export default defineConfig({
     screenshot: 'only-on-failure'
   },
   projects: [
-    { name: 'desktop-chrome', testIgnore: /voice|99-/, use: { viewport: { width: 1280, height: 800 } } },
-    { name: 'voice-chrome', testMatch: /voice/, use: { channel: 'chrome', permissions: ['microphone'], launchOptions: voiceLaunch } },
-    { name: 'voice-edge', testMatch: /voice/, use: { channel: 'msedge', permissions: ['microphone'], launchOptions: voiceLaunch } },
+    { name: 'desktop-chrome', testIgnore: /voice|audio-french|99-/, use: { viewport: { width: 1280, height: 800 } } },
+    { name: 'voice-chrome', testMatch: /voice|audio-french/, use: { channel: 'chrome', permissions: ['microphone'], launchOptions: voiceLaunch } },
+    { name: 'voice-edge', testMatch: /voice|audio-french/, use: { channel: 'msedge', permissions: ['microphone'], launchOptions: voiceLaunch } },
     {
       name: 'mobile-chrome',
-      testMatch: /(mobile|auth|exercises)\.spec\.js/,
+      testMatch: /(mobile|auth|exercises|audio-french)\.spec\.js/,
       use: { ...devices['Pixel 7'], channel: 'chrome' }
     },
     {

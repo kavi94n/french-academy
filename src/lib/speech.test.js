@@ -52,10 +52,10 @@ describe('voix française et tamoule', () => {
     expect(speech.hasVoice('fr-FR')).toBe(true);
   });
 
-  it('français : voix fr-FR, débit ralenti', async () => {
+  it('français : voix fr-FR, mode lent par défaut (débit 0,8)', async () => {
     const { fake, speech } = await loadSpeech([TA_ANDROID, FR]);
     speech.speakFrench('Bonjour');
-    expect(fake.spoken[0]).toMatchObject({ lang: 'fr-FR', voice: FR, rate: 0.9 });
+    expect(fake.spoken[0]).toMatchObject({ text: 'Bonjour', lang: 'fr-FR', voice: FR, rate: 0.8 });
   });
 
   it('reconnaissance : langue demandée, toutes les alternatives transmises', async () => {

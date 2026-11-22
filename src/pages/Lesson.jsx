@@ -1,18 +1,20 @@
-import { Component, Suspense, use, useState } from 'react';
+import { Component, Suspense, use, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import LessonVisual from '../components/LessonVisual';
 import LevelLock from '../components/LevelLock';
 import Practice from '../components/practice/Practice';
 import TamilNotes from '../components/TamilNotes';
 import Quiz from '../components/Quiz';
+import SpeakableText from '../components/SpeakableText';
 import SpeakButton from '../components/SpeakButton';
+import SpeechModeSelector from '../components/SpeechModeSelector';
 import { forgetFailedLevel, loadLevelLessons } from '../data/content-loader';
 import { getLessonSummary } from '../data/lesson-catalog';
 import { findTopic, getOrderedLessons } from '../data/programme';
 import { useAuth } from '../hooks/useAuth';
 import { useLevelAccess } from '../hooks/useLevelAccess';
 import { saveLessonResult } from '../lib/progress';
-import { TAMIL } from '../lib/speech';
+import { setSpeechContextLevel, TAMIL } from '../lib/speech';
 import NotFound from './NotFound';
 
 function Lesson() {
@@ -70,6 +72,7 @@ class LessonLoadBoundary extends Component {
 function LessonView({ niveau, lesson }) {
   const { user } = useAuth();
   const [saveMessage, setSaveMessage] = useState('');
+  useEffect(() => setSpeechContextLevel(niveau), [niveau]);
 
   const { cover, visuals } = lesson; // resolved by buildLevel (src/data/level-data.js)
   const found = findTopic(niveau, lesson.id);
@@ -114,6 +117,7 @@ function LessonView({ niveau, lesson }) {
           {lesson.french} <SpeakButton text={lesson.french} />
         </h2>
         <p>{lesson.description}</p>
+        <SpeechModeSelector />
       </header>
 
       <section className="lesson-block">
@@ -137,7 +141,7 @@ function LessonView({ niveau, lesson }) {
                 <span className="visual-emoji" aria-hidden="true">
                   {item.emoji ?? '💬'}
                 </span>
-                <strong lang="fr">{item.fr}</strong>
+                <strong><SpeakableText text={item.fr} /></strong>
                 <small>{item.ta} <SpeakButton text={item.ta} lang={TAMIL} /></small>
                 <SpeakButton text={item.fr} />
               </div>
@@ -148,7 +152,7 @@ function LessonView({ niveau, lesson }) {
             {lesson.vocabulary.map((item) => (
               <li key={item.fr}>
                 <SpeakButton text={item.fr} />
-                <span className="vocab-fr">{item.fr}</span>
+                <SpeakableText text={item.fr} className="vocab-fr" />
                 <span className="vocab-ta">{item.ta} <SpeakButton text={item.ta} lang={TAMIL} /></span>
               </li>
             ))}

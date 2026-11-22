@@ -2322,3 +2322,55 @@ a.lesson-card {
   width: 18px;
   height: 18px;
 }
+
+/* =========================
+   19. LECTURE FRANÇAISE (modes, mots cliquables)
+========================= */
+
+.speech-mode {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: white;
+}
+
+.speech-mode button {
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 40px;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.speech-mode button.active {
+  background: var(--primary);
+  color: white;
+}
+
+.speakable-word {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-bottom: 1px dotted transparent;
+}
+
+.speakable-word:hover,
+.speakable-word:focus-visible {
+  border-bottom-color: var(--primary);
+  color: var(--primary);
+}
+
+.speak-button.playing {
+  outline: 2px solid var(--primary);
+}
