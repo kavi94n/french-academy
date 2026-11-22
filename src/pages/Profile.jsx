@@ -150,7 +150,9 @@ function DeleteAccount({ user }) {
     const { error, step } = await deleteMyAccount({ email: user.email, password });
     setDeleting(false);
     if (error) {
-      setMessage(step === 'password' ? translateAuthError(error) : translateDbError(error));
+      if (step === 'password') setMessage(translateAuthError(error));
+      else if (error.message === 'active_paid_subscription') setMessage('முதலில் உங்கள் கட்டணச் சந்தாவை ரத்து செய்யுங்கள் (சந்தா பக்கம்), பின்னர் கணக்கை நீக்கலாம்.');
+      else setMessage(translateDbError(error));
       return;
     }
     navigate('/', { replace: true, state: { accountDeleted: true } });

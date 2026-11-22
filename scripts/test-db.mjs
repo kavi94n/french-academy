@@ -35,7 +35,7 @@ const GRANTS = process.env.TEST_GRANTS_FILE
   ? readFileSync(process.env.TEST_GRANTS_FILE, 'utf8')
   : migration('20261123000000_api_grants.sql');
 // Migrations suivantes, appliquées dans l'ordre après les droits (sauf withLater: false).
-const LATER_NAMES = ['20261124000000_delete_account.sql'];
+const LATER_NAMES = ['20261124000000_delete_account.sql', '20261125000000_subscriptions.sql', '20261126000000_subscriptions_index.sql'];
 const LATER = LATER_NAMES.map(migration);
 
 const A = '11111111-1111-4111-8111-111111111111';
@@ -140,22 +140,29 @@ describe('migrations exécutées dans PostgreSQL', () => {
       where n.nspname = 'public' and c.relkind = 'r' order by 1`);
     assert.deepEqual(rows, [
       { relname: 'lesson_progress', relrowsecurity: true },
+      { relname: 'plans', relrowsecurity: true },
       { relname: 'profiles', relrowsecurity: true },
+      { relname: 'subscriptions', relrowsecurity: true },
       { relname: 'tutor_usage', relrowsecurity: true }
     ]);
   });
 
-  test('règles RLS : 4 règles, toutes réservées à authenticated, aucune écriture sur lesson_progress', async () => {
+  test('règles RLS : lecture seule partout sauf le profil ; plans lisibles par tous, le reste par son propriétaire', async () => {
     const { rows } = await db.query(`
       select tablename, policyname, cmd, roles::text as roles, qual from pg_policies
       where schemaname = 'public' order by tablename, policyname`);
     assert.deepEqual(rows.map((r) => [r.tablename, r.policyname, r.cmd]), [
       ['lesson_progress', 'progress_select_own', 'SELECT'],
+      ['plans', 'plans_select_active', 'SELECT'],
       ['profiles', 'profiles_select_own', 'SELECT'],
       ['profiles', 'profiles_update_own', 'UPDATE'],
+      ['subscriptions', 'subscriptions_select_own', 'SELECT'],
       ['tutor_usage', 'tutor_usage_select_own', 'SELECT']
     ]);
-    for (const row of rows) {
+    const plans = rows.find((r) => r.policyname === 'plans_select_active');
+    assert.equal(plans.roles, '{anon,authenticated}');
+    assert.equal(plans.qual, 'is_active');
+    for (const row of rows.filter((r) => r !== plans)) {
       assert.equal(row.roles, '{authenticated}', row.policyname);
       assert.match(row.qual, /SELECT auth\.uid\(\)/, row.policyname); // (select auth.uid())
     }
@@ -171,9 +178,16 @@ describe('migrations exécutées dans PostgreSQL', () => {
       where n.nspname = 'public' order by 1`);
     const byName = Object.fromEntries(rows.map((r) => [r.proname, r]));
     assert.deepEqual(Object.keys(byName),
-      ['delete_my_account', 'handle_new_user', 'increment_tutor_usage', 'save_lesson_result', 'touch_updated_at']);
-    assert.deepEqual([byName.delete_my_account.anon, byName.delete_my_account.authenticated], [false, true]);
-    for (const name of ['delete_my_account', 'handle_new_user', 'increment_tutor_usage', 'save_lesson_result']) {
+      ['consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'handle_new_user', 'increment_tutor_usage',
+        'my_entitlements', 'save_lesson_result', 'start_trial', 'touch_updated_at']);
+    for (const name of ['consume_tutor_message', 'delete_my_account', 'my_entitlements']) {
+      assert.deepEqual([byName[name].anon, byName[name].authenticated], [false, true], name);
+    }
+    for (const name of ['effective_plan_id', 'start_trial']) {
+      assert.deepEqual([byName[name].anon, byName[name].authenticated], [false, false], name);
+    }
+    for (const name of ['consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'handle_new_user',
+      'increment_tutor_usage', 'my_entitlements', 'save_lesson_result', 'start_trial']) {
       assert.equal(byName[name].prosecdef, true, name);
     }
     for (const row of rows) assert.equal(row.config, '{"search_path=\\"\\""}', row.proname);
@@ -190,7 +204,9 @@ describe('migrations exécutées dans PostgreSQL', () => {
       select tgname, tgrelid::regclass::text as tbl from pg_trigger where not tgisinternal order by 1`);
     assert.deepEqual(rows, [
       { tgname: 'on_auth_user_created', tbl: 'auth.users' },
-      { tgname: 'profiles_touch_updated_at', tbl: 'profiles' }
+      { tgname: 'on_auth_user_created_trial', tbl: 'auth.users' },
+      { tgname: 'profiles_touch_updated_at', tbl: 'profiles' },
+      { tgname: 'subscriptions_touch_updated_at', tbl: 'subscriptions' }
     ]);
   });
 
@@ -532,7 +548,8 @@ describe('script de tests fonctionnels destiné à Supabase TEST (supabase/verif
 
 describe('droits de lecture de l’API (20261123000000_api_grants.sql)', () => {
   const ACL_SQL = `select c.relname, c.relacl::text as acl from pg_class c join pg_namespace n on n.oid = c.relnamespace
-                   where n.nspname = 'public' and c.relkind = 'r' order by 1`;
+                   where n.nspname = 'public' and c.relkind = 'r'
+                     and c.relname in ('profiles', 'lesson_progress', 'tutor_usage') order by 1`;
   // Valeur relevée sur french-academy-test après init + hardening (21/11/2026).
   const OBSERVED_ON_SUPABASE = '{postgres=arwdDxtm/postgres,authenticated=m/postgres,service_role=Dxtm/postgres}';
   const EXPECTED_AFTER = '{postgres=arwdDxtm/postgres,authenticated=r/postgres,service_role=Dxtm/postgres}';
@@ -566,7 +583,7 @@ describe('droits de lecture de l’API (20261123000000_api_grants.sql)', () => {
   });
 
   test('après la correction : droits exacts sur les trois tables, RLS et colonnes inchangées', async () => {
-    const db = await freshDatabase();
+    const db = await freshDatabase({ withLater: false }); // état exact juste après cette migration
     try {
       for (const row of (await db.query(ACL_SQL)).rows) assert.equal(row.acl, EXPECTED_AFTER, row.relname);
       const matrix = (await db.query(`
@@ -774,6 +791,200 @@ describe('script de vérification destiné à TEST (supabase/verification/tests-
     const db = await freshDatabase({ withLater: false });
     try {
       await assert.rejects(db.exec(SCRIPT), /delete_my_account/);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe('abonnements, premier mois gratuit, limites (20261125000000_subscriptions.sql)', () => {
+  const SUBS = LATER[LATER_NAMES.indexOf('20261125000000_subscriptions.sql')];
+  const entitlements = (db, sub) => as(db, student(sub), (q) => q('select * from public.my_entitlements()').then((r) => r.rows[0]));
+  const consume = (db, sub) => as(db, student(sub), (q) => q('select * from public.consume_tutor_message()').then((r) => r.rows[0]), { commit: true });
+  const setSub = (db, id, sql) => db.query(`update public.subscriptions set ${sql} where user_id = $1`, [id]);
+
+  test('inscription : essai premium d’un mois ouvert automatiquement', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, { full_name: 'A' });
+      const { rows: [sub] } = await db.query(`select plan_id, status, trial_ends_at between now() + interval '1 month' - interval '1 minute'
+        and now() + interval '1 month' as one_month from public.subscriptions where user_id = $1`, [A]);
+      assert.deepEqual(sub, { plan_id: 'premium', status: 'trialing', one_month: true });
+      const e = await entitlements(db, A);
+      assert.equal(e.plan_id, 'premium');
+      assert.equal(e.is_trial, true);
+      assert.deepEqual(e.levels, ['A1', 'A2', 'B1', 'B2']);
+      assert.equal(e.tutor_daily_limit, 30);
+      assert.equal(e.tutor_used_today, 0);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('formule effective selon les dates, sans tâche planifiée', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      const plan = async () => (await entitlements(db, A)).plan_id;
+      await setSub(db, A, "trial_ends_at = now() - interval '1 second'");
+      assert.equal(await plan(), 'free', 'essai terminé');
+      assert.deepEqual((await entitlements(db, A)).levels, ['A1']);
+      await setSub(db, A, "status = 'active', current_period_end = now() + interval '10 days'");
+      assert.equal(await plan(), 'premium', 'payé');
+      await setSub(db, A, "status = 'past_due'");
+      assert.equal(await plan(), 'premium', 'délai de grâce jusqu’à la fin de période');
+      await setSub(db, A, "current_period_end = now() - interval '1 second'");
+      assert.equal(await plan(), 'free', 'période terminée');
+      await setSub(db, A, "status = 'canceled', current_period_end = now() + interval '10 days'");
+      assert.equal(await plan(), 'free', 'annulé');
+      await db.query('delete from public.subscriptions where user_id = $1', [A]);
+      const e = await entitlements(db, A);
+      assert.deepEqual([e.plan_id, e.status, e.is_trial], ['free', 'expired', false], 'aucune ligne');
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('limite du tuteur : appliquée côté serveur, rien n’est compté au-delà', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await setSub(db, A, "trial_ends_at = now() - interval '1 second'"); // formule gratuite : 3 par jour
+      const results = [];
+      for (let i = 0; i < 5; i += 1) results.push(await consume(db, A));
+      assert.deepEqual(results.map((r) => [r.allowed, r.used, r.daily_limit]),
+        [[true, 1, 3], [true, 2, 3], [true, 3, 3], [false, 3, 3], [false, 3, 3]]);
+      assert.equal((await db.query('select count from public.tutor_usage where user_id = $1', [A])).rows[0].count, 3);
+      assert.equal((await entitlements(db, A)).tutor_used_today, 3);
+      await setSub(db, A, "trial_ends_at = now() + interval '1 day'"); // de nouveau premium : 30
+      assert.deepEqual(Object.values(await consume(db, A)), [true, 4, 30]);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('formule à 0 message : refus sans créer de ligne', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await db.query("update public.plans set tutor_daily_limit = 0 where id = 'premium'");
+      assert.deepEqual(Object.values(await consume(db, A)), [false, 0, 0]);
+      assert.equal((await db.query('select count(*)::int as n from public.tutor_usage')).rows[0].n, 0);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('droits : l’élève lit son abonnement seulement et n’écrit jamais ; formules lisibles par tous', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await signup(db, B, {});
+      assert.deepEqual(await as(db, student(A), (q) => q('select user_id from public.subscriptions').then((r) => r.rows)), [{ user_id: A }]);
+      for (const sql of [
+        "update public.subscriptions set status = 'active', current_period_end = 'infinity' where user_id = $1",
+        "insert into public.subscriptions (user_id, plan_id, status) values ($1, 'premium', 'active')",
+        'delete from public.subscriptions where user_id = $1',
+        "update public.plans set tutor_daily_limit = 1000 where id = 'free' and $1::uuid is not null",
+        'insert into public.tutor_usage (user_id, count) values ($1, 0)'
+      ]) {
+        await expectError(as(db, student(A), (q) => q(sql, [A])), '42501');
+      }
+      assert.deepEqual(await as(db, anon, (q) => q('select id from public.plans order by sort_order').then((r) => r.rows.map((x) => x.id))), ['free', 'premium']);
+      await expectError(as(db, anon, (q) => q('select * from public.subscriptions')), '42501');
+      for (const fn of ['my_entitlements()', 'consume_tutor_message()']) {
+        await expectError(as(db, anon, (q) => q(`select * from public.${fn}`)), '42501');
+      }
+      await expectError(as(db, student(A), (q) => q('select public.effective_plan_id($1)', [B])), '42501');
+      await expectError(as(db, { role: 'authenticated' }, (q) => q('select * from public.my_entitlements()')), '28000');
+      await expectError(as(db, { role: 'authenticated' }, (q) => q('select * from public.consume_tutor_message()')), '28000');
+      await db.query("update public.plans set is_active = false where id = 'premium'");
+      assert.equal((await as(db, anon, (q) => q('select id from public.plans'))).rows.length, 1, 'formule inactive invisible');
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('service_role (webhook Stripe) peut écrire les abonnements, pas les supprimer', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await as(db, { role: 'service_role' }, (q) => q(`update public.subscriptions set status = 'active',
+        current_period_end = now() + interval '1 month', stripe_customer_id = 'cus_test', stripe_subscription_id = 'sub_test'
+        where user_id = $1`, [A]), { commit: true });
+      assert.equal((await entitlements(db, A)).status, 'active');
+      await expectError(as(db, { role: 'service_role' }, (q) => q('delete from public.subscriptions')), '42501');
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('suppression du compte refusée tant qu’un abonnement payant est actif', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await setSub(db, A, "status = 'active', current_period_end = now() + interval '1 month', stripe_subscription_id = 'sub_a'");
+      await expectError(as(db, student(A), (q) => q('select public.delete_my_account()')), 'P0001');
+      await setSub(db, A, 'cancel_at_period_end = true');
+      await as(db, student(A), (q) => q('select public.delete_my_account()'), { commit: true });
+      assert.equal((await db.query('select count(*)::int as n from public.subscriptions')).rows[0].n, 0, 'cascade');
+      await signup(db, B, {});
+      await as(db, student(B), (q) => q('select public.delete_my_account()'), { commit: true });
+      assert.equal((await db.query('select count(*)::int as n from auth.users')).rows[0].n, 0, 'essai : suppression directe');
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('comptes existants avant la migration : un mois d’essai leur est ouvert', async () => {
+    const db = await freshDatabase({ withLater: false });
+    try {
+      await signup(db, A, {});
+      for (const sql of LATER) await db.exec(sql);
+      const { rows } = await db.query('select plan_id, status from public.subscriptions where user_id = $1', [A]);
+      assert.deepEqual(rows, [{ plan_id: 'premium', status: 'trialing' }]);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('droits de table exacts (ACL) et migration réexécutable', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await db.exec(SUBS);
+      const acl = Object.fromEntries((await db.query(`select relname, relacl::text as acl from pg_class
+        where relname in ('plans', 'subscriptions') and relnamespace = 'public'::regnamespace`)).rows.map((r) => [r.relname, r.acl]));
+      assert.equal(acl.plans, '{postgres=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,service_role=r/postgres}');
+      assert.equal(acl.subscriptions, '{postgres=arwdDxtm/postgres,authenticated=r/postgres,service_role=arw/postgres}');
+      assert.equal((await db.query('select count(*)::int as n from public.plans')).rows[0].n, 2);
+      assert.equal((await db.query('select count(*)::int as n from public.subscriptions')).rows[0].n, 1);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe('script de vérification destiné à TEST (supabase/verification/tests-abonnements.sql)', () => {
+  const SCRIPT = readFileSync(new URL('../supabase/verification/tests-abonnements.sql', import.meta.url), 'utf8');
+
+  test('réussit et ne laisse aucune donnée (ROLLBACK)', async () => {
+    const db = await freshDatabase();
+    try {
+      const results = await db.exec(SCRIPT);
+      assert.ok(results.some((r) => r.rows?.[0]?.resultat === 'TOUS LES TESTS D’ABONNEMENT RÉUSSIS'.replace('’', "'")));
+      assert.equal((await db.query('select count(*)::int as n from auth.users')).rows[0].n, 0);
+      assert.equal((await db.query('select count(*)::int as n from public.subscriptions')).rows[0].n, 0);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('échoue si la limite du tuteur n’est pas appliquée', async () => {
+    const db = await freshDatabase();
+    try {
+      await db.query("update public.plans set tutor_daily_limit = 1000 where id = 'free'");
+      await assert.rejects(db.exec(SCRIPT), /ÉCHEC S04/);
     } finally {
       await db.close();
     }

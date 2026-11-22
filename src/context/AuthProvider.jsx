@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import supabase from '../supabase';
+import { fetchEntitlements } from '../lib/subscription';
 import { AuthContext } from './auth-context';
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
+  // { userId, value } : droits (formule effective) lus par my_entitlements() ; value null si erreur.
+  const [entitlementsState, setEntitlementsState] = useState({ userId: null, value: null });
+  const [entitlementsVersion, setEntitlementsVersion] = useState(0);
 
   const user = session?.user ?? null;
   const userId = user?.id ?? null;
@@ -44,6 +48,21 @@ export function AuthProvider({ children }) {
     };
   }, [userId]);
 
+  useEffect(() => {
+    if (!userId) return;
+    let cancelled = false;
+    fetchEntitlements().then(({ entitlements, error }) => {
+      if (cancelled) return;
+      if (error) console.error('Entitlements load failed:', error.message);
+      setEntitlementsState({ userId, value: entitlements });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, entitlementsVersion]);
+
+  const refreshEntitlements = useCallback(() => setEntitlementsVersion((version) => version + 1), []);
+
   const updateProfile = useCallback(
     async (changes) => {
       if (!userId) return { error: new Error('Not signed in') };
@@ -67,6 +86,10 @@ export function AuthProvider({ children }) {
   // Ignore a profile left over from a previous user.
   const currentProfile = profile && profile.id === userId ? profile : null;
 
+  // null tant que les droits de l'utilisateur courant ne sont pas chargés (ou en cas d'erreur).
+  const entitlements = userId && entitlementsState.userId === userId ? entitlementsState.value : null;
+  const entitlementsLoading = Boolean(userId) && entitlementsState.userId !== userId;
+
   const displayName =
     currentProfile?.full_name || user?.user_metadata?.full_name || user?.email || '';
 
@@ -77,10 +100,14 @@ export function AuthProvider({ children }) {
       profile: currentProfile,
       displayName,
       loading,
+      entitlements,
+      entitlementsLoading,
+      refreshEntitlements,
       updateProfile,
       signOut
     }),
-    [session, user, currentProfile, displayName, loading, updateProfile, signOut]
+    [session, user, currentProfile, displayName, loading, entitlements, entitlementsLoading,
+      refreshEntitlements, updateProfile, signOut]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

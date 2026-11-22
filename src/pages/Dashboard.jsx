@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SubscriptionBanner from '../components/SubscriptionBanner';
 import { levels } from '../data/levels';
 import { getLessonSummaries, getLessonSummary, totalLessonCount } from '../data/lesson-catalog';
 import { getOrderedLessons } from '../data/programme';
@@ -42,7 +43,9 @@ function Dashboard() {
         <p>உங்கள் பிரெஞ்சு கற்றல் பயணம் இங்கே.</p>
       </div>
 
-      {error && <p className="hint error">முன்னேற்றத்தை ஏற்ற முடியவில்லை: {error}</p>}
+      <SubscriptionBanner />
+
+      {error && <p className="hint error" role="alert">முன்னேற்றத்தை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.</p>}
 
       <div className="stats-grid">
         <div className="stat-card">

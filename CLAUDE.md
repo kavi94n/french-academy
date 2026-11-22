@@ -22,7 +22,8 @@ Run these from `french-academy/`:
 - `npm run test:db`: runs the migrations for real in an in-memory PostgreSQL (PGlite) that reproduces the Supabase default privileges observed on the TEST project, and tests RLS, RPCs and permissions
 - `npm run test:security`: static checks of the hardening migration and of `src/lib/progress.js`
 - `npm test`: Vitest component tests (`src/**/*.test.{js,jsx}`, jsdom). Supabase URL/key are fake and `fetch` is blocked (`src/test/setup.js`); render with `renderWithProviders` from `src/test/render.jsx`. A component that suspends on `use()` must be rendered inside an awaited `act`.
-- `npm run test:all`: lint, content check, component, security and database tests, then the build
+- `npm run test:functions`: tests of the Edge functions' pure modules (`supabase/functions/_shared/*.ts`: Stripe signature, events, CORS) plus static checks of the functions
+- `npm run test:all`: lint, content check, component, security, functions and database tests, then the build
 - `npm run lint`: ESLint (flat config: recommended rules, `react-hooks`, `react-refresh`). It only lints `*.js`/`*.jsx`, not the Deno function.
 - `npm run check:content`: validate the lesson data against the programme
 - `npx supabase db push`: apply migrations to the linked project
@@ -38,6 +39,13 @@ Run these from `french-academy/`:
 - `ProtectedRoute` guards `/tableau-de-bord`, `/tuteur` and `/profil`.
 - **Errors shown to students are always Tamil:** Supabase Auth errors go through `translateAuthError()` (`lib/auth-errors.js`, by `error.code` then message, with a generic Tamil fallback), database errors through `translateDbError()` (`lib/account.js`). Never display `error.message` directly.
 - **Account and GDPR (`pages/Profile.jsx`, `lib/account.js`):** profile editing validated with the same bounds as the DB constraints (`validateProfile`), JSON export of all the student's data (art. 20), and account deletion (art. 17) through the `delete_my_account()` RPC after the password is re-entered. At signup only name, email and password are required; gender, date of birth and phone are optional and sent as `null`.
+- **Plans and subscriptions** (migration `20261125000000_subscriptions.sql`):
+  - `plans` (`free`: A1 + 3 tutor messages/day; `premium`: A1–B2 + 30/day; prices and limits are defaults to be confirmed) and one `subscriptions` row per student.
+  - **The first month is free:** the `start_trial` trigger opens a one-month premium trial at signup. The effective plan is computed from the dates by `effective_plan_id()` (no cron); after the trial, without payment, the student falls back to `free` and is never charged automatically.
+  - Clients only read. `subscriptions` is written by the trigger and by `service_role` (the `stripe-webhook` function). `my_entitlements()` feeds the UI, `consume_tutor_message()` enforces the tutor limit atomically on the server.
+  - In the app, `AuthProvider` exposes `entitlements` / `entitlementsLoading` / `refreshEntitlements`. `useLevelAccess(level)` gates lessons (`LevelLock`); visitors get the free plan (A1). If a signed-in student's entitlements can't be read, nothing is locked: lesson content is public in the bundle anyway, so gating is commercial, not a security boundary.
+  - `/abonnement` (`pages/Subscription.jsx`) shows plans and status. Payment buttons stay disabled unless `VITE_PAYMENTS_ENABLED=true`.
+- **Edge functions** (`supabase/functions/`, none deployed): `ai-tutor`, `stripe-checkout`, `stripe-portal`, `stripe-webhook` (deployed with `verify_jwt = false`, authenticated by the Stripe signature, and it re-reads the subscription from Stripe because event order isn't guaranteed). CORS is limited to `ALLOWED_ORIGINS`. Pure logic lives in `_shared/*.ts` and is tested by `npm run test:functions` (Node strips the types).
 - The Header has a mobile menu (`.menu-toggle`, `aria-expanded`) below 650px; the student's name links to `/profil`. It redirects to `/connexion` with `state.from`, and `Login` sends the user back there afterwards.
 - `ScrollManager` handles `#hash` scrolling and scroll-to-top, because React Router does neither.
 - **The course follows the official programme** in `data/programme.js`. Each level (A1–B2) has three sections, `grammaire`, `conjugaison` and `vocabulaire`, and their topics keep the programme's numbering. Each topic lists the lesson ids that teach it; several topics can share a lesson. The level page (`pages/CourseDetail.jsx`) is drawn from this file. Lesson prev/next and the dashboard's "next lesson" both follow programme order, via `getOrderedLessons()`. A lesson the programme doesn't reference is shown under "Compléments".
@@ -66,7 +74,7 @@ Run these from `french-academy/`:
 - **New Supabase projects grant nothing by default** (tables: only `Dxtm` to `anon`/`authenticated`; functions: no `EXECUTE`). Every new table or RPC needs explicit `grant`s in its migration, and `scripts/test-db.mjs` (which reproduces those defaults) must cover them; add each new migration to `LATER_NAMES` there.
 - `supabase/verification/*.sql` are single-transaction scripts ending in `ROLLBACK`, run on the TEST project with `npx supabase db query --linked -f <file>` and also locally by `test:db`.
 - `functions/ai-tutor/index.ts` is a Deno edge function that works like this:
-  - It authenticates the caller's JWT and enforces the `TUTOR_DAILY_LIMIT` cap through the RPC.
+  - It authenticates the caller's JWT and enforces the student's plan limit through `consume_tutor_message()`.
   - It calls Claude (`claude-opus-5-5`, `effort: low`, with server-side refusal fallbacks enabled).
   - The model replies in a `FR: ... / TA: ...` text format, which the function parses into `{ french, tamil }`. The frontend reads only `french` aloud.
   - The `ANTHROPIC_API_KEY` secret lives only in Supabase and must never be put in a `VITE_` variable.

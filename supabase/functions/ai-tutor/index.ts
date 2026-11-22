@@ -1,22 +1,19 @@
 // Supabase Edge Function: AI French tutor for Tamil speakers.
 // Deploy:  supabase functions deploy ai-tutor
 // Secret:  supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
-// Optional: supabase secrets set TUTOR_DAILY_LIMIT=50
+// Secret:  supabase secrets set ALLOWED_ORIGINS=https://votre-site,http://localhost:5173
+// The daily limit comes from the student's plan (public.plans.tutor_daily_limit), enforced
+// atomically by the consume_tutor_message() RPC (migration 20261125000000_subscriptions.sql).
 
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { corsHeaders as buildCors, isAllowedOrigin, parseAllowedOrigins } from "../_shared/cors.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+const ALLOWED_ORIGINS = parseAllowedOrigins(Deno.env.get("ALLOWED_ORIGINS"));
 
 const LEVELS = ["A1", "A2", "B1", "B2"];
 const MAX_HISTORY = 20;
 const MAX_MESSAGE_CHARS = 1000;
-const DAILY_LIMIT = Number(Deno.env.get("TUTOR_DAILY_LIMIT") ?? "50");
 
 const anthropic = new Anthropic({ apiKey: Deno.env.get("ANTHROPIC_API_KEY") });
 
@@ -36,12 +33,6 @@ FR: <your French reply, plain text, no markdown>
 TA: <optional short Tamil note; omit this line if nothing is needed>`;
 }
 
-function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
-}
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
@@ -78,7 +69,13 @@ function parseReply(text: string) {
 }
 
 Deno.serve(async (req) => {
+  const origin = req.headers.get("Origin");
+  // Per-request headers (never shared between concurrent requests).
+  const corsHeaders = buildCors(origin, ALLOWED_ORIGINS);
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (!isAllowedOrigin(origin, ALLOWED_ORIGINS)) return json({ error: "origin_not_allowed" }, 403);
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   // Authenticate the caller with their own JWT.
@@ -110,10 +107,13 @@ Deno.serve(async (req) => {
       ? body.topic.trim().slice(0, 120)
       : null;
 
-  // Daily usage cap.
-  const { data: count, error: usageError } = await supabase.rpc("increment_tutor_usage");
-  if (usageError) return json({ error: "Usage check failed" }, 500);
-  if (count > DAILY_LIMIT) return json({ error: "daily_limit" }, 429);
+  // Daily cap from the student's plan, checked and counted atomically on the server.
+  const { data: usage, error: usageError } = await supabase.rpc("consume_tutor_message");
+  if (usageError) return json({ error: "usage_check_failed" }, 500);
+  const quota = Array.isArray(usage) ? usage[0] : usage;
+  if (!quota?.allowed) {
+    return json({ error: "daily_limit", used: quota?.used ?? 0, daily_limit: quota?.daily_limit ?? 0 }, 429);
+  }
 
   try {
     const response = await anthropic.beta.messages.create({

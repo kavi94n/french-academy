@@ -41,6 +41,7 @@ function Header() {
         <NavLink to="/" end>முகப்பு</NavLink>
         <NavLink to="/cours">பாடநெறிகள்</NavLink>
         <NavLink to="/tuteur">AI ஆசிரியர்</NavLink>
+        <NavLink to="/abonnement">சந்தா</NavLink>
         {user ? (
           <NavLink to="/tableau-de-bord">என் முன்னேற்றம்</NavLink>
         ) : (

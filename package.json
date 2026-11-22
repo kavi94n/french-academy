@@ -13,10 +13,11 @@
     "build:index": "node scripts/build-lesson-index.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:all": "npm run lint && npm run check:content && npm test && npm run test:security && npm run test:db && npm run build",
+    "test:all": "npm run lint && npm run check:content && npm test && npm run test:security && npm run test:functions && npm run test:db && npm run build",
     "test:security": "node --test scripts/test-hardening.mjs",
     "test:db": "node --test scripts/test-db.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:functions": "node --test scripts/test-functions.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

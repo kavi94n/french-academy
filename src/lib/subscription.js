@@ -1,0 +1,70 @@
+import supabase from '../supabase';
+
+// Accès par défaut d'un visiteur, ou si les droits ne peuvent pas être lus : formule gratuite.
+// (Mêmes valeurs que la ligne « free » de public.plans, migration 20261125000000_subscriptions.sql.)
+export const FREE_ACCESS = Object.freeze({
+  plan_id: 'free',
+  status: 'expired',
+  is_trial: false,
+  trial_ends_at: null,
+  current_period_end: null,
+  cancel_at_period_end: false,
+  levels: ['A1'],
+  tutor_daily_limit: 3,
+  tutor_used_today: 0
+});
+
+// Le paiement ne s'active que si la variable est explicitement « true » (et que les fonctions
+// stripe-* sont déployées avec leurs clés). Par défaut : désactivé.
+export const paymentsEnabled = import.meta.env.VITE_PAYMENTS_ENABLED === 'true';
+
+export async function fetchEntitlements() {
+  const { data, error } = await supabase.rpc('my_entitlements');
+  if (error) return { entitlements: null, error };
+  const row = Array.isArray(data) ? data[0] : data;
+  return { entitlements: row ?? null, error: null };
+}
+
+export async function fetchPlans() {
+  const { data, error } = await supabase
+    .from('plans')
+    .select('id, name_ta, price_cents, currency, billing_interval, levels, tutor_daily_limit')
+    .order('sort_order');
+  return { plans: data ?? [], error };
+}
+
+// `entitlements` absent (visiteur) -> accès gratuit.
+export function canAccessLevel(entitlements, level) {
+  return (entitlements ?? FREE_ACCESS).levels.includes(level);
+}
+
+// Jours restants (arrondis au supérieur) jusqu'à `date`, 0 si passée.
+export function daysLeft(date, now = Date.now()) {
+  if (!date) return 0;
+  const ms = new Date(date).getTime() - now;
+  return ms > 0 ? Math.ceil(ms / 86_400_000) : 0;
+}
+
+export function formatPrice(plan) {
+  if (!plan.price_cents) return 'இலவசம்';
+  const amount = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: plan.currency.toUpperCase() })
+    .format(plan.price_cents / 100);
+  const per = plan.billing_interval === 'year' ? ' / ஆண்டு' : plan.billing_interval === 'month' ? ' / மாதம்' : '';
+  return amount + per;
+}
+
+// Démarre un paiement Stripe Checkout (fonction Edge stripe-checkout). Renvoie { url } ou { error }.
+export async function startCheckout(planId) {
+  if (!paymentsEnabled) return { error: 'payments_disabled' };
+  const { data, error } = await supabase.functions.invoke('stripe-checkout', { body: { plan_id: planId } });
+  if (error || !data?.url) return { error: 'checkout_failed' };
+  return { url: data.url };
+}
+
+// Portail client Stripe (résilier, changer de carte). Renvoie { url } ou { error }.
+export async function openBillingPortal() {
+  if (!paymentsEnabled) return { error: 'payments_disabled' };
+  const { data, error } = await supabase.functions.invoke('stripe-portal', { body: {} });
+  if (error || !data?.url) return { error: 'portal_failed' };
+  return { url: data.url };
+}

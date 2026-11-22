@@ -52,6 +52,12 @@ describe('tableau de bord', () => {
   it('affiche l’erreur de chargement de la progression', () => {
     state.error = 'permission denied';
     renderWithProviders(<Dashboard />, { auth: signedIn() });
-    expect(screen.getByText(/முன்னேற்றத்தை ஏற்ற முடியவில்லை: permission denied/)).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('முன்னேற்றத்தை ஏற்ற முடியவில்லை');
+    expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument(); // jamais le détail technique
+  });
+
+  it('bandeau d’abonnement : jours d’essai restants', () => {
+    renderWithProviders(<Dashboard />, { auth: signedIn() });
+    expect(screen.getByText(/இலவச முதல் மாதம்/)).toHaveTextContent('10 நாட்கள்');
   });
 });

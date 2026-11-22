@@ -1,7 +1,7 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderWithProviders, signedIn, signedOut } from '../test/render';
+import { freeEntitlements, renderWithProviders, signedIn, signedOut } from '../test/render';
 
 // Contenu réel des leçons, mais chargement contrôlé (pour simuler un échec réseau).
 // Comme le vrai chargeur : promesse mise en cache par niveau (exigé par use()), échec conservé jusqu'à
@@ -129,5 +129,38 @@ describe('page de leçon', () => {
     await openLesson('/cours/A1/1');
     await screen.findByRole('heading', { level: 1 }, { timeout: 5000 });
     await waitFor(() => expect(screen.getAllByRole('link').some((link) => /→$/.test(link.textContent))).toBe(true));
+  });
+});
+
+describe('accès par formule (premier mois gratuit, puis A1 gratuit)', () => {
+  const B1 = lessonsByLevel.B1[0];
+
+  it('visiteur : A1 ouvert, B1 verrouillé avec l’offre « premier mois gratuit »', async () => {
+    await openLesson(`/cours/B1/${B1.id}`);
+    expect(screen.getByRole('heading', { name: /B1 நிலை பிரீமியம்/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'இலவசமாகப் பதிவு செய்யுங்கள்' })).toHaveAttribute('href', '/inscription');
+    expect(screen.queryByRole('heading', { name: B1.title })).not.toBeInTheDocument();
+  });
+
+  it('élève en essai : B1 ouvert', async () => {
+    await openLesson(`/cours/B1/${B1.id}`, signedIn());
+    expect(await screen.findByRole('heading', { name: B1.title })).toBeInTheDocument();
+  });
+
+  it('essai terminé (formule gratuite) : B1 verrouillé, lien vers l’abonnement', async () => {
+    await openLesson(`/cours/B1/${B1.id}`, signedIn({ entitlements: freeEntitlements }));
+    expect(screen.getByRole('link', { name: 'சந்தா விவரங்கள்' })).toHaveAttribute('href', '/abonnement');
+    expect(screen.queryByRole('heading', { name: B1.title })).not.toBeInTheDocument();
+  });
+
+  it('droits en cours de chargement : ni contenu ni verrou affiché trop tôt', async () => {
+    await openLesson(`/cours/B1/${B1.id}`, signedIn({ entitlements: null, entitlementsLoading: true }));
+    expect(screen.getByText('ஏற்றுகிறது...')).toBeInTheDocument();
+    expect(screen.queryByText('🔒')).not.toBeInTheDocument();
+  });
+
+  it('droits illisibles (panne) : l’élève connecté n’est pas bloqué', async () => {
+    await openLesson(`/cours/B1/${B1.id}`, signedIn({ entitlements: null }));
+    expect(await screen.findByRole('heading', { name: B1.title })).toBeInTheDocument();
   });
 });

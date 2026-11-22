@@ -1,21 +1,26 @@
 import { Component, Suspense, use, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import LessonVisual from '../components/LessonVisual';
+import LevelLock from '../components/LevelLock';
 import Quiz from '../components/Quiz';
 import SpeakButton from '../components/SpeakButton';
 import { forgetFailedLevel, loadLevelLessons } from '../data/content-loader';
 import { getLessonSummary } from '../data/lesson-catalog';
 import { findTopic, getOrderedLessons } from '../data/programme';
 import { useAuth } from '../hooks/useAuth';
+import { useLevelAccess } from '../hooks/useLevelAccess';
 import { saveLessonResult } from '../lib/progress';
 import NotFound from './NotFound';
 
 function Lesson() {
   const { niveau, lessonId } = useParams();
+  const access = useLevelAccess(niveau);
   // The light index tells at once whether the lesson exists; its full content is loaded per level.
   const summary = getLessonSummary(niveau, lessonId);
 
   if (!summary) return <NotFound />;
+  if (access === 'loading') return <p className="page-loading">ஏற்றுகிறது...</p>;
+  if (access === 'locked') return <LevelLock level={niveau} />;
 
   // key resets quiz + save-message state (and a failed load) when moving to another lesson
   return (

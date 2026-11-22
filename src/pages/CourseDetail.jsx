@@ -4,6 +4,7 @@ import { getLevel } from '../data/levels';
 import { getLessonSummaries, getLessonSummary } from '../data/lesson-catalog';
 import { getProgramme, referencedLessonIds } from '../data/programme';
 import { useAuth } from '../hooks/useAuth';
+import { useLevelAccess } from '../hooks/useLevelAccess';
 import { useProgress } from '../hooks/useProgress';
 import { progressKey } from '../lib/progress';
 import NotFound from './NotFound';
@@ -70,6 +71,7 @@ function CourseDetail() {
   const { user } = useAuth();
   const { progress } = useProgress();
   const [filter, setFilter] = useState('all');
+  const access = useLevelAccess(niveau);
 
   if (!level || !programme) return <NotFound />;
 
@@ -128,6 +130,13 @@ function CourseDetail() {
           </p>
         )}
       </div>
+
+      {access === 'locked' && (
+        <div className="subscription-banner free" role="status">
+          <span>🔒 இந்த நிலையின் பாடங்கள் பிரீமியம் சந்தாவில் உள்ளன. {user ? '' : 'பதிவு செய்தால் முதல் மாதம் இலவசம்!'}</span>
+          <Link to={user ? '/abonnement' : '/inscription'}>{user ? 'சந்தா விவரங்கள்' : 'இலவசமாகப் பதிவு செய்யுங்கள்'}</Link>
+        </div>
+      )}
 
       <div className="section-tabs" role="tablist" aria-label="பிரிவுகள்">
         <button
