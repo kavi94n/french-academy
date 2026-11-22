@@ -24,6 +24,9 @@ Run these from `french-academy/`:
 - `npm test`: Vitest component tests (`src/**/*.test.{js,jsx}`, jsdom). Supabase URL/key are fake and `fetch` is blocked (`src/test/setup.js`); render with `renderWithProviders` from `src/test/render.jsx`. A component that suspends on `use()` must be rendered inside an awaited `act`.
 - `npm run test:functions`: tests of the Edge functions' pure modules (`supabase/functions/_shared/*.ts`: Stripe signature, events, CORS) plus static checks of the functions
 - `npm run test:all`: lint, content check, component, security, functions and database tests, then the build
+- `npm run test:e2e`: Playwright in the **installed** Chrome/Edge against `dev:test` (TEST project only). Needs fictitious confirmed accounts created by `node scripts/e2e-seed.mjs <file outside the repo>` and `E2E_CREDS=<that file>`; the `cleanup` project deletes them through the UI at the end. See [e2e/README.md](e2e/README.md). Don't edit `src/data` while it runs (live reload breaks the lesson pass).
+- `node scripts/audit-tamil.mjs`: mechanical audit of the Tamil text, writes `docs/AUDIT-TAMOUL.md` and `docs/NOTES-TAMOULES-A-REDIGER.md`
+- Never run a plain `vite build` for audits: it reads `.env.local` (production). Use `--mode test`.
 - `npm run lint`: ESLint (flat config: recommended rules, `react-hooks`, `react-refresh`). It only lints `*.js`/`*.jsx`, not the Deno function.
 - `npm run check:content`: validate the lesson data against the programme
 - `npx supabase db push`: apply migrations to the linked project

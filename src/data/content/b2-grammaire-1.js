@@ -211,7 +211,7 @@ export default [
   {
     id: 17,
     cover: '📜',
-    title: 'Passé simple',
+    title: 'இலக்கியக் கடந்த காலம்: Passé simple',
     french: 'Passé simple : compréhension et emploi',
     description: 'இலக்கியம் மற்றும் வரலாற்றின் கடந்த காலம்.',
     explanation: [

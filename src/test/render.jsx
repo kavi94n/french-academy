@@ -9,6 +9,7 @@ export const signedOut = {
   profile: null,
   displayName: '',
   loading: false,
+  profileLoading: false,
   entitlements: null,
   entitlementsLoading: false,
   refreshEntitlements: () => {},

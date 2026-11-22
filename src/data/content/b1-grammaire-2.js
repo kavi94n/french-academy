@@ -216,7 +216,7 @@ export default [
   {
     id: 28,
     cover: '🎧',
-    title: 'Gérondif',
+    title: 'ஒரே நேரச் செயல்: Gérondif',
     french: 'Le gérondif',
     description: 'en + -ant — ஒரே நேரத்தில், வழிமுறை, நிபந்தனை.',
     explanation: [

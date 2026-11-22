@@ -163,6 +163,15 @@ describe('vérifications statiques des fonctions Edge', () => {
     assert.doesNotMatch(source, /TUTOR_DAILY_LIMIT|increment_tutor_usage/);
   });
 
+  test('tuteur : Opus 5.5 par défaut, seul Haiku 5.5 en option, repli serveur seulement pour Opus', () => {
+    const source = read('supabase/functions/ai-tutor/index.ts');
+    assert.ok(source.includes('const ALLOWED_MODELS = ["claude-opus-5-5", "claude-haiku-5-5"];'));
+    assert.ok(source.includes(': "claude-opus-5-5";'), 'Opus 5.5 par défaut');
+    assert.match(source, /MODEL === "claude-opus-5-5"\s+\? \{ betas: \["server-side-fallback-2026-07-01"\], fallbacks: "default"/);
+    assert.ok(source.includes('model: MODEL,'));
+    assert.doesNotMatch(source, /model: "claude-/, 'aucun modèle codé en dur dans la requête');
+  });
+
   test('le site ne contient aucune clé secrète ni la clé service_role', () => {
     const files = [];
     const walk = (dir) => {

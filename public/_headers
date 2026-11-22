@@ -1,0 +1,9 @@
+# En-têtes de sécurité recommandés (format Netlify / Cloudflare Pages ; à transposer pour un autre hébergeur).
+# NON TESTÉ en ligne : aucun hébergement n'a été choisi. À vérifier après déploiement (securityheaders.com).
+# Le site ne charge aucune ressource externe ; il appelle seulement Supabase (API et fonctions).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: microphone=(self), camera=(), geolocation=(), payment=()

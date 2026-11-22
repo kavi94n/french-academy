@@ -98,7 +98,7 @@
 
 .hero-label {
   display: inline-block;
-  color: #155eef;
+  color: #1048c7; /* contraste ≥ 4.5:1 sur #dbeafe (axe : color-contrast) */
   background: #dbeafe;
   padding: 9px 15px;
   border-radius: 30px;

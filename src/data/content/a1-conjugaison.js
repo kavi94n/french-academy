@@ -83,7 +83,7 @@ export default [
   {
     id: 37,
     cover: '💪',
-    title: 'Vouloir, Pouvoir, Devoir',
+    title: 'விருப்பம், இயலுமை, கடமை: Vouloir, Pouvoir, Devoir',
     french: 'Vouloir, pouvoir et devoir',
     description: 'விரும்புதல், முடிதல், வேண்டியிருத்தல் + infinitif.',
     explanation: [
@@ -296,7 +296,7 @@ export default [
     french: 'Le passé composé : introduction avec avoir et être',
     description: 'J’ai mangé, je suis allé — முடிந்த செயல்கள்.',
     explanation: [
-      'Passé composé = avoir அல்லது être (நிகழ்காலம்) + past participle. பெரும்பாலான வினைகள் avoir உடன்: "J’ai mangé", "Tu as fini", "Il a vu".',
+      'Passé composé = avoir அல்லது être (நிகழ்காலம்) + participe passé. பெரும்பாலான வினைகள் avoir உடன்: "J’ai mangé", "Tu as fini", "Il a vu".',
       'Participle: -er → -é (parler → parlé), -ir → -i (finir → fini). ஒழுங்கற்றவை: être → été, avoir → eu, faire → fait, voir → vu, prendre → pris.',
       'இயக்க வினைகள் (aller, venir, partir, arriver, entrer, sortir, naître, mourir...) être உடன்; participle பால்/எண்ணுக்கு ஏற்ப மாறும்: "Elle est allée", "Ils sont partis".'
     ],

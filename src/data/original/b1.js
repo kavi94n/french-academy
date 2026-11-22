@@ -5,7 +5,7 @@
 const B1 = [
   {
     id: 1,
-    title: 'Imparfait vs Passé composé',
+    title: 'இரண்டு கடந்த காலங்கள்: Imparfait / Passé composé',
     french: 'L’imparfait et le passé composé',
     description: 'கடந்த காலத்தின் இரண்டு வடிவங்களை வேறுபடுத்துதல்.',
     explanation: [
@@ -115,8 +115,8 @@ const B1 = [
     french: 'Les pronoms relatifs : qui, que, où, dont',
     description: 'வாக்கியங்களை இணைத்தல்.',
     explanation: [
-      '"qui" எழுவாயை (subject) மாற்றும்: "L’homme qui parle est mon père."',
-      '"que" செயப்படுபொருளை (object) மாற்றும்: "Le livre que je lis est intéressant."',
+      '"qui" எழுவாயை (sujet) மாற்றும்: "L’homme qui parle est mon père."',
+      '"que" செயப்படுபொருளை (COD) மாற்றும்: "Le livre que je lis est intéressant."',
       '"où" இடம் அல்லது நேரம்: "La ville où j’habite". "dont" = "de + ..." : "Le film dont je parle".'
     ],
     vocabulary: [
@@ -226,7 +226,7 @@ const B1 = [
     french: 'Le plus-que-parfait',
     description: 'கடந்த காலத்தில் இன்னொரு செயலுக்கு முன் நடந்தது.',
     explanation: [
-      'Plus-que-parfait = avoir / être (imparfait) + past participle: j’avais mangé, j’étais parti(e).',
+      'Plus-que-parfait = avoir / être (imparfait) + participe passé : j’avais mangé, j’étais parti(e).',
       'இரண்டு கடந்தகாலச் செயல்களில் முதலில் நடந்ததைக் காட்ட: "Quand je suis arrivé, le film avait déjà commencé" (நான் வந்தபோது படம் ஏற்கனவே தொடங்கியிருந்தது).',
       'passé composé போலவே "être" உடன் வரும் வினைச்சொற்களில் participle மாறும்: "Elle était déjà partie."'
     ],

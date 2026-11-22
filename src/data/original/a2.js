@@ -9,7 +9,7 @@ const A2 = [
     french: 'Le passé composé',
     description: 'முடிந்த செயல்களைப் பற்றிப் பேசுதல்.',
     explanation: [
-      'Passé composé = avoir/être (நிகழ்காலம்) + past participle. உதாரணம்: "J’ai mangé" (நான் சாப்பிட்டேன்).',
+      'Passé composé = avoir/être (நிகழ்காலம்) + participe passé. உதாரணம்: "J’ai mangé" (நான் சாப்பிட்டேன்).',
       '-er வினைச்சொற்களின் participle "-é" இல் முடியும்: parler → parlé, manger → mangé.',
       'இயக்க வினைச்சொற்கள் (aller, venir, partir, arriver...) "être" உடன் வரும்: "Je suis allé(e)". அப்போது participle பால்/எண்ணுக்கு ஏற்ப மாறும்.'
     ],

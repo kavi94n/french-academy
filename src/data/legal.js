@@ -7,6 +7,8 @@ export const LEGAL = {
   contactEmail: null, // adresse de contact (et pour les demandes RGPD)
   host: 'Supabase Inc. (base de données, authentification, fonctions)',
   siteHost: null, // hébergeur du site (ex. Netlify, Vercel…), selon le choix de déploiement
+  // Région du projet Supabase de PRODUCTION (le projet TEST est en eu-west-1, Irlande ; à vérifier pour la production).
+  dataRegion: null,
   lastUpdated: '2026-11-22'
 };
 

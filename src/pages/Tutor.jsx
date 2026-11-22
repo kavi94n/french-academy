@@ -95,13 +95,21 @@ function Tutor() {
     stopSpeaking();
     setError('');
     setListening(true);
+    let answered = false;
     stopListeningRef.current = listen({
       lang: micLang,
-      onResult: (transcript) => send(transcript),
+      onResult: (transcript) => {
+        answered = true;
+        send(transcript);
+      },
       onError: (code) => {
+        answered = true;
         if (code !== 'aborted') setError(speechErrorMessage(code));
       },
-      onEnd: () => setListening(false)
+      onEnd: () => {
+        setListening(false);
+        if (!answered) setError(speechErrorMessage('no-speech'));
+      }
     });
   }
 

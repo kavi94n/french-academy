@@ -34,3 +34,7 @@ coverage/
 *.njsproj
 *.sln
 *.sw?
+
+# Playwright
+e2e-results/
+e2e-full.log

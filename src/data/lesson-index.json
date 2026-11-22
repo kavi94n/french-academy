@@ -254,7 +254,7 @@
     },
     {
       "id": 37,
-      "title": "Vouloir, Pouvoir, Devoir",
+      "title": "விருப்பம், இயலுமை, கடமை: Vouloir, Pouvoir, Devoir",
       "french": "Vouloir, pouvoir et devoir",
       "description": "விரும்புதல், முடிதல், வேண்டியிருத்தல் + infinitif.",
       "cover": "💪"
@@ -769,7 +769,7 @@
   "B1": [
     {
       "id": 1,
-      "title": "Imparfait vs Passé composé",
+      "title": "இரண்டு கடந்த காலங்கள்: Imparfait / Passé composé",
       "french": "L’imparfait et le passé composé",
       "description": "கடந்த காலத்தின் இரண்டு வடிவங்களை வேறுபடுத்துதல்.",
       "cover": "⏳"
@@ -958,7 +958,7 @@
     },
     {
       "id": 28,
-      "title": "Gérondif",
+      "title": "ஒரே நேரச் செயல்: Gérondif",
       "french": "Le gérondif",
       "description": "en + -ant — ஒரே நேரத்தில், வழிமுறை, நிபந்தனை.",
       "cover": "🎧"
@@ -1149,7 +1149,7 @@
   "B2": [
     {
       "id": 1,
-      "title": "Subjonctif",
+      "title": "விருப்ப/தேவை வினை வடிவம்: Subjonctif",
       "french": "Le subjonctif présent",
       "description": "விருப்பம், தேவை, உணர்வு ஆகியவற்றை வெளிப்படுத்துதல்.",
       "cover": "🌈"
@@ -1184,7 +1184,7 @@
     },
     {
       "id": 6,
-      "title": "Gérondif",
+      "title": "ஒரே நேரச் செயல்: Gérondif",
       "french": "Le gérondif",
       "description": "en + participe présent — ஒரே நேரத்தில் நடக்கும் செயல்கள்.",
       "cover": "🎧"
@@ -1261,7 +1261,7 @@
     },
     {
       "id": 17,
-      "title": "Passé simple",
+      "title": "இலக்கியக் கடந்த காலம்: Passé simple",
       "french": "Passé simple : compréhension et emploi",
       "description": "இலக்கியம் மற்றும் வரலாற்றின் கடந்த காலம்.",
       "cover": "📜"

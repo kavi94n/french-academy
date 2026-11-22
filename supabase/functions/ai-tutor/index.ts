@@ -12,6 +12,14 @@ import { corsHeaders as buildCors, isAllowedOrigin, parseAllowedOrigins } from "
 const ALLOWED_ORIGINS = parseAllowedOrigins(Deno.env.get("ALLOWED_ORIGINS"));
 
 const LEVELS = ["A1", "A2", "B1", "B2"];
+// Model: Claude Opus 5.5 by default. TUTOR_MODEL=claude-haiku-5-5 switches to Haiku 5.5 (much cheaper;
+// a decision for the project owner, see docs/RAPPORT-FINAL-VALIDATION.md). Any other value is ignored.
+const ALLOWED_MODELS = ["claude-opus-5-5", "claude-haiku-5-5"];
+const MODEL = ALLOWED_MODELS.includes(Deno.env.get("TUTOR_MODEL") ?? "") ? Deno.env.get("TUTOR_MODEL")! : "claude-opus-5-5";
+// Server-side refusal fallbacks exist for Opus 5.5, not for Haiku 5.5 (the parameter would be rejected).
+const FALLBACK_OPTIONS = MODEL === "claude-opus-5-5"
+  ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }
+  : {};
 const MAX_HISTORY = 20;
 const MAX_MESSAGE_CHARS = 1000;
 
@@ -117,15 +125,14 @@ Deno.serve(async (req) => {
 
   try {
     const response = await anthropic.beta.messages.create({
-      model: "claude-opus-5-5",
+      model: MODEL,
       // Replies are short (read aloud), but thinking is always on with this model and counts
       // toward max_tokens: leave headroom so a reply is never cut off.
       max_tokens: 4096,
       // Automatic caching of the conversation prefix (history resent on every turn).
       cache_control: { type: "ephemeral" },
       output_config: { effort: "low" },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
+      ...FALLBACK_OPTIONS,
       system: systemPrompt(level, topic),
       messages,
     });

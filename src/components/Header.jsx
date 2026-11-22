@@ -10,8 +10,10 @@ function Header() {
 
   async function handleSignOut() {
     closeMenu();
-    await signOut();
+    // Leave the page first: on a protected page, ProtectedRoute would otherwise redirect to
+    // /connexion as soon as the session disappears (bug found by the real-browser tests).
     navigate('/');
+    await signOut();
   }
 
   return (

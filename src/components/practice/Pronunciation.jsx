@@ -43,10 +43,21 @@ function Pronunciation({ vocabulary, onRestart }) {
     setError('');
     setHeard(null);
     setListening(true);
+    // Recognition can end with neither a result nor an error (seen in real Chrome): always give feedback.
+    let answered = false;
     stopRef.current = listenFrench({
-      onResult: (best, alternatives) => setHeard({ text: best, score: bestPronunciationScore(alternatives, item.fr) }),
-      onError: (code) => setError(speechErrorMessage(code)),
-      onEnd: () => setListening(false)
+      onResult: (best, alternatives) => {
+        answered = true;
+        setHeard({ text: best, score: bestPronunciationScore(alternatives, item.fr) });
+      },
+      onError: (code) => {
+        answered = true;
+        setError(speechErrorMessage(code));
+      },
+      onEnd: () => {
+        setListening(false);
+        if (!answered) setError(speechErrorMessage('no-speech'));
+      }
     });
   }
 

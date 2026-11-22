@@ -24,10 +24,11 @@ function formFromProfile(profile, user) {
 }
 
 function Profile() {
-  const { user, profile } = useAuth();
-  // Le profil arrive après l'utilisateur : le formulaire est recréé une fois, à son arrivée
-  // (pas après chaque enregistrement, pour garder le message de confirmation).
-  return <ProfileForm key={profile ? 'loaded' : 'empty'} user={user} profile={profile} />;
+  const { user, profile, profileLoading } = useAuth();
+  // Le formulaire n'apparaît qu'une fois le profil chargé : sinon, une saisie faite avant son
+  // arrivée serait perdue (défaut trouvé par les tests en navigateur réel).
+  if (profileLoading) return <p className="page-loading">ஏற்றுகிறது...</p>;
+  return <ProfileForm user={user} profile={profile} />;
 }
 
 function ProfileForm({ user, profile }) {

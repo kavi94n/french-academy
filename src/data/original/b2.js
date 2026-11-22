@@ -5,7 +5,7 @@
 const B2 = [
   {
     id: 1,
-    title: 'Subjonctif',
+    title: 'விருப்ப/தேவை வினை வடிவம்: Subjonctif',
     french: 'Le subjonctif présent',
     description: 'விருப்பம், தேவை, உணர்வு ஆகியவற்றை வெளிப்படுத்துதல்.',
     explanation: [
@@ -79,7 +79,7 @@ const B2 = [
     french: 'La voix passive',
     description: 'Être + participe passé — செயலை முன்னிலைப்படுத்துதல்.',
     explanation: [
-      'செயப்பாட்டு வினை = être (தேவையான காலத்தில்) + past participle. செய்பவர் "par" மூலம் சொல்லப்படுவார்.',
+      'செயப்பாட்டு வினை = être (தேவையான காலத்தில்) + participe passé. செய்பவர் "par" மூலம் சொல்லப்படுவார்.',
       'செய்வினை: "Le chef prépare le repas." → செயப்பாட்டு வினை: "Le repas est préparé par le chef."',
       'Participle எழுவாயின் பால்/எண்ணுக்கு ஏற்ப மாறும்: "La lettre a été écrite."'
     ],
@@ -179,7 +179,7 @@ const B2 = [
   },
   {
     id: 6,
-    title: 'Gérondif',
+    title: 'ஒரே நேரச் செயல்: Gérondif',
     french: 'Le gérondif',
     description: 'en + participe présent — ஒரே நேரத்தில் நடக்கும் செயல்கள்.',
     explanation: [

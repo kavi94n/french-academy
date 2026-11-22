@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderWithProviders } from '../../test/render';
 
 // Voix simulée : la reconnaissance « entend » ce que le test décide.
-const speech = vi.hoisted(() => ({ heard: [], canListen: true, spoken: [] }));
+const speech = vi.hoisted(() => ({ heard: [], canListen: true, spoken: [], silent: false }));
 vi.mock('../../lib/speech', async (importOriginal) => {
   const real = await importOriginal();
   return {
@@ -14,7 +14,7 @@ vi.mock('../../lib/speech', async (importOriginal) => {
     speakFrench: (text) => speech.spoken.push(text),
     listenFrench: ({ onResult, onEnd }) => {
       queueMicrotask(() => {
-        onResult(speech.heard[0], speech.heard);
+        if (!speech.silent) onResult(speech.heard[0], speech.heard);
         onEnd();
       });
       return () => {};
@@ -37,6 +37,7 @@ beforeEach(() => {
   speech.heard = [];
   speech.canListen = true;
   speech.spoken = [];
+  speech.silent = false;
 });
 
 function open(tab) {
@@ -144,6 +145,16 @@ describe('exercices variés', () => {
     });
     expect(screen.getByRole('status')).toHaveTextContent('100%');
     expect(screen.getByRole('status')).toHaveTextContent('மிகச் சிறப்பு');
+  });
+
+  it('prononcer : fin de la reconnaissance sans résultat ni erreur -> message « rien entendu »', async () => {
+    const user = userEvent.setup();
+    await open(/உச்சரிக்க/);
+    speech.silent = true;
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: '🎙️ சொல்லுங்கள்' }));
+    });
+    expect(screen.getByRole('alert')).toHaveTextContent('எதுவும் கேட்கவில்லை');
   });
 
   it('prononcer sans reconnaissance vocale : explication, pas de bouton micro', async () => {

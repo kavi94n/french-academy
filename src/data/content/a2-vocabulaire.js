@@ -67,7 +67,7 @@ export default [
       'பணச் சொற்கள்: les espèces / le liquide (ரொக்கம்), la monnaie (சில்லறை), un billet (நோட்டு), une pièce (நாணயம்).'
     ],
     vocabulary: [
-      { emoji: '🏧', fr: 'le distributeur (DAB)', ta: 'ATM' },
+      { emoji: '🏧', fr: 'le distributeur (DAB)', ta: 'பணம் எடுக்கும் இயந்திரம் (ATM)' },
       { emoji: '💳', fr: 'la carte bancaire', ta: 'வங்கி அட்டை' },
       { emoji: '📒', fr: 'un compte bancaire', ta: 'வங்கிக் கணக்கு' },
       { emoji: '💸', fr: 'faire un virement', ta: 'பணம் அனுப்புதல்' },

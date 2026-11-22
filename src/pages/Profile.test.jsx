@@ -26,6 +26,12 @@ beforeEach(() => {
 });
 
 describe('profil', () => {
+  it('profil en cours de chargement : pas de formulaire (une saisie serait perdue à son arrivée)', () => {
+    page(signedIn({ profile: null, profileLoading: true }));
+    expect(screen.getByText('ஏற்றுகிறது...')).toBeInTheDocument();
+    expect(screen.queryByLabelText('முழுப் பெயர்')).not.toBeInTheDocument();
+  });
+
   it('pré-remplit le formulaire et enregistre les changements normalisés', async () => {
     const user = userEvent.setup();
     const updateProfile = vi.fn().mockResolvedValue({ error: null });

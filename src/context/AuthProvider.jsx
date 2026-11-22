@@ -6,6 +6,8 @@ import { AuthContext } from './auth-context';
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
+  // Id of the user whose profile request has completed (success or failure).
+  const [profileLoadedFor, setProfileLoadedFor] = useState(null);
   const [loading, setLoading] = useState(true);
   // { userId, value } : droits (formule effective) lus par my_entitlements() ; value null si erreur.
   const [entitlementsState, setEntitlementsState] = useState({ userId: null, value: null });
@@ -41,6 +43,7 @@ export function AuthProvider({ children }) {
         if (cancelled) return;
         if (error) console.error('Profile load failed:', error.message);
         setProfile(data ?? null);
+        setProfileLoadedFor(userId);
       });
 
     return () => {
@@ -90,6 +93,8 @@ export function AuthProvider({ children }) {
   const entitlements = userId && entitlementsState.userId === userId ? entitlementsState.value : null;
   const entitlementsLoading = Boolean(userId) && entitlementsState.userId !== userId;
 
+  const profileLoading = Boolean(userId) && profileLoadedFor !== userId;
+
   const displayName =
     currentProfile?.full_name || user?.user_metadata?.full_name || user?.email || '';
 
@@ -100,13 +105,14 @@ export function AuthProvider({ children }) {
       profile: currentProfile,
       displayName,
       loading,
+      profileLoading,
       entitlements,
       entitlementsLoading,
       refreshEntitlements,
       updateProfile,
       signOut
     }),
-    [session, user, currentProfile, displayName, loading, entitlements, entitlementsLoading,
+    [session, user, currentProfile, displayName, loading, profileLoading, entitlements, entitlementsLoading,
       refreshEntitlements, updateProfile, signOut]
   );
 
