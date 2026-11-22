@@ -1,6 +1,13 @@
+import { Link } from 'react-router-dom';
+
 function Footer() {
   return (
     <footer className="footer">
+      <nav className="footer-links" aria-label="சட்டத் தகவல்">
+        <Link to="/abonnement">சந்தா</Link>
+        <Link to="/conditions">பயன்பாட்டு விதிமுறைகள்</Link>
+        <Link to="/confidentialite">தனியுரிமைக் கொள்கை</Link>
+      </nav>
       <p>© {new Date().getFullYear()} பிரெஞ்சு அகாடமி. பிரெஞ்சு மொழியைக் கற்றுக்கொள்வோம்!</p>
     </footer>
   );

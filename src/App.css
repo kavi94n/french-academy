@@ -2280,3 +2280,45 @@ a.lesson-card {
 .mistake-right {
   color: #067647;
 }
+
+/* =========================
+   18. PAGES LÉGALES, CONSENTEMENT
+========================= */
+
+.legal-page {
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.legal-page h2 {
+  font-size: 19px;
+  margin-top: 24px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.auth-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.auth-consent input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+}

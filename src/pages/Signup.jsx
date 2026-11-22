@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import supabase from '../supabase';
 import { useAuth } from '../hooks/useAuth';
+import { LEGAL } from '../data/legal';
 import { translateAuthError } from '../lib/auth-errors';
 
 function Signup() {
@@ -15,6 +16,7 @@ function Signup() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [accepted, setAccepted] = useState(false);
 
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
@@ -34,6 +36,12 @@ function Signup() {
       return;
     }
 
+    if (!accepted) {
+      setIsError(true);
+      setMessage('தொடர, விதிமுறைகளையும் தனியுரிமைக் கொள்கையையும் ஏற்க வேண்டும்.');
+      return;
+    }
+
     setLoading(true);
 
     // Profile fields go into user metadata; a database trigger copies them
@@ -48,7 +56,9 @@ function Signup() {
           gender,
           // Optional (data minimisation): left empty, they become NULL in profiles.
           date_of_birth: dateOfBirth || null,
-          phone: phone.trim() || null
+          phone: phone.trim() || null,
+          // Proof of consent: version (date) of the terms and privacy policy accepted.
+          terms_version: LEGAL.lastUpdated
         }
       }
     });
@@ -172,6 +182,14 @@ function Signup() {
           minLength={6}
           required
         />
+
+        <label className="auth-consent">
+          <input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} required />{' '}
+          <span>
+            <Link to="/conditions" target="_blank">பயன்பாட்டு விதிமுறைகளையும்</Link>{' '}
+            <Link to="/confidentialite" target="_blank">தனியுரிமைக் கொள்கையையும்</Link> ஏற்கிறேன்.
+          </span>
+        </label>
 
         <button className="auth-submit" type="submit" disabled={loading}>
           {loading ? 'காத்திருக்கவும்...' : 'கணக்கை உருவாக்குங்கள்'}

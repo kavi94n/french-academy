@@ -62,6 +62,7 @@ describe('inscription', () => {
     await user.type(screen.getByPlaceholderText('உங்கள் மின்னஞ்சல்'), 'eleve@test.invalid');
     await user.type(screen.getByPlaceholderText('கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)'), 'premier-mot');
     await user.type(screen.getByPlaceholderText('கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்'), 'second-mot');
+    await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: 'கணக்கை உருவாக்குங்கள்' }));
     expect(await screen.findByText('இரண்டு கடவுச்சொற்களும் ஒன்றாக இல்லை!')).toBeInTheDocument();
     expect(auth.signUp).not.toHaveBeenCalled();
@@ -77,10 +78,11 @@ describe('inscription minimale (RGPD : minimisation des données)', () => {
     await user.type(screen.getByPlaceholderText('உங்கள் மின்னஞ்சல்'), 'eleve@test.invalid');
     await user.type(screen.getByPlaceholderText('கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)'), 'mot-de-passe');
     await user.type(screen.getByPlaceholderText('கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்'), 'mot-de-passe');
+    await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: 'கணக்கை உருவாக்குங்கள்' }));
     expect(auth.signUp).toHaveBeenCalledTimes(1);
     expect(auth.signUp.mock.calls[0][0].options.data).toEqual({
-      full_name: 'Kavi', gender: '', date_of_birth: null, phone: null
+      full_name: 'Kavi', gender: '', date_of_birth: null, phone: null, terms_version: '2026-11-22'
     });
     expect(await screen.findByText(/மின்னஞ்சலைச் சரிபாருங்கள்/)).toBeInTheDocument();
   });
@@ -93,8 +95,24 @@ describe('inscription minimale (RGPD : minimisation des données)', () => {
     await user.type(screen.getByPlaceholderText('உங்கள் மின்னஞ்சல்'), 'eleve@test.invalid');
     await user.type(screen.getByPlaceholderText('கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)'), 'mot-de-passe');
     await user.type(screen.getByPlaceholderText('கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்'), 'mot-de-passe');
+    await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: 'கணக்கை உருவாக்குங்கள்' }));
     expect(await screen.findByText(/ஏற்கனவே ஒரு கணக்கு உள்ளது/)).toBeInTheDocument();
     expect(screen.queryByText(/User already registered/)).not.toBeInTheDocument();
+  });
+});
+
+describe('acceptation des conditions', () => {
+  it('sans case cochée : aucun compte créé', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Signup />, { auth: signedOut, route: '/inscription' });
+    expect(screen.getByRole('link', { name: /விதிமுறைகளையும்/ })).toHaveAttribute('href', '/conditions');
+    expect(screen.getByRole('link', { name: /தனியுரிமைக் கொள்கையையும்/ })).toHaveAttribute('href', '/confidentialite');
+    await user.type(screen.getByPlaceholderText('உங்கள் முழுப் பெயர்'), 'Kavi');
+    await user.type(screen.getByPlaceholderText('உங்கள் மின்னஞ்சல்'), 'eleve@test.invalid');
+    await user.type(screen.getByPlaceholderText('கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)'), 'mot-de-passe');
+    await user.type(screen.getByPlaceholderText('கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்'), 'mot-de-passe');
+    await user.click(screen.getByRole('button', { name: 'கணக்கை உருவாக்குங்கள்' }));
+    expect(auth.signUp).not.toHaveBeenCalled();
   });
 });

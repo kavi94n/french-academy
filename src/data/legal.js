@@ -1,0 +1,13 @@
+// Informations légales de l'éditeur. À COMPLÉTER par le responsable avant tout lancement public
+// (null = non renseigné : les pages légales l'affichent comme « à compléter »).
+// Les textes des pages légales sont un modèle : ils doivent être validés par un juriste.
+export const LEGAL = {
+  publisher: null, // nom de la personne ou de la société éditrice
+  address: null, // adresse postale
+  contactEmail: null, // adresse de contact (et pour les demandes RGPD)
+  host: 'Supabase Inc. (base de données, authentification, fonctions)',
+  siteHost: null, // hébergeur du site (ex. Netlify, Vercel…), selon le choix de déploiement
+  lastUpdated: '2026-11-22'
+};
+
+export const PLACEHOLDER = '[நிரப்பப்பட வேண்டும்]';
