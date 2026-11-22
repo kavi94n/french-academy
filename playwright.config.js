@@ -26,6 +26,8 @@ export default defineConfig({
     channel: 'chrome',
     locale: 'ta-IN',
     trace: 'retain-on-failure',
+    // A stuck navigation fails after 30 s (Playwright's default is no limit), so retries apply.
+    navigationTimeout: 30_000,
     screenshot: 'only-on-failure'
   },
   projects: [

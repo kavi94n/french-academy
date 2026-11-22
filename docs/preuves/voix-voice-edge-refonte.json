@@ -1,0 +1,30 @@
+{
+ "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+ "voices": {
+  "total": 3,
+  "fr": [
+   "Microsoft Hortense - French (France) (fr-FR)",
+   "Microsoft Julie - French (France) (fr-FR)",
+   "Microsoft Paul - French (France) (fr-FR)"
+  ],
+  "ta": []
+ },
+ "ttsFr": {
+  "voice": "Microsoft Hortense - French (France)",
+  "started": 889,
+  "ended": 3801
+ },
+ "ttsTa": {
+  "skipped": "aucune voix tamoule installée"
+ },
+ "sttFr": {
+  "supported": true,
+  "error": "network",
+  "ms": 385
+ },
+ "sttTa": {
+  "supported": true,
+  "error": "network",
+  "ms": 480
+ }
+}

@@ -96,6 +96,11 @@ test('quota du tuteur sous 40 requêtes simultanées : exactement 30 acceptées 
   expect(entB.body[0]).toMatchObject({ plan_id: 'premium', tutor_used_today: 0 });
 });
 
+// Remet l'essai de A après les tests qui le font expirer : aucun autre fichier ne doit en dépendre.
+test.afterAll(() => {
+  runTestSql(`update public.subscriptions set trial_ends_at = now() + interval '1 month' where user_id = '${a.id}';`);
+});
+
 test('fin d’essai (date passée en base) : formule gratuite, A2–B2 verrouillés, tuteur refusé', async ({ page }) => {
   runTestSql(`update public.subscriptions set trial_ends_at = now() - interval '1 second' where user_id = '${a.id}';`);
   const ent = await rest('rpc/my_entitlements', { token: tokenA, method: 'POST', body: {} });
