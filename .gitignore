@@ -38,3 +38,6 @@ coverage/
 # Playwright
 e2e-results/
 e2e-full.log
+
+# Tutor evaluation outputs (may contain model replies)
+evals/out/

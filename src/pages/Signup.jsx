@@ -5,6 +5,14 @@ import { useAuth } from '../hooks/useAuth';
 import { LEGAL } from '../data/legal';
 import { translateAuthError } from '../lib/auth-errors';
 
+// Private beta (migration 20261127000000_beta_invites.sql): only announced when VITE_BETA_PRIVATE=true.
+const betaPrivate = import.meta.env.VITE_BETA_PRIVATE === 'true';
+const BETA_REFUSED = 'இந்த மின்னஞ்சல் பீட்டாவுக்கு அழைக்கப்படவில்லை. அழைப்பு கிடைத்த முகவரியைப் பயன்படுத்துங்கள்.';
+
+function isSignupRefusedByDatabase(error) {
+  return error?.code === 'unexpected_failure' || /database error saving new user/i.test(String(error?.message));
+}
+
 function Signup() {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -67,7 +75,9 @@ function Signup() {
 
     if (error) {
       setIsError(true);
-      setMessage(translateAuthError(error));
+      // Private beta: a non-invited address is refused by the database trigger, which Supabase Auth
+      // reports as a generic "Database error saving new user".
+      setMessage(betaPrivate && isSignupRefusedByDatabase(error) ? BETA_REFUSED : translateAuthError(error));
       return;
     }
 
@@ -97,6 +107,11 @@ function Signup() {
   return (
     <section className="auth-section">
       <h2>புதிய கணக்கை உருவாக்குங்கள்</h2>
+      {betaPrivate && (
+        <p className="subscription-banner free" role="note">
+          🔒 தனிப்பட்ட பீட்டா: அழைப்பு பெற்ற மின்னஞ்சல் முகவரிகள் மட்டுமே பதிவு செய்யலாம்.
+        </p>
+      )}
 
       <form onSubmit={handleSubmit}>
         <input

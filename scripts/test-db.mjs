@@ -35,7 +35,7 @@ const GRANTS = process.env.TEST_GRANTS_FILE
   ? readFileSync(process.env.TEST_GRANTS_FILE, 'utf8')
   : migration('20261123000000_api_grants.sql');
 // Migrations suivantes, appliquées dans l'ordre après les droits (sauf withLater: false).
-const LATER_NAMES = ['20261124000000_delete_account.sql', '20261125000000_subscriptions.sql', '20261126000000_subscriptions_index.sql'];
+const LATER_NAMES = ['20261124000000_delete_account.sql', '20261125000000_subscriptions.sql', '20261126000000_subscriptions_index.sql', '20261127000000_beta_invites.sql'];
 const LATER = LATER_NAMES.map(migration);
 
 const A = '11111111-1111-4111-8111-111111111111';
@@ -139,6 +139,8 @@ describe('migrations exécutées dans PostgreSQL', () => {
       select c.relname, c.relrowsecurity from pg_class c join pg_namespace n on n.oid = c.relnamespace
       where n.nspname = 'public' and c.relkind = 'r' order by 1`);
     assert.deepEqual(rows, [
+      { relname: 'app_settings', relrowsecurity: true },
+      { relname: 'beta_invites', relrowsecurity: true },
       { relname: 'lesson_progress', relrowsecurity: true },
       { relname: 'plans', relrowsecurity: true },
       { relname: 'profiles', relrowsecurity: true },
@@ -178,15 +180,15 @@ describe('migrations exécutées dans PostgreSQL', () => {
       where n.nspname = 'public' order by 1`);
     const byName = Object.fromEntries(rows.map((r) => [r.proname, r]));
     assert.deepEqual(Object.keys(byName),
-      ['consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'handle_new_user', 'increment_tutor_usage',
-        'my_entitlements', 'save_lesson_result', 'start_trial', 'touch_updated_at']);
+      ['consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'enforce_beta_invite', 'handle_new_user',
+        'increment_tutor_usage', 'my_entitlements', 'save_lesson_result', 'start_trial', 'touch_updated_at']);
     for (const name of ['consume_tutor_message', 'delete_my_account', 'my_entitlements']) {
       assert.deepEqual([byName[name].anon, byName[name].authenticated], [false, true], name);
     }
-    for (const name of ['effective_plan_id', 'start_trial']) {
+    for (const name of ['effective_plan_id', 'enforce_beta_invite', 'start_trial']) {
       assert.deepEqual([byName[name].anon, byName[name].authenticated], [false, false], name);
     }
-    for (const name of ['consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'handle_new_user',
+    for (const name of ['consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'enforce_beta_invite', 'handle_new_user',
       'increment_tutor_usage', 'my_entitlements', 'save_lesson_result', 'start_trial']) {
       assert.equal(byName[name].prosecdef, true, name);
     }
@@ -203,6 +205,7 @@ describe('migrations exécutées dans PostgreSQL', () => {
     const { rows } = await db.query(`
       select tgname, tgrelid::regclass::text as tbl from pg_trigger where not tgisinternal order by 1`);
     assert.deepEqual(rows, [
+      { tgname: 'on_auth_user_beta_invite', tbl: 'auth.users' },
       { tgname: 'on_auth_user_created', tbl: 'auth.users' },
       { tgname: 'on_auth_user_created_trial', tbl: 'auth.users' },
       { tgname: 'profiles_touch_updated_at', tbl: 'profiles' },
@@ -985,6 +988,85 @@ describe('script de vérification destiné à TEST (supabase/verification/tests-
     try {
       await db.query("update public.plans set tutor_daily_limit = 1000 where id = 'free'");
       await assert.rejects(db.exec(SCRIPT), /ÉCHEC S04/);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe('bêta privée : inscriptions sur invitation (20261127000000_beta_invites.sql)', () => {
+  const signupRaw = (db, id, email) => db.query('insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, $3)', [id, email, '{}']);
+
+  test('désactivé par défaut : toute inscription passe (aucun changement de comportement)', async () => {
+    const db = await freshDatabase();
+    try {
+      const { rows } = await db.query("select value from public.app_settings where key = 'beta_invite_only'");
+      assert.deepEqual(rows, [{ value: false }]);
+      await signupRaw(db, A, 'libre@test.invalid');
+      assert.equal((await db.query('select count(*)::int as n from public.profiles')).rows[0].n, 1);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('activé : adresse invitée acceptée (casse et espaces ignorés), autre adresse refusée sans compte', async () => {
+    const db = await freshDatabase();
+    try {
+      await db.query("insert into public.beta_invites (email, note) values ('eleve@test.invalid', 'bêta 1')");
+      await db.query("update public.app_settings set value = 'true' where key = 'beta_invite_only'");
+      await signupRaw(db, A, '  Eleve@Test.invalid ');
+      await assert.rejects(signupRaw(db, B, 'intrus@test.invalid'), /beta_invite_required/);
+      assert.deepEqual((await db.query('select count(*)::int as users from auth.users')).rows, [{ users: 1 }]);
+      assert.equal((await db.query('select count(*)::int as n from public.subscriptions')).rows[0].n, 1, 'essai ouvert pour l’invité seulement');
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('aucun accès client aux invitations ni aux réglages, ni à la fonction', async () => {
+    const db = await freshDatabase();
+    try {
+      await signupRaw(db, A, 'a@test.invalid');
+      for (const sql of [
+        'select * from public.beta_invites',
+        "insert into public.beta_invites (email) values ('moi@test.invalid')",
+        'select * from public.app_settings',
+        "update public.app_settings set value = 'false'"
+      ]) {
+        await expectError(as(db, student(A), (q) => q(sql)), '42501');
+        await expectError(as(db, anon, (q) => q(sql)), '42501');
+      }
+      const { rows } = await db.query(`select has_function_privilege('authenticated', 'public.enforce_beta_invite()', 'execute') as auth,
+        has_function_privilege('anon', 'public.enforce_beta_invite()', 'execute') as anon`);
+      assert.deepEqual(rows, [{ auth: false, anon: false }]);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('migration réexécutable, réglage conservé', async () => {
+    const db = await freshDatabase();
+    try {
+      await db.query("update public.app_settings set value = 'true' where key = 'beta_invite_only'");
+      await db.exec(LATER[LATER_NAMES.indexOf('20261127000000_beta_invites.sql')]);
+      assert.deepEqual((await db.query("select value from public.app_settings where key = 'beta_invite_only'")).rows, [{ value: true }]);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe('script de vérification destiné à TEST (supabase/verification/tests-beta-invites.sql)', () => {
+  const SCRIPT = readFileSync(new URL('../supabase/verification/tests-beta-invites.sql', import.meta.url), 'utf8');
+
+  test('réussit, puis tout est annulé (réglage toujours désactivé, aucun compte)', async () => {
+    const db = await freshDatabase();
+    try {
+      const results = await db.exec(SCRIPT);
+      assert.ok(results.some((r) => r.rows?.[0]?.resultat === "TOUS LES TESTS D'INVITATION RÉUSSIS"));
+      assert.equal((await db.query('select count(*)::int as n from auth.users')).rows[0].n, 0);
+      assert.deepEqual((await db.query("select value from public.app_settings where key = 'beta_invite_only'")).rows, [{ value: false }]);
+      assert.equal((await db.query('select count(*)::int as n from public.beta_invites')).rows[0].n, 0);
     } finally {
       await db.close();
     }

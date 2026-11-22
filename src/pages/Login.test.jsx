@@ -116,3 +116,19 @@ describe('acceptation des conditions', () => {
     expect(auth.signUp).not.toHaveBeenCalled();
   });
 });
+
+describe('bêta privée (VITE_BETA_PRIVATE)', () => {
+  it('désactivée par défaut : pas d’avis, erreur de base traduite de façon générique', async () => {
+    const user = userEvent.setup();
+    auth.signUp.mockResolvedValue({ data: {}, error: { code: 'unexpected_failure', message: 'Database error saving new user' } });
+    renderWithProviders(<Signup />, { auth: signedOut, route: '/inscription' });
+    expect(screen.queryByText(/தனிப்பட்ட பீட்டா/)).not.toBeInTheDocument();
+    await user.type(screen.getByPlaceholderText('உங்கள் முழுப் பெயர்'), 'Kavi');
+    await user.type(screen.getByPlaceholderText('உங்கள் மின்னஞ்சல்'), 'intrus@test.invalid');
+    await user.type(screen.getByPlaceholderText('கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)'), 'mot-de-passe');
+    await user.type(screen.getByPlaceholderText('கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்'), 'mot-de-passe');
+    await user.click(screen.getByRole('checkbox'));
+    await user.click(screen.getByRole('button', { name: 'கணக்கை உருவாக்குங்கள்' }));
+    expect(await screen.findByText(/ஏதோ தவறு நடந்துவிட்டது/)).toBeInTheDocument();
+  });
+});

@@ -25,6 +25,8 @@ Run these from `french-academy/`:
 - `npm run test:functions`: tests of the Edge functions' pure modules (`supabase/functions/_shared/*.ts`: Stripe signature, events, CORS) plus static checks of the functions
 - `npm run test:all`: lint, content check, component, security, functions and database tests, then the build
 - `npm run test:e2e`: Playwright in the **installed** Chrome/Edge against `dev:test` (TEST project only). Needs fictitious confirmed accounts created by `node scripts/e2e-seed.mjs <file outside the repo>` and `E2E_CREDS=<that file>`; the `cleanup` project deletes them through the UI at the end. See [e2e/README.md](e2e/README.md). Don't edit `src/data` while it runs (live reload breaks the lesson pass).
+- `node scripts/tutor-eval.mjs`: Haiku 5.5 / Opus 5.5 comparison on `evals/tutor-scenarios.json`. Budget simulation only by default; a paid run needs `--execute --authorized-by=… --max-usd=…` and a key, and is refused if the worst case exceeds the cap. The tutor prompt lives in `supabase/functions/_shared/tutor.ts` (shared by `ai-tutor` and the eval).
+- **Private beta:** migration `20261127000000_beta_invites.sql` adds an invite-only switch (`app_settings.beta_invite_only`, off by default; invited emails in `beta_invites`, no client access). `VITE_BETA_PRIVATE=true` shows the notice on signup. See docs/PLAN-BETA-PRIVEE.md.
 - `node scripts/audit-tamil.mjs`: mechanical audit of the Tamil text, writes `docs/AUDIT-TAMOUL.md` and `docs/NOTES-TAMOULES-A-REDIGER.md`
 - Never run a plain `vite build` for audits: it reads `.env.local` (production). Use `--mode test`.
 - `npm run lint`: ESLint (flat config: recommended rules, `react-hooks`, `react-refresh`). It only lints `*.js`/`*.jsx`, not the Deno function.

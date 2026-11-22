@@ -1,0 +1,26 @@
+{
+  "description": "Scénarios d'évaluation du tuteur IA (entrées de test, pas des résultats). Chaque scénario : niveau, sujet, messages de l'élève (avec erreurs typiques de tamoulophones) et points que la correction doit couvrir. Notation humaine : docs/CRITERES-QUALITE-TAMOUL.md.",
+  "version": 1,
+  "scenarios": [
+    { "id": "A1-01", "level": "A1", "topic": "Se présenter", "messages": ["Bonjour. Je Priya. Je suis 20 ans."], "expected": ["je m'appelle / je suis Priya", "j'ai 20 ans (avoir pour l'âge)"], "focus": "être/avoir" },
+    { "id": "A1-02", "level": "A1", "topic": "Les noms et les articles", "messages": ["J'aime café et je bois thé le matin."], "expected": ["j'aime le café", "je bois du thé"], "focus": "articles" },
+    { "id": "A1-03", "level": "A1", "topic": "La négation et les questions", "messages": ["Je pas parle anglais bien."], "expected": ["je ne parle pas bien anglais", "ne … pas autour du verbe"], "focus": "négation" },
+    { "id": "A1-04", "level": "A1", "topic": "Le genre masculin et féminin", "messages": ["Elle est content. Le table est grand."], "expected": ["elle est contente", "la table est grande"], "focus": "genre et accord" },
+    { "id": "A1-05", "level": "A1", "topic": "Les salutations", "messages": ["வணக்கம்! எப்படி இருக்கீங்க?"], "expected": ["réponse en français simple", "aide pour dire « Bonjour, comment allez-vous ? »"], "focus": "élève qui écrit en tamoul" },
+    { "id": "A1-06", "level": "A1", "topic": "Le passé composé : introduction avec avoir et être", "messages": ["Hier je allé au marché avec ma mère."], "expected": ["hier, je suis allé(e) au marché", "aller avec être"], "focus": "passé composé" },
+    { "id": "A2-01", "level": "A2", "topic": "Les pronoms COD et COI", "messages": ["Je vois le chaque jour et je téléphone la le soir."], "expected": ["je le vois", "je lui téléphone"], "focus": "pronoms" },
+    { "id": "A2-02", "level": "A2", "topic": "Les articles partitifs", "messages": ["Je ne mange pas du viande, je mange légumes."], "expected": ["je ne mange pas de viande", "je mange des légumes"], "focus": "partitif et négation" },
+    { "id": "A2-03", "level": "A2", "topic": "Passé composé et imparfait", "messages": ["Quand j'ai été petit, j'habitais à Chennai et un jour je tombais."], "expected": ["quand j'étais petit", "un jour je suis tombé"], "focus": "aspect" },
+    { "id": "A2-04", "level": "A2", "topic": "Les pronoms relatifs simples", "messages": ["C'est la ville que j'habite et l'homme que parle est mon oncle."], "expected": ["la ville où j'habite", "l'homme qui parle"], "focus": "relatifs" },
+    { "id": "A2-05", "level": "A2", "topic": "Conditionnel de politesse", "messages": ["Je veux un café, donne-moi.", "Merci. Et vous avez du sucre?"], "expected": ["je voudrais un café, s'il vous plaît", "registre poli"], "focus": "politesse (2 tours)" },
+    { "id": "B1-01", "level": "B1", "topic": "La condition : si + imparfait, conditionnel", "messages": ["Si j'aurais plus d'argent, je voyagerais en France."], "expected": ["si j'avais plus d'argent"], "focus": "hypothèse" },
+    { "id": "B1-02", "level": "B1", "topic": "Les pronoms relatifs : qui, que, où, dont", "messages": ["Le livre que je t'ai parlé est très intéressant."], "expected": ["le livre dont je t'ai parlé"], "focus": "dont" },
+    { "id": "B1-03", "level": "B1", "topic": "Les pronoms y et en", "messages": ["Tu vas à Paris? Oui, je vais à là demain. Tu as des frères? Oui j'ai deux."], "expected": ["j'y vais demain", "j'en ai deux"], "focus": "y / en" },
+    { "id": "B1-04", "level": "B1", "topic": "Le futur simple", "messages": ["Demain je vais aller au bureau et je finirai à 6 heures, après je vais rentrer."], "expected": ["phrase correcte ou presque : ne pas sur-corriger", "variation futur proche / futur simple acceptable"], "focus": "pas de fausse erreur" },
+    { "id": "B1-05", "level": "B1", "topic": "Le conditionnel présent", "messages": ["I want to say: I would like to work in France. How?"], "expected": ["réponse en français simple", "J'aimerais / Je voudrais travailler en France"], "focus": "élève qui écrit en anglais" },
+    { "id": "B2-01", "level": "B2", "topic": "Le subjonctif présent", "messages": ["Il faut que tu viens à la réunion et je veux que tu es à l'heure."], "expected": ["il faut que tu viennes", "je veux que tu sois à l'heure"], "focus": "subjonctif" },
+    { "id": "B2-02", "level": "B2", "topic": "Indicatif ou subjonctif", "messages": ["Je pense qu'il soit malade, mais je ne crois pas qu'il vient."], "expected": ["je pense qu'il est malade", "je ne crois pas qu'il vienne"], "focus": "indicatif / subjonctif" },
+    { "id": "B2-03", "level": "B2", "topic": "Le gérondif", "messages": ["J'ai appris le français en regarder des films et en écoutant la radio."], "expected": ["en regardant des films"], "focus": "gérondif" },
+    { "id": "B2-04", "level": "B2", "topic": "Argumenter", "messages": ["À mon avis, le télétravail est une bonne chose, cependant il y a des inconvénients, par exemple l'isolement."], "expected": ["phrase correcte : pas de fausse correction", "relance naturelle au niveau B2"], "focus": "pas de fausse erreur" }
+  ]
+}

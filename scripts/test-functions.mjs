@@ -131,6 +131,38 @@ describe('paramètres de Stripe Checkout', () => {
   });
 });
 
+describe('tuteur : module partagé et outil de comparaison (aucun appel)', () => {
+  test('ai-tutor utilise le module partagé (mêmes instructions que l’évaluation)', async () => {
+    const source = read('supabase/functions/ai-tutor/index.ts');
+    assert.match(source, /from "\.\.\/_shared\/tutor\.ts"/);
+    assert.doesNotMatch(source, /function systemPrompt|function parseReply|function sanitizeHistory/);
+    const { parseReply, sanitizeHistory, systemPrompt } = await import('../supabase/functions/_shared/tutor.ts');
+    assert.match(systemPrompt('A2', 'Les pronoms'), /CEFR level is A2\. They are practising the topic: "Les pronoms"/);
+    assert.deepEqual(parseReply('FR: Bonjour !\nTA: வணக்கம்'), { french: 'Bonjour !', tamil: 'வணக்கம்' });
+    assert.deepEqual(parseReply('Bonjour'), { french: 'Bonjour', tamil: '' });
+    assert.equal(sanitizeHistory([{ role: 'assistant', content: 'x' }]), null);
+    assert.deepEqual(sanitizeHistory([{ role: 'assistant', content: 'x' }, { role: 'user', content: 'y' }]), [{ role: 'user', content: 'y' }]);
+  });
+
+  test('budget : pire cas = max_tokens atteint à chaque appel ; exécution refusée sans toutes les conditions', async () => {
+    const { estimateTokens, executionRefusals, planBudget, worstCaseUsd } = await import('./tutor-eval.mjs');
+    assert.ok(estimateTokens('வணக்கம்') > estimateTokens('bonjour'), 'le tamoul compte plus de jetons');
+    assert.equal(worstCaseUsd('claude-opus-5-5', 1000), (1000 * 4 + 4096 * 20) / 1e6);
+    const scenarios = JSON.parse(read('evals/tutor-scenarios.json')).scenarios;
+    assert.equal(scenarios.length, 20);
+    assert.deepEqual([...new Set(scenarios.map((s) => s.level))], ['A1', 'A2', 'B1', 'B2']);
+    const plan = planBudget(scenarios);
+    assert.ok(plan.worstTotalUsd < 3, `pire cas ${plan.worstTotalUsd}`);
+    const env = { ANTHROPIC_API_KEY: 'cle-fictive' };
+    assert.equal(executionRefusals({ args: [], env, plan }).length > 0, true, 'simulation par défaut');
+    assert.equal(executionRefusals({ args: ['--execute', '--max-usd=3'], env, plan }).some((r) => r.includes('authorized-by')), true);
+    assert.equal(executionRefusals({ args: ['--execute', '--authorized-by=X Y', '--max-usd=0.5'], env, plan }).some((r) => r.includes('pire cas')), true);
+    assert.equal(executionRefusals({ args: ['--execute', '--authorized-by=X Y', '--max-usd=50'], env, plan }).some((r) => r.includes('20 $')), true);
+    assert.equal(executionRefusals({ args: ['--execute', '--authorized-by=X Y', '--max-usd=3'], env: {}, plan }).some((r) => r.includes('ANTHROPIC_API_KEY')), true);
+    assert.deepEqual(executionRefusals({ args: ['--execute', '--authorized-by=X Y', '--max-usd=3'], env, plan }), []);
+  });
+});
+
 describe('scénarios de coût du tuteur (scripts/cost-scenarios.mjs, théoriques)', () => {
   test('formule : entrée × prix + sortie × prix, cache seulement pour Opus', async () => {
     const { messageCost } = await import('./cost-scenarios.mjs');

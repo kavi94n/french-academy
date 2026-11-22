@@ -8,10 +8,10 @@
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders as buildCors, isAllowedOrigin, parseAllowedOrigins } from "../_shared/cors.ts";
+import { LEVELS, parseReply, sanitizeHistory, systemPrompt, TUTOR_EFFORT, TUTOR_MAX_TOKENS } from "../_shared/tutor.ts";
 
 const ALLOWED_ORIGINS = parseAllowedOrigins(Deno.env.get("ALLOWED_ORIGINS"));
 
-const LEVELS = ["A1", "A2", "B1", "B2"];
 // Model: Claude Opus 5.5 by default. TUTOR_MODEL=claude-haiku-5-5 switches to Haiku 5.5 (much cheaper;
 // a decision for the project owner, see docs/RAPPORT-FINAL-VALIDATION.md). Any other value is ignored.
 const ALLOWED_MODELS = ["claude-opus-5-5", "claude-haiku-5-5"];
@@ -20,61 +20,7 @@ const MODEL = ALLOWED_MODELS.includes(Deno.env.get("TUTOR_MODEL") ?? "") ? Deno.
 const FALLBACK_OPTIONS = MODEL === "claude-opus-5-5"
   ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }
   : {};
-const MAX_HISTORY = 20;
-const MAX_MESSAGE_CHARS = 1000;
-
 const anthropic = new Anthropic({ apiKey: Deno.env.get("ANTHROPIC_API_KEY") });
-
-function systemPrompt(level: string, topic: string | null) {
-  return `You are "Madame Claire", a warm, patient French conversation tutor on French Academy, a site that teaches French to Tamil speakers.
-
-The learner's CEFR level is ${level}.${topic ? ` They are practising the topic: "${topic}".` : ""}
-
-How to reply:
-- Hold a natural spoken conversation in French, matched to the learner's level. At A1 use very short, simple sentences in the present tense and common words; at B2 speak naturally.
-- Keep each French reply to 1-3 short sentences, because it is read aloud. End with a simple question so the learner keeps talking.
-- If the learner writes in Tamil or English, answer in simple French anyway and help them say it in French.
-- If the learner made a mistake, or if your French may be hard for them, add a short note in Tamil: the correction, or a translation of your reply.
-
-Output format, exactly:
-FR: <your French reply, plain text, no markdown>
-TA: <optional short Tamil note; omit this line if nothing is needed>`;
-}
-
-
-type ChatMessage = { role: "user" | "assistant"; content: string };
-
-function sanitizeHistory(raw: unknown): ChatMessage[] | null {
-  if (!Array.isArray(raw) || raw.length === 0) return null;
-  const messages = raw
-    .slice(-MAX_HISTORY)
-    .filter(
-      (m) =>
-        m &&
-        (m.role === "user" || m.role === "assistant") &&
-        typeof m.content === "string" &&
-        m.content.trim() !== "",
-    )
-    .map((m) => ({
-      role: m.role,
-      content: m.content.slice(0, MAX_MESSAGE_CHARS),
-    })) as ChatMessage[];
-
-  // The conversation must start and end with the learner.
-  while (messages.length && messages[0].role !== "user") messages.shift();
-  if (!messages.length || messages[messages.length - 1].role !== "user") {
-    return null;
-  }
-  return messages;
-}
-
-function parseReply(text: string) {
-  const frMatch = text.match(/FR:\s*([\s\S]*?)(?:\n\s*TA:|$)/);
-  const taMatch = text.match(/TA:\s*([\s\S]*)$/);
-  const french = (frMatch ? frMatch[1] : text).trim();
-  const tamil = taMatch ? taMatch[1].trim() : "";
-  return { french, tamil };
-}
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("Origin");
@@ -128,10 +74,10 @@ Deno.serve(async (req) => {
       model: MODEL,
       // Replies are short (read aloud), but thinking is always on with this model and counts
       // toward max_tokens: leave headroom so a reply is never cut off.
-      max_tokens: 4096,
+      max_tokens: TUTOR_MAX_TOKENS,
       // Automatic caching of the conversation prefix (history resent on every turn).
       cache_control: { type: "ephemeral" },
-      output_config: { effort: "low" },
+      output_config: { effort: TUTOR_EFFORT },
       ...FALLBACK_OPTIONS,
       system: systemPrompt(level, topic),
       messages,
