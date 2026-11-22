@@ -33,6 +33,24 @@ try {
       if (!lesson.explanation?.length) warn(`${key}: no explanation`);
       if (!lesson.vocabulary?.length) warn(`${key}: no vocabulary`);
       if (!lesson.quiz?.length) warn(`${key}: no quiz`);
+      if (lesson.exercises || lesson.objectives) {
+        const tamil = /[஀-௿]/;
+        for (const objective of lesson.objectives ?? []) if (!tamil.test(objective)) warn(`${key}: objective not in Tamil`);
+        for (const [difficulty, list] of Object.entries(lesson.exercises ?? {})) {
+          if (!['easy', 'medium', 'hard'].includes(difficulty)) warn(`${key}: unknown exercise difficulty ${difficulty}`);
+          const prompts = list.map((e) => e.prompt);
+          if (new Set(prompts).size !== prompts.length) warn(`${key}: duplicate ${difficulty} exercise prompts`);
+          list.forEach((exercise, index) => {
+            const where = `${key}: ${difficulty} ${index + 1}`;
+            if (!['choice', 'fill', 'fix', 'translate'].includes(exercise.type)) warn(`${where} unknown type`);
+            if (!exercise.explanation || !tamil.test(exercise.explanation)) warn(`${where} explanation missing or not in Tamil`);
+            if (exercise.type === 'choice') {
+              if (!Number.isInteger(exercise.answer) || exercise.answer < 0 || exercise.answer >= (exercise.options ?? []).length) warn(`${where} answer out of range`);
+            } else if (typeof exercise.answer !== 'string' || !exercise.answer.trim()) warn(`${where} missing expected answer`);
+          });
+        }
+        for (const example of lesson.examples ?? []) if (!example.fr || !tamil.test(example.ta ?? '')) warn(`${key}: example without Tamil translation`);
+      }
       if (lesson.tamilNotes) {
         const notes = lesson.tamilNotes;
         if (typeof notes.contrast !== 'string' || notes.contrast.length < 40) warn(`${key}: tamilNotes.contrast missing or too short`);

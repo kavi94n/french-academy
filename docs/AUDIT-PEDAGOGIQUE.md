@@ -4,7 +4,7 @@ Généré par `node scripts/audit-pedagogy.mjs` à partir des données réelles 
 
 ## Synthèse
 - Leçons : 209 (A1 56, A2 53, B1 54, B2 46) ; sujets du programme : A1 55, A2 56, B1 56, B2 56
-- Statut : incomplète 209
+- Statut : incomplète 207 · complète 2
 - Catégories existantes : grammaire 98, conjugaison 32, vocabulaire 79, hors programme 0
 - Catégories absentes en tant que parcours : prononciation, compréhension orale, compréhension écrite, expression orale, expression écrite, évaluations de fin de niveau
 - Sujets en double dans un niveau : aucun
@@ -14,22 +14,22 @@ Généré par `node scripts/audit-pedagogy.mjs` à partir des données réelles 
 |---|---|---|
 | titre | 209 | 100 % |
 | niveau | 209 | 100 % |
-| objectifs | 0 | 0 % |
-| explication détaillée en tamoul | 0 | 0 % |
+| objectifs | 2 | 1 % |
+| explication détaillée en tamoul | 2 | 1 % |
 | règles et structures | 64 | 31 % |
-| formation des phrases | 28 | 13 % |
-| exemples en français | 0 | 0 % |
-| traduction tamoule des exemples | 0 | 0 % |
+| formation des phrases | 29 | 14 % |
+| exemples en français | 2 | 1 % |
+| traduction tamoule des exemples | 2 | 1 % |
 | erreurs fréquentes des tamoulophones | 14 | 7 % |
-| comparaison avec des notions proches | 44 | 21 % |
+| comparaison avec des notions proches | 46 | 22 % |
 | vocabulaire utile | 183 | 88 % |
-| exercices faciles | 0 | 0 % |
-| exercices intermédiaires | 0 | 0 % |
-| exercices difficiles | 0 | 0 % |
-| correction détaillée | 0 | 0 % |
-| résumé | 0 | 0 % |
+| exercices faciles | 2 | 1 % |
+| exercices intermédiaires | 2 | 1 % |
+| exercices difficiles | 2 | 1 % |
+| correction détaillée | 2 | 1 % |
+| résumé | 2 | 1 % |
 | petit test final | 209 | 100 % |
-| conseils pour la conversation réelle | 0 | 0 % |
+| conseils pour la conversation réelle | 2 | 1 % |
 
 ## Lecture
 - Les leçons existantes réutilisables : titre, explication courte en tamoul (médiane ~370 caractères), vocabulaire (≥ 4 entrées), quiz de 3 questions, illustrations pour une partie d'entre elles, notes contrastives pour 14 leçons.
@@ -44,14 +44,14 @@ Généré par `node scripts/audit-pedagogy.mjs` à partir des données réelles 
 | A1-3 | vocabulaire | Se présenter | 4/18 | incomplète |
 | A1-4 | vocabulaire | Les nombres et les dates | 6/18 | incomplète |
 | A1-5 | grammaire | Les pronoms personnels | 5/18 | incomplète |
-| A1-6 | conjugaison | Les verbes être et avoir | 6/18 | incomplète |
+| A1-6 | conjugaison | Les verbes être et avoir | 18/18 | complète |
 | A1-7 | grammaire | Les noms et les articles | 6/18 | incomplète |
 | A1-8 | conjugaison | Le présent | 5/18 | incomplète |
 | A1-9 | vocabulaire | La famille | 5/18 | incomplète |
 | A1-10 | vocabulaire | Les couleurs et les vêtements | 4/18 | incomplète |
 | A1-11 | vocabulaire | La nourriture | 4/18 | incomplète |
 | A1-12 | vocabulaire | L’heure | 4/18 | incomplète |
-| A1-13 | grammaire | La négation et les questions | 7/18 | incomplète |
+| A1-13 | grammaire | La négation et les questions | 18/18 | complète |
 | A1-14 | grammaire | Les accents français | 5/18 | incomplète |
 | A1-15 | grammaire | Les articles indéfinis : un, une, des | 5/18 | incomplète |
 | A1-16 | grammaire | Les articles contractés : au, aux, du, des | 5/18 | incomplète |

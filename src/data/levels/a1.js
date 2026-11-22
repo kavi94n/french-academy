@@ -3,7 +3,8 @@
 import original from '../original/a1';
 import { buildLevel } from '../level-data';
 import tamilNotes from '../tamil-notes/a1';
+import enrichments from '../enrichments/a1';
 
 const contentModules = import.meta.glob('../content/a1-*.js', { eager: true });
 
-export default buildLevel('A1', original, Object.values(contentModules).map((module) => module.default), tamilNotes);
+export default buildLevel('A1', original, Object.values(contentModules).map((module) => module.default), tamilNotes, enrichments);

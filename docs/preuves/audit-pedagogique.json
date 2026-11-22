@@ -1,27 +1,28 @@
 {
- "date": "2026-11-22T12:14:12.509Z",
+ "date": "2026-11-22T12:35:42.955Z",
  "byStatus": {
-  "incomplète": 209
+  "incomplète": 207,
+  "complète": 2
  },
  "bySection": {
   "titre": 209,
   "niveau": 209,
-  "objectifs": 0,
-  "explication détaillée en tamoul": 0,
+  "objectifs": 2,
+  "explication détaillée en tamoul": 2,
   "règles et structures": 64,
-  "formation des phrases": 28,
-  "exemples en français": 0,
-  "traduction tamoule des exemples": 0,
+  "formation des phrases": 29,
+  "exemples en français": 2,
+  "traduction tamoule des exemples": 2,
   "erreurs fréquentes des tamoulophones": 14,
-  "comparaison avec des notions proches": 44,
+  "comparaison avec des notions proches": 46,
   "vocabulaire utile": 183,
-  "exercices faciles": 0,
-  "exercices intermédiaires": 0,
-  "exercices difficiles": 0,
-  "correction détaillée": 0,
-  "résumé": 0,
+  "exercices faciles": 2,
+  "exercices intermédiaires": 2,
+  "exercices difficiles": 2,
+  "correction détaillée": 2,
+  "résumé": 2,
   "petit test final": 209,
-  "conseils pour la conversation réelle": 0
+  "conseils pour la conversation réelle": 2
  },
  "rows": [
   {
@@ -184,25 +185,25 @@
    "present": {
     "titre": true,
     "niveau": true,
-    "objectifs": false,
-    "explication détaillée en tamoul": false,
+    "objectifs": true,
+    "explication détaillée en tamoul": true,
     "règles et structures": true,
-    "formation des phrases": false,
-    "exemples en français": false,
-    "traduction tamoule des exemples": false,
+    "formation des phrases": true,
+    "exemples en français": true,
+    "traduction tamoule des exemples": true,
     "erreurs fréquentes des tamoulophones": true,
-    "comparaison avec des notions proches": false,
+    "comparaison avec des notions proches": true,
     "vocabulaire utile": true,
-    "exercices faciles": false,
-    "exercices intermédiaires": false,
-    "exercices difficiles": false,
-    "correction détaillée": false,
-    "résumé": false,
+    "exercices faciles": true,
+    "exercices intermédiaires": true,
+    "exercices difficiles": true,
+    "correction détaillée": true,
+    "résumé": true,
     "petit test final": true,
-    "conseils pour la conversation réelle": false
+    "conseils pour la conversation réelle": true
    },
-   "count": 6,
-   "status": "incomplète"
+   "count": 18,
+   "status": "complète"
   },
   {
    "key": "A1-7",
@@ -394,25 +395,25 @@
    "present": {
     "titre": true,
     "niveau": true,
-    "objectifs": false,
-    "explication détaillée en tamoul": false,
+    "objectifs": true,
+    "explication détaillée en tamoul": true,
     "règles et structures": true,
     "formation des phrases": true,
-    "exemples en français": false,
-    "traduction tamoule des exemples": false,
+    "exemples en français": true,
+    "traduction tamoule des exemples": true,
     "erreurs fréquentes des tamoulophones": true,
-    "comparaison avec des notions proches": false,
+    "comparaison avec des notions proches": true,
     "vocabulaire utile": true,
-    "exercices faciles": false,
-    "exercices intermédiaires": false,
-    "exercices difficiles": false,
-    "correction détaillée": false,
-    "résumé": false,
+    "exercices faciles": true,
+    "exercices intermédiaires": true,
+    "exercices difficiles": true,
+    "correction détaillée": true,
+    "résumé": true,
     "petit test final": true,
-    "conseils pour la conversation réelle": false
+    "conseils pour la conversation réelle": true
    },
-   "count": 7,
-   "status": "incomplète"
+   "count": 18,
+   "status": "complète"
   },
   {
    "key": "A1-14",

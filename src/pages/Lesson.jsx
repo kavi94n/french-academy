@@ -4,6 +4,8 @@ import LessonVisual from '../components/LessonVisual';
 import LevelLock from '../components/LevelLock';
 import Practice from '../components/practice/Practice';
 import TamilNotes from '../components/TamilNotes';
+import GradedExercises from '../components/lesson/GradedExercises';
+import { Comparison, ConversationTips, Details, DraftNotice, Examples, Objectives, RulesAndFormation, Summary } from '../components/lesson/LessonParts';
 import Quiz from '../components/Quiz';
 import SpeakableText from '../components/SpeakableText';
 import SpeakButton from '../components/SpeakButton';
@@ -118,7 +120,10 @@ function LessonView({ niveau, lesson }) {
         </h2>
         <p>{lesson.description}</p>
         <SpeechModeSelector />
+        <DraftNotice lesson={lesson} />
       </header>
+
+      <Objectives lesson={lesson} />
 
       <section className="lesson-block">
         <h3>📖 விளக்கம்</h3>
@@ -130,7 +135,11 @@ function LessonView({ niveau, lesson }) {
         ))}
       </section>
 
+      <Details lesson={lesson} />
+      <RulesAndFormation lesson={lesson} />
+      <Examples lesson={lesson} />
       <TamilNotes notes={lesson.tamilNotes} />
+      <Comparison lesson={lesson} />
 
       <section className="lesson-block">
         <h3>🗣️ சொற்களும் சொற்றொடர்களும்</h3>
@@ -161,6 +170,7 @@ function LessonView({ niveau, lesson }) {
       </section>
 
       <Practice vocabulary={lesson.vocabulary} />
+      <GradedExercises exercises={lesson.exercises} />
 
       <section className="lesson-block">
         <h3>✍️ வினாடி வினா</h3>
@@ -180,6 +190,9 @@ function LessonView({ niveau, lesson }) {
           <p className="hint error">சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</p>
         )}
       </section>
+
+      <Summary lesson={lesson} />
+      <ConversationTips lesson={lesson} />
 
       <section className="lesson-block tutor-cta">
         <p>இந்தப் பாடத்தை AI ஆசிரியருடன் பேசிப் பயிற்சி செய்யுங்கள்!</p>

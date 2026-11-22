@@ -2469,3 +2469,100 @@ a.lesson-card {
     display: none;
   }
 }
+
+/* =========================
+   21. LEÇONS ENRICHIES (format complet)
+========================= */
+
+.draft-notice {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #fffaeb;
+  border: 1px solid #fedf89;
+  font-size: 14px;
+}
+
+.lesson-objectives ul,
+.lesson-summary ul {
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.lesson-details h4 {
+  margin: 14px 0 6px;
+  color: var(--primary-dark);
+}
+
+.rule-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.rule-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.rule-list small {
+  flex-basis: 100%;
+  color: var(--text-light);
+}
+
+.rule-list code {
+  background: var(--secondary);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.graded-list {
+  display: grid;
+  gap: 18px;
+  padding-left: 0;
+  list-style: none;
+  margin-top: 14px;
+}
+
+.graded-exercise {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+
+.graded-prompt {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.graded-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.graded-form .auth-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.graded-correction {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ecfdf3;
+}
+
+.graded-correction.error {
+  background: #fef3f2;
+}
+
+.correction-detail {
+  color: var(--text);
+}

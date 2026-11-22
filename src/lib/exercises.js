@@ -142,3 +142,11 @@ export function pronunciationScore(heard, target) {
 export function bestPronunciationScore(alternatives, target) {
   return Math.max(0, ...alternatives.map((text) => pronunciationScore(text, target)));
 }
+
+// Résultat d'une réponse écrite : la réponse attendue ou une variante acceptée.
+export function gradeTyped(value, exercise) {
+  const outcomes = [exercise.answer, ...(exercise.accept ?? [])].map((expected) => checkAnswer(value, expected));
+  if (outcomes.includes('correct')) return 'correct';
+  if (outcomes.includes('accents')) return 'accents';
+  return 'wrong';
+}
