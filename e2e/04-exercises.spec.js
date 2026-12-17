@@ -1,10 +1,13 @@
 // RÉEL (navigateur) : les 6 types d'exercice manipulés comme un élève, sur la leçon A1-3.
 // La reconnaissance vocale est testée à part (06-voice) ; ici, seul l'affichage du micro est vérifié.
 import { expect, test } from '@playwright/test';
-import { collectErrors, levelLessons } from './helpers';
+import { collectErrors, credentials, levelLessons, login } from './helpers';
 
 test('exercices de la leçon A1-3 « Se présenter »', async ({ page }) => {
   const errors = collectErrors(page);
+  // Formules actuelles : un visiteur n'a aucun niveau ouvert (essai de 24 h après inscription).
+  // Le compte fictif « b » (essai en cours) ouvre les leçons.
+  await login(page, credentials().b);
   await page.goto('/cours/A1/3');
   const lesson = (await levelLessons(page, 'A1')).find((l) => l.id === 3);
   const byFr = Object.fromEntries(lesson.vocabulary.map((item) => [item.fr, item]));
@@ -15,9 +18,9 @@ test('exercices de la leçon A1-3 « Se présenter »', async ({ page }) => {
   const total = lesson.vocabulary.length;
   for (let i = 0; i < total; i += 1) {
     await panel.getByRole('button', { name: 'பொருளைக் காட்டு' }).click();
-    await panel.getByRole('button', { name: '✓ தெரியும்' }).click();
+    await panel.getByRole('button', { name: 'அடுத்து →' }).click();
   }
-  await expect(panel.getByRole('status')).toContainText(`${total} / ${total}`);
+  await expect(panel.getByRole('status')).toContainText('எல்லா அட்டைகளும் முடிந்தன');
 
   // 2. Associer
   await page.getByRole('tab', { name: /பொருத்துக/ }).click();

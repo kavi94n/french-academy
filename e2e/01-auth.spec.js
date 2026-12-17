@@ -8,8 +8,13 @@ test('connexion réelle, tableau de bord, essai gratuit, déconnexion', async ({
   const errors = collectErrors(page);
   await login(page, a);
   await expect(page.getByRole('heading', { name: /வணக்கம், Élève E2E A/ })).toBeVisible();
-  await expect(page.getByText(/இலவச முதல் மாதம்: இன்னும்/)).toBeVisible(); // essai ouvert par le déclencheur réel
-  await expect(page.getByText(/இலவச முதல் மாதம்: இன்னும்/)).toContainText(/3[01] நாட்கள்/);
+  // Bandeau d'accès : offre de lancement (active en TEST tant que launch_free_end est dans le futur)
+  // ou, sinon, essai gratuit ouvert par le déclencheur réel.
+  const launchOffer = page.getByText(/வெளியீட்டுச் சலுகை/);
+  // Essai gratuit : 24 h depuis la migration 20261202000000_formules_lancement.sql (avant : un mois).
+  const trial = page.getByText(/இலவசச் சோதனை: இன்னும்|இலவச முதல் மாதம்: இன்னும்/);
+  await expect(launchOffer.or(trial).first()).toBeVisible();
+  if (await trial.isVisible()) await expect(trial).toContainText(/2[34] மணிநேரம்|3[01] நாட்கள்/);
 
   // Session conservée après rechargement
   await page.reload();

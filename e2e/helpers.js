@@ -1,5 +1,6 @@
 import '../config/env-local-guard.js';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { assertAllowedRef, assertAllowedSupabaseEnv } from '../config/allowed-project.js';
 import process from 'node:process';
 import { expect } from '@playwright/test';
@@ -67,9 +68,8 @@ export async function rest(path, { token, method = 'GET', body, prefer } = {}) {
 }
 
 // SQL sur le projet TEST (CLI liée, après contrôle de la référence). Réservé aux préparations d'état.
-export async function runTestSql(sql) {
-  const { execFileSync } = await import('node:child_process');
-  const { writeFileSync } = await import('node:fs');
+// Synchrone : la modification est faite en base AVANT la ligne suivante du test.
+export function runTestSql(sql) {
   assertAllowedRef(readFileSync('supabase/.temp/project-ref', 'utf8'));
   writeFileSync('e2e-results/state.sql', sql);
   return execFileSync('npx', ['--yes', 'supabase@2.122.1', 'db', 'query', '--linked', '-f', 'e2e-results/state.sql'],

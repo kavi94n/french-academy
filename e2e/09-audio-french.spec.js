@@ -5,6 +5,7 @@
 // sont des mesures, pas des objectifs.
 import { writeFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { credentials, login } from './helpers';
 
 const SAMPLES = {
   A1: 'Bonjour, je m’appelle Priya. J’habite à Chennai avec ma famille.',
@@ -81,8 +82,7 @@ test('mesures : ancien algorithme et trois modes, sur une phrase par niveau', as
         words: words(text),
         before: summarize(await oldAlgorithm(text), text),
         slow: summarize(await mode(text, 'slow'), text),
-        normal: summarize(await mode(text, 'normal'), text),
-        repeat: summarize(await mode(text, 'repeat'), text)
+        normal: summarize(await mode(text, 'normal'), text)
       };
     }
     speechSynthesis.speak = original;
@@ -92,15 +92,15 @@ test('mesures : ancien algorithme et trois modes, sur une phrase par niveau', as
   writeFileSync(`e2e-results/audio-${testInfo.project.name}.json`, JSON.stringify(result, null, 1));
   expect(result.frenchVoices.length).toBeGreaterThan(0);
   for (const level of Object.values(result.levels)) {
-    for (const key of ['slow', 'normal', 'repeat']) expect(level[key].completed, key).toBe(true);
+    for (const key of ['slow', 'normal']) expect(level[key].completed, key).toBe(true);
     expect(level.slow.totalMs).toBeGreaterThan(level.before.totalMs); // le mode lent laisse plus de temps
-    expect(level.repeat.segments).toBeGreaterThanOrEqual(level.slow.segments);
-    expect(level.repeat.totalMs).toBeGreaterThanOrEqual(level.slow.totalMs);
+    expect(level.slow.segments).toBeGreaterThanOrEqual(level.normal.segments); // petits groupes de mots
+    expect(level.slow.totalMs).toBeGreaterThanOrEqual(level.normal.totalMs);
     expect(level.slow.silenceMs).toBeGreaterThanOrEqual(0);
   }
 });
 
-test('stabilité réelle : 10 lectures rapprochées, puis une lecture complète en mode répétition', async ({ page }) => {
+test('stabilité réelle : 10 lectures rapprochées, puis une lecture complète en mode lent', async ({ page }) => {
   test.setTimeout(120_000);
   await page.goto('/');
   const outcome = await page.evaluate(async () => {
@@ -112,7 +112,7 @@ test('stabilité réelle : 10 lectures rapprochées, puis une lecture complète 
     }
     const results = await Promise.all(runs);
     const t0 = performance.now();
-    const full = await speech.speakSequence(speech.segmentsFor('Nous avons rendez-vous à la gare à huit heures et demie.', 'repeat'), { rate: 0.8, pauseMs: 900 });
+    const full = await speech.speakSequence(speech.segmentsFor('Nous avons rendez-vous à la gare à huit heures et demie.', 'slow'), { rate: 0.8, pauseMs: 550 });
     return { interrupted: results.slice(0, 9).filter((r) => !r.completed).length, last: results[9], full, fullMs: Math.round(performance.now() - t0), stillSpeaking: speechSynthesis.speaking };
   });
   expect(outcome.interrupted).toBe(9);
@@ -122,32 +122,54 @@ test('stabilité réelle : 10 lectures rapprochées, puis une lecture complète 
 });
 
 test('interface : choix du mode conservé, bouton lecture/arrêt, mot isolé, réécoute', async ({ page }) => {
+  // Formules actuelles : un visiteur n'a aucun niveau ouvert (essai de 24 h après inscription).
+  // Le compte fictif « b » (essai en cours) ouvre les leçons.
+  await login(page, credentials().b);
   await page.goto('/cours/A1/2');
+  // Lectures notées : voix du navigateur (speechSynthesis) OU fichiers audio pré-enregistrés
+  // (src/lib/speech.js lit d'abord les fichiers de la voix française naturelle).
   await page.evaluate(() => {
     window.__spoken = [];
     const original = speechSynthesis.speak.bind(speechSynthesis);
-    speechSynthesis.speak = (u) => { window.__spoken.push({ text: u.text, rate: u.rate }); original(u); };
+    speechSynthesis.speak = (u) => { window.__spoken.push({ kind: 'synth', text: u.text, rate: u.rate }); original(u); };
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      window.__spoken.push({ kind: 'audio', src: this.currentSrc || this.src, rate: this.playbackRate });
+      return play.call(this);
+    };
   });
   const selector = page.getByRole('radiogroup', { name: 'பிரெஞ்சு வாசிப்பு வேகம்' });
-  await expect(selector.getByRole('radio', { name: 'மெதுவாக' })).toHaveAttribute('aria-checked', 'true'); // A1 : lent par défaut
-  await selector.getByRole('radio', { name: 'பிரித்துப் படி' }).click();
-  await expect(selector.getByRole('radio', { name: 'பிரித்துப் படி' })).toHaveAttribute('aria-checked', 'true');
+  await expect(selector.getByRole('radio')).toHaveCount(2); // deux vitesses seulement
+  await expect(selector.getByRole('radio', { name: 'மெதுவாக' })).toHaveAttribute('aria-checked', 'true'); // lent par défaut
+  await selector.getByRole('radio', { name: 'இயல்பாக' }).click();
+  await expect(selector.getByRole('radio', { name: 'இயல்பாக' })).toHaveAttribute('aria-checked', 'true');
 
   // Lecture d'une phrase du vocabulaire, puis réécoute
   const button = page.getByRole('button', { name: /உச்சரிப்பைக் கேளுங்கள்: Bonjour/ }).first();
   await button.click();
   await expect(page.getByRole('button', { name: /நிறுத்து: Bonjour/ }).first()).toBeVisible();
   await expect(page.getByRole('button', { name: /உச்சரிப்பைக் கேளுங்கள்: Bonjour/ }).first()).toBeVisible({ timeout: 15_000 }); // fin de lecture
+  const heard = await page.evaluate(() => window.__spoken.length);
+  expect(heard).toBeGreaterThanOrEqual(1);
   await button.click(); // réécoute
-  const spokenTexts = await page.evaluate(() => window.__spoken.map((s) => s.text));
-  expect(spokenTexts.filter((t) => t.startsWith('Bonjour')).length).toBeGreaterThanOrEqual(2);
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBeGreaterThan(heard);
 
   // Mot isolé
-  await page.getByRole('button', { name: '«Bonsoir» கேளுங்கள்' }).first().click();
-  await expect.poll(() => page.evaluate(() => window.__spoken.at(-1)?.text)).toBe('Bonsoir');
-  expect((await page.evaluate(() => window.__spoken.at(-1))).rate).toBeCloseTo(0.8, 5);
+  await page.waitForTimeout(500);
+  const beforeWord = await page.evaluate(() => window.__spoken.length);
+  await page.getByRole('button', { name: /^«Bonsoir»/ }).first().click();
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBeGreaterThan(beforeWord);
+  const word = await page.evaluate(() => window.__spoken.at(-1));
+  if (word.kind === 'synth') {
+    expect(word.text).toBe('Bonsoir');
+    expect(word.rate).toBeCloseTo(0.8, 5);
+  } else {
+    // Fichier pré-enregistré : mot isolé un peu ralenti (0,8 à 1, voir src/lib/speech-audio.test.js).
+    expect(word.rate).toBeGreaterThanOrEqual(0.8);
+    expect(word.rate).toBeLessThanOrEqual(1);
+  }
 
   // Préférence conservée après rechargement
   await page.reload();
-  await expect(page.getByRole('radio', { name: 'பிரித்துப் படி' })).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('radio', { name: 'இயல்பாக' })).toHaveAttribute('aria-checked', 'true');
 });

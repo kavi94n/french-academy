@@ -66,7 +66,8 @@ test('fonctions internes et accès visiteur refusés', async () => {
     const response = await rest(`rpc/${fn}`, { method: 'POST', body });
     expect(denied(response), `${fn} -> ${response.status} ${JSON.stringify(response.body)}`).toBe(true);
   }
-  expect((await rest('plans?select=id&order=sort_order')).body).toEqual([{ id: 'free' }, { id: 'premium' }]);
+  // Formules publiques (migration 20261202000000_formules_lancement.sql) : « free » et « trial » sont internes.
+  expect((await rest('plans?select=id&order=sort_order')).body).toEqual([{ id: 'cours' }, { id: 'standard' }, { id: 'premium' }]);
 });
 
 test('jeton falsifié (sub de B dans le jeton de A) : rejeté', async () => {
@@ -77,14 +78,20 @@ test('jeton falsifié (sub de B dans le jeton de A) : rejeté', async () => {
   expect(response.status).toBe(401);
 });
 
-test('quota du tuteur sous 40 requêtes simultanées : exactement 30 acceptées (essai premium)', async () => {
+test('quota du tuteur sous 40 requêtes simultanées : exactement 5 acceptées (essai de 24 h)', async () => {
+  // Compteurs du jour remis à zéro pour les deux comptes FICTIFS (une suite précédente du même jour a pu les
+  // consommer) : sans cela, le test dépendrait de l'heure et des exécutions précédentes.
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if (!uuid.test(a.id) || !uuid.test(b.id)) throw new Error('identifiants des comptes fictifs invalides');
+  runTestSql(`delete from public.tutor_usage where user_id in ('${a.id}', '${b.id}');`);
   const results = await Promise.all(Array.from({ length: 40 }, () =>
     rest('rpc/consume_tutor_message', { token: tokenA, method: 'POST', body: {} })));
   const rows = results.map((r) => (Array.isArray(r.body) ? r.body[0] : r.body));
   expect(results.every((r) => r.status === 200)).toBe(true);
-  expect(rows.filter((r) => r.allowed)).toHaveLength(30);
-  expect(new Set(rows.filter((r) => r.allowed).map((r) => r.used)).size).toBe(30); // compteurs 1..30, aucun doublon
-  expect(Math.max(...rows.map((r) => r.used))).toBe(30);
+  // Essai (formule « trial ») : 5 messages par jour.
+  expect(rows.filter((r) => r.allowed)).toHaveLength(5);
+  expect(new Set(rows.filter((r) => r.allowed).map((r) => r.used)).size).toBe(5); // compteurs 1..5, aucun doublon
+  expect(Math.max(...rows.map((r) => r.used))).toBe(5);
 
   // Ancienne fonction encore exposée : elle n'augmente que son propre compteur, sans rouvrir de quota.
   await rest('rpc/increment_tutor_usage', { token: tokenA, method: 'POST', body: {} });
@@ -93,7 +100,7 @@ test('quota du tuteur sous 40 requêtes simultanées : exactement 30 acceptées 
 
   // Isolation : B n'est pas touché
   const entB = await rest('rpc/my_entitlements', { token: tokenB, method: 'POST', body: {} });
-  expect(entB.body[0]).toMatchObject({ plan_id: 'premium', tutor_used_today: 0 });
+  expect(entB.body[0]).toMatchObject({ plan_id: 'trial', tutor_used_today: 0 });
 });
 
 // Remet l'essai de A après les tests qui le font expirer : aucun autre fichier ne doit en dépendre.
@@ -101,17 +108,41 @@ test.afterAll(() => {
   runTestSql(`update public.subscriptions set trial_ends_at = now() + interval '1 month' where user_id = '${a.id}';`);
 });
 
-test('fin d’essai (date passée en base) : formule gratuite, A2–B2 verrouillés, tuteur refusé', async ({ page }) => {
+// L'offre de lancement (TEST : ouverte jusqu'en 2099) donne tout à tout le monde et masquerait la formule
+// gratuite : elle est suspendue pendant ce seul test (quelques secondes), puis remise à sa date exacte.
+async function withLaunchOfferSuspended(run) {
+  const offer = (await rest('rpc/launch_offer', { method: 'POST', body: {} })).body?.[0];
+  if (!offer?.active) return run();
+  const end = new Date(offer.ends_at);
+  if (Number.isNaN(end.getTime())) throw new Error('date de fin de l’offre de lancement illisible');
+  const restore = end.toISOString().replace('.000Z', 'Z');
+  runTestSql(`update public.app_settings set value = to_jsonb('2000-01-01T00:00:00Z'::text) where key = 'launch_free_end';`);
+  try {
+    return await run();
+  } finally {
+    runTestSql(`update public.app_settings set value = to_jsonb('${restore}'::text) where key = 'launch_free_end';`);
+  }
+}
+
+test('fin d’essai (date passée en base) : formule gratuite, tous les niveaux verrouillés, tuteur refusé', async ({ page }) => {
+  const before = (await rest('rpc/launch_offer', { method: 'POST', body: {} })).body?.[0];
+  await withLaunchOfferSuspended(() => trialEnded(page));
+  const offer = (await rest('rpc/launch_offer', { method: 'POST', body: {} })).body?.[0];
+  expect(offer?.active).toBe(before?.active); // offre de lancement remise dans son état d’origine
+});
+
+async function trialEnded(page) {
   runTestSql(`update public.subscriptions set trial_ends_at = now() - interval '1 second' where user_id = '${a.id}';`);
   const ent = await rest('rpc/my_entitlements', { token: tokenA, method: 'POST', body: {} });
-  expect(ent.body[0]).toMatchObject({ plan_id: 'free', is_trial: false, levels: ['A1'], tutor_daily_limit: 3 });
+  // Après l'essai de 24 h, sans paiement : formule gratuite VIDE (aucun niveau, pas de tuteur).
+  expect(ent.body[0]).toMatchObject({ plan_id: 'free', is_trial: false, levels: [], tutor_daily_limit: 0 });
   const consume = await rest('rpc/consume_tutor_message', { token: tokenA, method: 'POST', body: {} });
-  expect(consume.body[0]).toMatchObject({ allowed: false, daily_limit: 3 });
+  expect(consume.body[0]).toMatchObject({ allowed: false, daily_limit: 0 });
 
   await login(page, a);
-  await expect(page.getByText(/இலவசத் திட்டம்: A1 நிலை/)).toBeVisible();
+  await expect(page.getByText(/இலவசச் சோதனை முடிந்துவிட்டது/)).toBeVisible();
   await page.goto('/cours/B1/1');
-  await expect(page.getByRole('heading', { name: /B1 நிலை பிரீமியம்/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /B1 நிலைக்குச் சந்தா தேவை/ })).toBeVisible();
   await page.goto('/cours/A1/1');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible(); // A1 reste ouvert
-});
+  await expect(page.getByRole('heading', { name: /A1 நிலைக்குச் சந்தா தேவை/ })).toBeVisible(); // A1 aussi verrouillé
+}

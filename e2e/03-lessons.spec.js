@@ -38,7 +38,7 @@ test('les 209 leçons s’affichent sans erreur : titre, explication, exercices,
         await page.goto(`/cours/${level}/${lesson.id}`);
       }
       try {
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(lesson.title, { timeout: 15_000 });
+        await expect(page.getByRole('heading', { level: 1 })).toContainText(lesson.french, { timeout: 15_000 });
       } catch {
         problems.push(`${key}: titre absent`);
         continue;

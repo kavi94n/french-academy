@@ -4,6 +4,7 @@
 // ce test MESURE, il n'invente rien ; seules les vérifications de fonctionnement minimal sont des assertions.
 import { writeFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { credentials, login } from './helpers';
 
 async function measure(page) {
   return page.evaluate(async () => {
@@ -64,6 +65,9 @@ test('voix : synthèse et reconnaissance réelles, français et tamoul', async (
 
 test('application : exercice de prononciation avec la reconnaissance réelle', async ({ page }, testInfo) => {
   test.setTimeout(60_000);
+  // Formules actuelles : un visiteur n'a aucun niveau ouvert (essai de 24 h après inscription).
+  // Le compte fictif « b » (essai en cours) ouvre les leçons.
+  await login(page, credentials().b);
   await page.goto('/cours/A1/3');
   await page.getByRole('tab', { name: /உச்சரிக்க/ }).click();
   const panel = page.locator('#practice-panel');

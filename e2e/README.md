@@ -18,6 +18,7 @@ E2E_CREDS="$TMP/fa-e2e/creds.json" E2E_AUDIO="<fichier .wav en français>" npm r
 | `05-mobile` | défilement, menu, cibles tactiles, accessibilité (axe) sur téléphone, tablette, ordinateur : **réel** |
 | `06-voice` | voix et reconnaissance : **mesures réelles** enregistrées telles quelles (`e2e-results/voice-*.json`) |
 | `07-api-security` | attaques directes sur l'API TEST (isolation, écritures, jeton falsifié, quota sous 40 requêtes simultanées) : **réel** |
+| `10-competences-examens` | les 100 unités de compétences et les 4 examens blancs ouverts, examens parcourus jusqu’au bilan enregistré, tableau de bord, accessibilité (axe) des nouvelles pages : **réel** |
 | `99-delete-account` | suppression des comptes par l'interface, y compris le refus avec abonnement payant (identifiants Stripe fictifs en base) : **réel** |
 
 `E2E_AUDIO` : fichier WAV injecté comme micro. Sous Windows, il peut être produit avec la voix française intégrée (System.Speech, voix « Hortense »).

@@ -25,6 +25,12 @@ const users = ['a', 'b'].map((key) => ({
 const q = (value) => `'${String(value).replace(/'/g, "''")}'`;
 
 let sql = 'begin;\n';
+// Bêta privée active sur TEST (beta_invite_only, migration 20261127000000_beta_invites.sql) : les comptes
+// fictifs sont d'abord invités. Les invitations des anciennes séries de tests sont retirées.
+sql += "delete from public.beta_invites where email like 'e2e-%@test.invalid';\n";
+for (const user of users) {
+  sql += `insert into public.beta_invites (email, note) values (${q(user.email)}, 'tests e2e : compte fictif') on conflict (email) do nothing;\n`;
+}
 for (const user of users) {
   sql += `insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
   raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change)
