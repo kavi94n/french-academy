@@ -41,3 +41,21 @@ e2e-full.log
 
 # Tutor evaluation outputs (may contain model replies)
 evals/out/
+
+# Audio Azure : compteur local de caractères envoyés (le budget du mois)
+scripts/.audio-usage.json
+# Voix brutes des examens blancs (avant l'ambiance) : régénérables
+exam-audio-build/
+
+# Vidéos fabriquées (images, voix, montages) : régénérables, trop lourdes pour Git
+video-build/
+# Vos enregistrements de voix pour les vidéos (personnels, lourds)
+video-voice/
+
+.env
+
+# Audio français généré par « npm run audio:generate » : trop lourd pour Git (environ 925 Mo)
+public/audio/
+
+# Cloudflare Wrangler : fichiers temporaires locaux
+.wrangler/
