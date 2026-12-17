@@ -1,0 +1,232 @@
+  {
+    id: 6,
+    title: { fr: 'Un dialogue au café', ta: 'காபிக் கடையில் ஓர் உரையாடல்' },
+    intro: 'ஓர் உரையாடலைப் படித்து, யார் என்ன கேட்கிறார்கள், எவ்வளவு செலுத்துகிறார்கள் என்பதைப் புரிந்துகொள்ளுங்கள்.',
+    situation: 'ரவியும் அவனுடைய சக ஊழியர் சோஃபியும் வேலைக்குப் பிறகு ஒரு காபிக் கடைக்குச் செல்கிறார்கள். உரையாடலைப் படியுங்கள்.',
+    document: {
+      kind: 'Dialogue',
+      title: '',
+      paragraphs: [
+        'Le serveur : Bonjour ! Vous désirez ?',
+        'Sophie : Un thé à la menthe, s’il vous plaît.',
+        'Ravi : Pour moi, un café et un croissant.',
+        'Le serveur : Désolé, nous n’avons plus de croissants. Il reste des pains au chocolat.',
+        'Ravi : D’accord, un pain au chocolat, alors.',
+        'Le serveur : Voilà. Ça fait six euros cinquante.',
+        'Sophie : C’est moi qui paie aujourd’hui ! Je peux payer par carte ?',
+        'Le serveur : Bien sûr, madame.'
+      ],
+      ta: [
+        'பணியாளர்: வணக்கம்! உங்களுக்கு என்ன வேண்டும்?',
+        'சோஃபி: ஒரு புதினா தேநீர், தயவுசெய்து.',
+        'ரவி: எனக்கு ஒரு காபியும் ஒரு குரோசானும்.',
+        'பணியாளர்: மன்னிக்கவும், குரோசான் தீர்ந்துவிட்டது. சாக்லேட் ரொட்டிகள் இருக்கின்றன.',
+        'ரவி: சரி, அப்படியானால் ஒரு சாக்லேட் ரொட்டி.',
+        'பணியாளர்: இதோ. மொத்தம் ஆறு யூரோ ஐம்பது சென்ட்.',
+        'சோஃபி: இன்று நான்தான் பணம் செலுத்துகிறேன்! அட்டையால் செலுத்தலாமா?',
+        'பணியாளர்: நிச்சயமாக, அம்மா.'
+      ]
+    },
+    glossary: [
+      { fr: 'Vous désirez ?', ta: 'உங்களுக்கு என்ன வேண்டும்? (கடையில், உணவகத்தில்)' },
+      { fr: 'le thé à la menthe', ta: 'புதினா தேநீர்' },
+      { fr: 'il reste…', ta: '… மீதம் இருக்கிறது' },
+      { fr: 'un pain au chocolat', ta: 'உள்ளே சாக்லேட் உள்ள ரொட்டி' },
+      { fr: 'payer par carte', ta: 'அட்டையால் பணம் செலுத்துதல்' }
+    ],
+    expressions: [
+      { fr: 'Ça fait six euros cinquante.', ta: 'மொத்தம் 6.50 யூரோ (விலை சொல்லும் வழக்கமான முறை).' },
+      { fr: 'C’est moi qui paie.', ta: 'நான்தான் பணம் செலுத்துகிறேன் (நண்பர்களுக்கு இடையே).' },
+      { fr: 'Bien sûr.', ta: 'நிச்சயமாக.' }
+    ],
+    grammar: [
+      { fr: 'ne… plus de', ta: '« nous n’avons plus de croissants » = இனி குரோசான் இல்லை (முன்பு இருந்தது, இப்போது இல்லை). எதிர்மறைக்குப் பின் des → de.' }
+    ],
+    questions: [
+      { kind: 'info', fr: 'Qu’est-ce que Sophie commande ?', ta: 'சோஃபி என்ன கேட்கிறாள்?', options: ['Un café', 'Un thé à la menthe', 'Un croissant'], answer: 1, explanation: '« Un thé à la menthe, s’il vous plaît » என்று சோஃபி சொல்கிறாள்.' },
+      { kind: 'vf', fr: 'Ravi mange un croissant.', ta: 'ரவி ஒரு குரோசான் சாப்பிடுகிறான். சரியா தவறா?', options: ['Vrai', 'Faux'], answer: 1, explanation: 'தவறு: குரோசான் தீர்ந்துவிட்டது; ரவி ஒரு « pain au chocolat » எடுக்கிறான்.' },
+      { kind: 'nombre', fr: 'Combien coûte la commande ?', ta: 'மொத்த விலை எவ்வளவு?', options: ['5,60 €', '6,50 €', '16,50 €'], answer: 1, explanation: '« six euros cinquante » = 6,50 €.' },
+      { kind: 'mot', fr: 'Dans « Il reste des pains au chocolat », « il reste » veut dire…', ta: '« il reste » என்பதன் பொருள்…', options: ['il y a encore', 'il n’y a pas', 'il part'], answer: 0, explanation: '« il reste » = இன்னும் இருக்கிறது (மீதம் உள்ளது).' },
+      { kind: 'info', fr: 'Qui paie ?', ta: 'யார் பணம் செலுத்துகிறார்கள்?', options: ['Ravi', 'Sophie', 'Le serveur'], answer: 1, explanation: '« C’est moi qui paie aujourd’hui ! » என்று சோஃபி சொல்கிறாள்.' },
+      { kind: 'idee', fr: 'Ce dialogue raconte…', ta: 'இந்த உரையாடல் எதைப் பற்றியது?', options: ['une commande dans un café', 'un problème au travail', 'un rendez-vous chez le médecin'], answer: 0, explanation: 'இருவர் ஒரு காபிக் கடையில் பானமும் உணவும் கேட்டு, பணம் செலுத்துகிறார்கள்.' }
+    ]
+  },
+  {
+    id: 7,
+    title: { fr: 'Une petite annonce : chambre à louer', ta: 'சிறு விளம்பரம்: வாடகைக்கு அறை' },
+    intro: 'ஒரு வாடகை விளம்பரத்தைப் படித்து, விலை, இடம், நிபந்தனைகள் ஆகியவற்றைக் கண்டுபிடியுங்கள்.',
+    situation: 'தர்ஷன் பாரிஸ் அருகே ஓர் அறை தேடுகிறான். ஓர் இணையதளத்தில் இந்த விளம்பரத்தைப் பார்க்கிறான்.',
+    document: {
+      kind: 'Annonce',
+      title: 'Chambre meublée à louer – Montreuil',
+      paragraphs: [
+        'Chambre de 12 m² dans un appartement de trois pièces, au 2e étage avec ascenseur.',
+        'Cuisine et salle de bain à partager avec une étudiante.',
+        'Loyer : 450 € par mois, charges comprises (eau, électricité, internet).',
+        'À cinq minutes à pied du métro Croix-de-Chavaux. Libre le 1er février.',
+        'Non-fumeur. Pas d’animaux. Appelez Mme Garnier le soir au 06 12 34 56 78.'
+      ],
+      ta: [
+        'மூன்று அறை வீட்டில் 12 சதுர மீட்டர் அறை, இரண்டாம் மாடியில், லிஃப்ட் உண்டு.',
+        'சமையலறையும் குளியலறையும் ஒரு மாணவியுடன் பகிர்ந்துகொள்ள வேண்டும்.',
+        'வாடகை: மாதம் 450 யூரோ, கூடுதல் கட்டணங்கள் உட்பட (தண்ணீர், மின்சாரம், இணையம்).',
+        'Croix-de-Chavaux மெட்ரோவிலிருந்து நடந்து ஐந்து நிமிடம். பிப்ரவரி 1 முதல் கிடைக்கும்.',
+        'புகைப்பவர்களுக்கு இல்லை. விலங்குகள் கூடாது. மாலையில் திருமதி கார்னியரை 06 12 34 56 78 இல் அழையுங்கள்.'
+      ]
+    },
+    glossary: [
+      { fr: 'meublé(e)', ta: 'தளபாடங்களுடன் (கட்டில், மேசை…)' },
+      { fr: 'à louer', ta: 'வாடகைக்கு' },
+      { fr: 'à partager', ta: 'பகிர்ந்துகொள்ள' },
+      { fr: 'les charges', ta: 'கூடுதல் கட்டணங்கள் (தண்ணீர், மின்சாரம்…)' },
+      { fr: 'libre', ta: 'காலியாக, கிடைக்கக்கூடியதாக' }
+    ],
+    expressions: [
+      { fr: 'charges comprises', ta: 'கூடுதல் கட்டணங்கள் உட்பட (வாடகையில் சேர்ந்தே)' },
+      { fr: 'à cinq minutes à pied', ta: 'நடந்து ஐந்து நிமிட தூரத்தில்' }
+    ],
+    grammar: [
+      { fr: 'pas de / non-', ta: '« Pas d’animaux » = விலங்குகள் வேண்டாம்; « non-fumeur » = புகைக்காதவர். விளம்பரங்களில் வினைச்சொல் இல்லாத சுருக்க வாக்கியங்கள் அதிகம்.' }
+    ],
+    questions: [
+      { kind: 'nombre', fr: 'Quel est le prix de la chambre ?', ta: 'அறையின் விலை என்ன?', options: ['450 € par mois', '12 € par jour', '450 € par semaine'], answer: 0, explanation: '« Loyer : 450 € par mois ».' },
+      { kind: 'vf', fr: 'Il faut payer l’électricité en plus du loyer.', ta: 'வாடகையைத் தவிர மின்சாரத்துக்குத் தனியாகப் பணம் செலுத்த வேண்டும். சரியா தவறா?', options: ['Vrai', 'Faux'], answer: 1, explanation: 'தவறு: « charges comprises (eau, électricité, internet) » — வாடகையில் சேர்ந்தே உள்ளது.' },
+      { kind: 'info', fr: 'Avec qui faut-il partager la cuisine ?', ta: 'சமையலறையை யாருடன் பகிர வேண்டும்?', options: ['Avec Mme Garnier', 'Avec une étudiante', 'Avec un couple'], answer: 1, explanation: '« à partager avec une étudiante ».' },
+      { kind: 'info', fr: 'Quand la chambre est-elle libre ?', ta: 'அறை எப்போது கிடைக்கும்?', options: ['Le 1er février', 'Le 2 février', 'Tout de suite'], answer: 0, explanation: '« Libre le 1er février ».' },
+      { kind: 'vf', fr: 'Darshan a un chat. Il peut louer cette chambre.', ta: 'தர்ஷனிடம் ஒரு பூனை இருக்கிறது. அவன் இந்த அறையை வாடகைக்கு எடுக்கலாமா?', options: ['Vrai', 'Faux'], answer: 1, explanation: 'முடியாது: « Pas d’animaux » = விலங்குகள் கூடாது.' },
+      { kind: 'intention', fr: 'Pourquoi Mme Garnier écrit cette annonce ?', ta: 'திருமதி கார்னியர் ஏன் இந்த விளம்பரத்தை எழுதுகிறார்?', options: ['Pour trouver une personne qui loue la chambre', 'Pour vendre son appartement', 'Pour chercher une colocataire étudiante pour elle'], answer: 0, explanation: '« Chambre à louer » — அறையை வாடகைக்கு எடுக்கும் ஒருவரைத் தேடுகிறார்.' }
+    ]
+  },
+  {
+    id: 8,
+    title: { fr: 'Une présentation sur un site d’échange', ta: 'மொழிப் பரிமாற்ற இணையதளத்தில் ஓர் அறிமுகம்' },
+    intro: 'ஒருவர் தன்னை அறிமுகப்படுத்தும் குறுகிய உரையைப் படித்து, அவரைப் பற்றிய தகவல்களைக் கண்டுபிடியுங்கள்.',
+    situation: 'பிரெஞ்சுப் பேச்சுப் பயிற்சிக்காக மீனா ஒரு மொழிப் பரிமாற்ற இணையதளத்தில் இந்த அறிமுகத்தைப் படிக்கிறாள்.',
+    document: {
+      kind: 'Profil',
+      title: 'Bonjour, je suis Julien !',
+      paragraphs: [
+        'J’ai 28 ans et j’habite à Nantes, dans l’ouest de la France. Je suis infirmier dans un hôpital pour enfants.',
+        'J’adore la cuisine indienne et je voudrais visiter le Sri Lanka l’année prochaine.',
+        'Je parle français et anglais, et j’apprends le tamoul depuis six mois. C’est difficile, mais j’aime beaucoup cette langue !',
+        'Je cherche une personne qui parle tamoul pour discuter une heure par semaine, en ligne : trente minutes en français, trente minutes en tamoul.'
+      ],
+      ta: [
+        'எனக்கு 28 வயது, பிரான்சின் மேற்கில் உள்ள நாந்த் நகரில் வசிக்கிறேன். குழந்தைகள் மருத்துவமனையில் செவிலியராக இருக்கிறேன்.',
+        'எனக்கு இந்திய உணவு மிகவும் பிடிக்கும்; அடுத்த ஆண்டு இலங்கைக்குச் செல்ல விரும்புகிறேன்.',
+        'நான் பிரெஞ்சும் ஆங்கிலமும் பேசுவேன்; ஆறு மாதங்களாகத் தமிழ் கற்கிறேன். கடினம்தான், ஆனால் இந்த மொழி எனக்கு மிகவும் பிடிக்கும்!',
+        'வாரத்துக்கு ஒரு மணிநேரம் இணையம் வழியாகப் பேச தமிழ் பேசும் ஒருவரைத் தேடுகிறேன்: முப்பது நிமிடம் பிரெஞ்சில், முப்பது நிமிடம் தமிழில்.'
+      ]
+    },
+    glossary: [
+      { fr: 'l’ouest', ta: 'மேற்கு' },
+      { fr: 'un infirmier', ta: 'செவிலியர் (ஆண்)' },
+      { fr: 'depuis six mois', ta: 'ஆறு மாதங்களாக (இப்போதும் தொடர்கிறது)' },
+      { fr: 'discuter', ta: 'உரையாடுதல்' },
+      { fr: 'en ligne', ta: 'இணையம் வழியாக' }
+    ],
+    expressions: [
+      { fr: 'l’année prochaine', ta: 'அடுத்த ஆண்டு' },
+      { fr: 'une heure par semaine', ta: 'வாரத்துக்கு ஒரு மணிநேரம்' }
+    ],
+    grammar: [
+      { fr: 'depuis + durée', ta: '« J’apprends le tamoul depuis six mois » = ஆறு மாதங்களாகக் கற்கிறேன் (இன்னும் கற்கிறார்). பிரெஞ்சில் இங்கே நிகழ்காலம் (présent) பயன்படுகிறது.' }
+    ],
+    questions: [
+      { kind: 'info', fr: 'Quel est le métier de Julien ?', ta: 'ஜூலியனின் தொழில் என்ன?', options: ['Médecin', 'Infirmier', 'Professeur'], answer: 1, explanation: '« Je suis infirmier dans un hôpital pour enfants ».' },
+      { kind: 'vf', fr: 'Julien est déjà allé au Sri Lanka.', ta: 'ஜூலியன் ஏற்கனவே இலங்கைக்குச் சென்றிருக்கிறார். சரியா தவறா?', options: ['Vrai', 'Faux'], answer: 1, explanation: 'தவறு: « je voudrais visiter le Sri Lanka l’année prochaine » — அடுத்த ஆண்டு செல்ல விரும்புகிறார்.' },
+      { kind: 'nombre', fr: 'Depuis combien de temps apprend-il le tamoul ?', ta: 'அவர் எவ்வளவு காலமாகத் தமிழ் கற்கிறார்?', options: ['Six mois', 'Six ans', 'Une semaine'], answer: 0, explanation: '« depuis six mois ».' },
+      { kind: 'mot', fr: 'Dans le texte, « en ligne » veut dire…', ta: 'உரையில் « en ligne » என்பதன் பொருள்…', options: ['sur internet', 'dans une file d’attente', 'au téléphone fixe'], answer: 0, explanation: '« en ligne » = இணையம் வழியாக (வீடியோ அழைப்பு போன்றவை).' },
+      { kind: 'intention', fr: 'Que cherche Julien ?', ta: 'ஜூலியன் எதைத் தேடுகிறார்?', options: ['Un professeur payé', 'Un partenaire pour parler français et tamoul', 'Un travail au Sri Lanka'], answer: 1, explanation: 'அரை நேரம் பிரெஞ்சு, அரை நேரம் தமிழ் பேச ஒருவரைத் தேடுகிறார்: மொழிப் பரிமாற்றம்.' },
+      { kind: 'resume', fr: 'Quel résumé est correct ?', ta: 'எந்தச் சுருக்கம் சரியானது?', options: ['Julien, infirmier à Nantes, apprend le tamoul et cherche quelqu’un pour pratiquer.', 'Julien est un étudiant tamoul qui cherche un appartement à Nantes.', 'Julien travaille au Sri Lanka et enseigne le français.'], answer: 0, explanation: 'முதல் சுருக்கம்: வேலை, நகரம், தமிழ் கற்றல், பரிமாற்றத் தேடல் — எல்லாம் உரையில் உள்ளவை.' }
+    ]
+  },
+  {
+    id: 9,
+    title: { fr: 'Mon quartier', ta: 'என் பகுதி' },
+    intro: 'ஓர் இடத்தின் விவரிப்பைப் படித்து, எங்கே என்ன இருக்கிறது என்பதைப் புரிந்துகொள்ளுங்கள்.',
+    situation: 'பள்ளியில், ஒன்பது வயது சிறுமி லீனா தன் பகுதியை விவரிக்கும் ஒரு சிறு கட்டுரை எழுதியிருக்கிறாள்.',
+    document: {
+      kind: 'Rédaction',
+      title: 'Mon quartier, par Lina',
+      paragraphs: [
+        'J’habite à La Chapelle, un quartier de Paris. Ici, il y a beaucoup de magasins indiens et sri-lankais.',
+        'En bas de mon immeuble, il y a une épicerie. À côté, il y a une boulangerie et un petit restaurant.',
+        'Mon école est en face du parc. Le mercredi après-midi, je joue au parc avec mon frère.',
+        'Le quartier est souvent bruyant, mais j’aime bien mon quartier parce que mes amis habitent ici.'
+      ],
+      ta: [
+        'நான் பாரிஸின் லா ஷப்பெல் பகுதியில் வசிக்கிறேன். இங்கே இந்திய, இலங்கைக் கடைகள் நிறைய இருக்கின்றன.',
+        'என் கட்டடத்தின் கீழே ஒரு மளிகைக் கடை இருக்கிறது. அதன் அருகே ஒரு பேக்கரியும் ஒரு சிறிய உணவகமும் இருக்கின்றன.',
+        'என் பள்ளி பூங்காவுக்கு எதிரே இருக்கிறது. புதன்கிழமை மதியம் நான் என் தம்பியுடன் பூங்காவில் விளையாடுகிறேன்.',
+        'இந்தப் பகுதி பெரும்பாலும் சத்தமாக இருக்கும், ஆனால் என் நண்பர்கள் இங்கே வசிப்பதால் எனக்கு என் பகுதி பிடிக்கும்.'
+      ]
+    },
+    glossary: [
+      { fr: 'une épicerie', ta: 'மளிகைக் கடை' },
+      { fr: 'en bas de', ta: '…இன் கீழே' },
+      { fr: 'à côté', ta: 'அருகில், பக்கத்தில்' },
+      { fr: 'en face de', ta: '…க்கு எதிரே' },
+      { fr: 'bruyant', ta: 'சத்தமான' }
+    ],
+    expressions: [
+      { fr: 'j’aime bien', ta: 'எனக்குப் பிடிக்கும் (« j’adore » அளவுக்கு அல்ல)' }
+    ],
+    grammar: [
+      { fr: 'il y a', ta: '« il y a » = இருக்கிறது / இருக்கின்றன (ஒருமை, பன்மை இரண்டுக்கும் ஒரே வடிவம்).' },
+      { fr: 'en face du parc', ta: 'en face de + le parc = en face du parc (de + le = du).' }
+    ],
+    questions: [
+      { kind: 'lieu', fr: 'Où est l’épicerie ?', ta: 'மளிகைக் கடை எங்கே இருக்கிறது?', options: ['En bas de l’immeuble de Lina', 'En face du parc', 'À côté de l’école'], answer: 0, explanation: '« En bas de mon immeuble, il y a une épicerie ».' },
+      { kind: 'lieu', fr: 'Où est l’école de Lina ?', ta: 'லீனாவின் பள்ளி எங்கே?', options: ['À côté du restaurant', 'En face du parc', 'Loin du quartier'], answer: 1, explanation: '« Mon école est en face du parc ».' },
+      { kind: 'vf', fr: 'Le quartier est très calme.', ta: 'இந்தப் பகுதி மிக அமைதியானது. சரியா தவறா?', options: ['Vrai', 'Faux'], answer: 1, explanation: 'தவறு: « Le quartier est souvent bruyant » — பெரும்பாலும் சத்தமாக இருக்கும்.' },
+      { kind: 'info', fr: 'Quand Lina joue-t-elle au parc ?', ta: 'லீனா எப்போது பூங்காவில் விளையாடுகிறாள்?', options: ['Le mercredi après-midi', 'Le dimanche matin', 'Tous les soirs'], answer: 0, explanation: '« Le mercredi après-midi, je joue au parc ».' },
+      { kind: 'idee', fr: 'Pourquoi Lina aime son quartier ?', ta: 'லீனாவுக்கு ஏன் தன் பகுதி பிடிக்கும்?', options: ['Parce qu’il est calme', 'Parce que ses amis habitent là', 'Parce qu’il y a une piscine'], answer: 1, explanation: '« parce que mes amis habitent ici » — காரணம் « parce que »க்குப் பின் வருகிறது.' }
+    ]
+  },
+  {
+    id: 10,
+    title: { fr: 'Un mot de l’école', ta: 'பள்ளியிலிருந்து ஒரு குறிப்பு' },
+    intro: 'பள்ளியிலிருந்து பெற்றோருக்கு வரும் குறிப்பைப் படித்து, என்ன செய்ய வேண்டும் என்பதைப் புரிந்துகொள்ளுங்கள்.',
+    situation: 'உங்கள் மகனின் பையில் ஆசிரியரின் இந்தக் குறிப்பு இருக்கிறது.',
+    document: {
+      kind: 'Mot aux parents',
+      title: 'Sortie au musée – classe de CE2',
+      paragraphs: [
+        'Chers parents,',
+        'Le jeudi 14 mars, la classe va visiter le musée des Sciences. Nous partons de l’école à 9 h et nous revenons à 16 h.',
+        'La sortie est gratuite. Votre enfant doit apporter un pique-nique et une bouteille d’eau.',
+        'Merci de signer l’autorisation ci-dessous et de la rendre avant le lundi 11 mars.',
+        'Mme Leroy, maîtresse de CE2'
+      ],
+      ta: [
+        'அன்புள்ள பெற்றோரே,',
+        'மார்ச் 14 வியாழன் அன்று வகுப்பு அறிவியல் அருங்காட்சியகத்தைப் பார்வையிடச் செல்கிறது. காலை 9 மணிக்குப் பள்ளியிலிருந்து புறப்பட்டு மாலை 4 மணிக்குத் திரும்புவோம்.',
+        'இந்தச் சுற்றுலா இலவசம். உங்கள் பிள்ளை மதிய உணவும் ஒரு தண்ணீர் பாட்டிலும் கொண்டு வர வேண்டும்.',
+        'கீழே உள்ள அனுமதிப் படிவத்தில் கையொப்பமிட்டு மார்ச் 11 திங்களுக்கு முன் திருப்பித் தாருங்கள்.',
+        'திருமதி லெரோய், CE2 வகுப்பு ஆசிரியை'
+      ]
+    },
+    glossary: [
+      { fr: 'une sortie', ta: 'பள்ளிச் சுற்றுலா (வெளியே செல்லுதல்)' },
+      { fr: 'gratuit(e)', ta: 'இலவசம்' },
+      { fr: 'un pique-nique', ta: 'கொண்டு செல்லும் மதிய உணவு' },
+      { fr: 'une autorisation', ta: 'அனுமதி (கையொப்பமிட்ட படிவம்)' },
+      { fr: 'rendre', ta: 'திருப்பித் தருதல்' }
+    ],
+    expressions: [
+      { fr: 'Chers parents,', ta: 'அன்புள்ள பெற்றோரே (கடிதத் தொடக்கம்)' },
+      { fr: 'Merci de signer…', ta: 'தயவுசெய்து கையொப்பமிடுங்கள் (மரியாதையான வேண்டுகோள்)' }
+    ],
+    grammar: [
+      { fr: 'devoir + infinitif', ta: '« Votre enfant doit apporter… » = கொண்டு வர வேண்டும் (கடமை). devoir → il doit + வினையின் அடிப்படை வடிவம் (infinitif).' }
+    ],
+    questions: [
+      { kind: 'intention', fr: 'Pourquoi la maîtresse écrit ce mot ?', ta: 'ஆசிரியை ஏன் இந்தக் குறிப்பை எழுதுகிறார்?', options: ['Pour informer les parents d’une sortie', 'Pour annoncer des vacances', 'Pour inviter les parents à une fête'], answer: 0, explanation: 'அருங்காட்சியகச் சுற்றுலா பற்றிப் பெற்றோருக்குத் தெரிவிக்கவும் அனுமதி கேட்கவும்.' },
+      { kind: 'nombre', fr: 'À quelle heure les enfants reviennent-ils ?', ta: 'குழந்தைகள் எத்தனை மணிக்குத் திரும்புகிறார்கள்?', options: ['À 9 h', 'À 14 h', 'À 16 h'], answer: 2, explanation: '« nous revenons à 16 h » = மாலை 4 மணி.' },
+      { kind: 'vf', fr: 'Les parents doivent payer la sortie.', ta: 'பெற்றோர் சுற்றுலாவுக்குப் பணம் செலுத்த வேண்டும். சரியா தவறா?', options: ['Vrai', 'Faux'], answer: 1, explanation: 'தவறு: « La sortie est gratuite » — இலவசம்.' },
+      { kind: 'info', fr: 'Qu’est-ce que l’enfant doit apporter ?', ta: 'பிள்ளை என்ன கொண்டு வர வேண்டும்?', options: ['De l’argent', 'Un pique-nique et de l’eau', 'Un livre de sciences'], answer: 1, explanation: '« un pique-nique et une bouteille d’eau ».' },
+      { kind: 'info', fr: 'Avant quelle date faut-il rendre l’autorisation ?', ta: 'எந்தத் தேதிக்கு முன் அனுமதியைத் திருப்பித் தர வேண்டும்?', options: ['Avant le lundi 11 mars', 'Avant le jeudi 14 mars', 'Avant le lundi 14 mars'], answer: 0, explanation: '« avant le lundi 11 mars ».' },
+      { kind: 'mot', fr: 'Dans le texte, « gratuite » veut dire…', ta: '« gratuite » என்பதன் பொருள்…', options: ['qu’on ne paie pas', 'qu’elle est longue', 'qu’elle est obligatoire'], answer: 0, explanation: '« gratuit(e) » = பணம் இல்லாமல், இலவசம்.' }
+    ]
+  }

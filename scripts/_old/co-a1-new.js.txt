@@ -1,0 +1,107 @@
+  {
+    id: 6,
+    title: { fr: 'Le premier jour au travail', ta: 'வேலையில் முதல் நாள்' },
+    intro: 'புதிய வேலையில் வணக்கம் சொல்லி அறிமுகமாகும் உரையாடலைக் கேட்டு, யார் யார் என்பதைப் புரிந்துகொள்ளுங்கள்.',
+    situation: 'சுரேஷ் ஒரு கிடங்கில் (entrepôt) வேலையைத் தொடங்குகிறார். பொறுப்பாளர் அவரை வரவேற்கிறார்.',
+    lines: [
+      { who: 'Mme Petit', fr: 'Bonjour ! Vous êtes Suresh, le nouveau cariste ?', ta: 'வணக்கம்! நீங்கள்தான் சுரேஷ், புதிய ஃபோர்க்லிஃப்ட் ஓட்டுநரா?' },
+      { who: 'Suresh', fr: 'Oui, bonjour madame. Enchanté.', ta: 'ஆம், வணக்கம் அம்மா. உங்களைச் சந்தித்ததில் மகிழ்ச்சி.' },
+      { who: 'Mme Petit', fr: 'Je suis Claire Petit, la responsable de l’équipe. Bienvenue !', ta: 'நான் கிளேர் பெட்டி, குழுவின் பொறுப்பாளர். வருக!' },
+      { who: 'Mme Petit', fr: 'Voici Marco. Il travaille ici depuis trois ans. Il va vous aider aujourd’hui.', ta: 'இவர் மார்கோ. மூன்று ஆண்டுகளாக இங்கே வேலை செய்கிறார். இன்று உங்களுக்கு உதவுவார்.' },
+      { who: 'Marco', fr: 'Salut Suresh ! On commence à huit heures et la pause est à midi.', ta: 'ஹாய் சுரேஷ்! நாம் எட்டு மணிக்குத் தொடங்குவோம், இடைவேளை நண்பகல் பன்னிரண்டு மணிக்கு.' },
+      { who: 'Suresh', fr: 'D’accord, merci beaucoup !', ta: 'சரி, மிக்க நன்றி!' }
+    ],
+    questions: [
+      { kind: 'qui', fr: 'Qui est Claire Petit ?', ta: 'கிளேர் பெட்டி யார்?', options: ['La responsable de l’équipe', 'Une nouvelle collègue', 'La cliente'], answer: 0, explanation: '« la responsable de l’équipe » = குழுவின் பொறுப்பாளர்.' },
+      { kind: 'lieu', fr: 'Où se passe la conversation ?', ta: 'உரையாடல் எங்கே நடக்கிறது?', options: ['Dans un entrepôt', 'Dans une école', 'Dans un restaurant'], answer: 0, explanation: '« cariste » (ஃபோர்க்லிஃப்ட் ஓட்டுநர்), « équipe » — வேலை இடம், சூழலில் சொன்னபடி கிடங்கு.' },
+      { kind: 'nombre', fr: 'Depuis combien de temps Marco travaille ici ?', ta: 'மார்கோ எவ்வளவு காலமாக இங்கே வேலை செய்கிறார்?', options: ['Trois mois', 'Trois ans', 'Huit ans'], answer: 1, explanation: '« depuis trois ans » = மூன்று ஆண்டுகளாக.' },
+      { kind: 'nombre', fr: 'À quelle heure est la pause ?', ta: 'இடைவேளை எத்தனை மணிக்கு?', options: ['À huit heures', 'À midi', 'À deux heures'], answer: 1, explanation: '« la pause est à midi » = நண்பகல் 12 மணி.' },
+      { kind: 'expression', fr: 'Suresh dit « Enchanté ». Ça veut dire…', ta: 'சுரேஷ் « Enchanté » என்கிறார். இதன் பொருள்…', options: ['Je suis content de vous rencontrer.', 'Je suis fatigué.', 'Au revoir.'], answer: 0, explanation: '« Enchanté(e) » = உங்களைச் சந்தித்ததில் மகிழ்ச்சி (முதல் சந்திப்பில் சொல்வது).' }
+    ]
+  },
+  {
+    id: 7,
+    title: { fr: 'Demander son chemin', ta: 'வழி கேட்டல்' },
+    intro: 'வழி கேட்கும் உரையாடலைக் கேட்டு, எங்கே போக வேண்டும், எப்படிப் போக வேண்டும் என்பதைப் புரிந்துகொள்ளுங்கள்.',
+    situation: 'தெருவில் வசந்தி ஒரு பெண்ணிடம் அஞ்சல் அலுவலகத்துக்கு வழி கேட்கிறாள்.',
+    lines: [
+      { who: 'Vasanthi', fr: 'Excusez-moi, madame. La poste, s’il vous plaît ?', ta: 'மன்னிக்கவும் அம்மா. அஞ்சல் அலுவலகம் எங்கே, தயவுசெய்து?' },
+      { who: 'La dame', fr: 'La poste ? Alors, vous allez tout droit jusqu’au feu.', ta: 'அஞ்சல் அலுவலகமா? சரி, சிக்னல் வரை நேராகப் போங்கள்.' },
+      { who: 'La dame', fr: 'Au feu, vous tournez à gauche, rue de la Gare.', ta: 'சிக்னலில் இடது பக்கம் திரும்புங்கள், ரூ த லா கார் தெருவில்.' },
+      { who: 'La dame', fr: 'La poste est à côté de la pharmacie, en face de la banque.', ta: 'அஞ்சல் அலுவலகம் மருந்தகத்தின் பக்கத்தில், வங்கிக்கு எதிரே இருக்கிறது.' },
+      { who: 'Vasanthi', fr: 'C’est loin ?', ta: 'தொலைவா?' },
+      { who: 'La dame', fr: 'Non, c’est à cinq minutes à pied.', ta: 'இல்லை, நடந்து ஐந்து நிமிடம்.' },
+      { who: 'Vasanthi', fr: 'Merci beaucoup, bonne journée !', ta: 'மிக்க நன்றி, இனிய நாள்!' }
+    ],
+    questions: [
+      { kind: 'info', fr: 'Où veut aller Vasanthi ?', ta: 'வசந்தி எங்கே போக விரும்புகிறாள்?', options: ['À la poste', 'À la banque', 'À la gare'], answer: 0, explanation: '« La poste, s’il vous plaît ? »' },
+      { kind: 'info', fr: 'Au feu, il faut tourner…', ta: 'சிக்னலில் எந்தப் பக்கம் திரும்ப வேண்டும்?', options: ['à droite', 'à gauche', 'tout droit'], answer: 1, explanation: '« vous tournez à gauche » = இடது பக்கம் திரும்புங்கள்.' },
+      { kind: 'lieu', fr: 'La poste est à côté…', ta: 'அஞ்சல் அலுவலகம் எதன் பக்கத்தில்?', options: ['de la banque', 'de la pharmacie', 'de la gare'], answer: 1, explanation: '« à côté de la pharmacie » = மருந்தகத்தின் பக்கத்தில்; வங்கி அதற்கு எதிரே (en face).' },
+      { kind: 'nombre', fr: 'C’est à combien de minutes à pied ?', ta: 'நடந்து எத்தனை நிமிடம்?', options: ['Deux minutes', 'Cinq minutes', 'Quinze minutes'], answer: 1, explanation: '« à cinq minutes à pied » = நடந்து ஐந்து நிமிடம்.' },
+      { kind: 'completer', fr: 'Complétez : « Vous allez tout droit jusqu’au … »', ta: 'நிறைவு செய்யுங்கள்: « … வரை நேராகப் போங்கள் »', options: ['feu', 'pont', 'parc'], answer: 0, explanation: '« jusqu’au feu » = சிக்னல் வரை.' }
+    ]
+  },
+  {
+    id: 8,
+    title: { fr: 'S’inscrire à la médiathèque', ta: 'நூலகத்தில் பதிவு செய்தல்' },
+    intro: 'தனிப்பட்ட தகவல்கள் (பெயர், முகவரி, தொலைபேசி எண்) கேட்கப்படும் உரையாடலைக் கேட்டு, எண்களையும் எழுத்துகளையும் புரிந்துகொள்ளுங்கள்.',
+    situation: 'கார்த்திக் நகர நூலகத்தில் (médiathèque) உறுப்பினராகப் பதிவு செய்கிறான்.',
+    lines: [
+      { who: 'L’employée', fr: 'Bonjour. Vous voulez une carte de médiathèque ? Votre nom, s’il vous plaît ?', ta: 'வணக்கம். நூலக அட்டை வேண்டுமா? உங்கள் பெயர், தயவுசெய்து?' },
+      { who: 'Karthik', fr: 'Je m’appelle Karthik Sivam. Sivam : S, I, V, A, M.', ta: 'என் பெயர் கார்த்திக் சிவம். சிவம்: S, I, V, A, M.' },
+      { who: 'L’employée', fr: 'Merci. Votre adresse ?', ta: 'நன்றி. உங்கள் முகவரி?' },
+      { who: 'Karthik', fr: 'J’habite 27, rue Jean-Jaurès, à Bondy.', ta: 'நான் 27, ரூ ழான்-ழோரெஸ், போண்டியில் வசிக்கிறேன்.' },
+      { who: 'L’employée', fr: 'Et votre numéro de téléphone ?', ta: 'உங்கள் தொலைபேசி எண்?' },
+      { who: 'Karthik', fr: 'C’est le 06 45 18 32 70.', ta: 'அது 06 45 18 32 70.' },
+      { who: 'L’employée', fr: 'Parfait. La carte est gratuite. Vous pouvez emprunter cinq livres pour trois semaines.', ta: 'சரி. அட்டை இலவசம். ஐந்து புத்தகங்களை மூன்று வாரங்களுக்கு எடுத்துச் செல்லலாம்.' }
+    ],
+    questions: [
+      { kind: 'info', fr: 'Comment s’écrit le nom de famille de Karthik ?', ta: 'கார்த்திக்கின் குடும்பப் பெயர் எப்படி எழுதப்படுகிறது?', options: ['Sivam', 'Sivan', 'Civam'], answer: 0, explanation: 'அவர் எழுத்துக்கூட்டிச் சொல்கிறார்: S, I, V, A, M.' },
+      { kind: 'nombre', fr: 'Quel est le numéro de sa rue ?', ta: 'அவருடைய வீட்டு எண் என்ன?', options: ['7', '17', '27'], answer: 2, explanation: '« vingt-sept » = 27.' },
+      { kind: 'nombre', fr: 'Quel est son numéro de téléphone ?', ta: 'அவருடைய தொலைபேசி எண் என்ன?', options: ['06 45 18 32 70', '06 54 18 32 17', '06 45 80 32 70'], answer: 0, explanation: 'பிரெஞ்சில் எண் இரண்டிரண்டாகச் சொல்லப்படும்: zéro six, quarante-cinq, dix-huit, trente-deux, soixante-dix.' },
+      { kind: 'nombre', fr: 'Combien de livres peut-il emprunter ?', ta: 'அவர் எத்தனை புத்தகங்கள் எடுக்கலாம்?', options: ['Trois', 'Cinq', 'Dix'], answer: 1, explanation: '« cinq livres pour trois semaines » — ஐந்து புத்தகங்கள், மூன்று வாரங்களுக்கு.' },
+      { kind: 'vf', fr: 'La carte coûte cinq euros.', ta: 'அட்டை ஐந்து யூரோ. சரியா தவறா?', options: ['Vrai', 'Faux', 'On ne sait pas'], answer: 1, explanation: 'தவறு: « La carte est gratuite » — இலவசம்.' }
+    ]
+  },
+  {
+    id: 9,
+    title: { fr: 'Au marché', ta: 'சந்தையில்' },
+    intro: 'சந்தையில் பொருட்கள் வாங்கும் உரையாடலைக் கேட்டு, அளவுகளையும் விலைகளையும் புரிந்துகொள்ளுங்கள்.',
+    situation: 'ஞாயிற்றுக்கிழமை காலை, கலா சந்தையில் ஒரு காய்கறி வியாபாரியிடம் பொருட்கள் வாங்குகிறாள்.',
+    lines: [
+      { who: 'Le marchand', fr: 'Bonjour madame ! Qu’est-ce qu’il vous faut ?', ta: 'வணக்கம் அம்மா! உங்களுக்கு என்ன வேண்டும்?' },
+      { who: 'Kala', fr: 'Bonjour. Un kilo de tomates et deux kilos de pommes de terre, s’il vous plaît.', ta: 'வணக்கம். ஒரு கிலோ தக்காளியும் இரண்டு கிலோ உருளைக்கிழங்கும், தயவுசெய்து.' },
+      { who: 'Le marchand', fr: 'Voilà. Et avec ça ?', ta: 'இதோ. இதோடு வேறு?' },
+      { who: 'Kala', fr: 'Vous avez des mangues ?', ta: 'உங்களிடம் மாம்பழங்கள் இருக்கின்றனவா?' },
+      { who: 'Le marchand', fr: 'Oui, elles viennent d’arriver ! Deux euros pièce.', ta: 'ஆம், இப்போதுதான் வந்தன! ஒன்று இரண்டு யூரோ.' },
+      { who: 'Kala', fr: 'Alors, trois mangues. Ça fait combien ?', ta: 'அப்படியானால் மூன்று மாம்பழங்கள். மொத்தம் எவ்வளவு?' },
+      { who: 'Le marchand', fr: 'Tomates trois euros, pommes de terre deux euros, mangues six euros… Ça fait onze euros.', ta: 'தக்காளி மூன்று யூரோ, உருளைக்கிழங்கு இரண்டு யூரோ, மாம்பழம் ஆறு யூரோ… மொத்தம் பதினொரு யூரோ.' }
+    ],
+    questions: [
+      { kind: 'nombre', fr: 'Combien de kilos de pommes de terre achète Kala ?', ta: 'கலா எத்தனை கிலோ உருளைக்கிழங்கு வாங்குகிறாள்?', options: ['Un kilo', 'Deux kilos', 'Trois kilos'], answer: 1, explanation: '« deux kilos de pommes de terre ».' },
+      { kind: 'nombre', fr: 'Combien coûte une mangue ?', ta: 'ஒரு மாம்பழம் எவ்வளவு?', options: ['Deux euros', 'Trois euros', 'Six euros'], answer: 0, explanation: '« Deux euros pièce » = ஒவ்வொன்றும் இரண்டு யூரோ.' },
+      { kind: 'nombre', fr: 'Combien Kala paie en tout ?', ta: 'கலா மொத்தம் எவ்வளவு செலுத்துகிறாள்?', options: ['Six euros', 'Onze euros', 'Douze euros'], answer: 1, explanation: '3 + 2 + 6 = 11: « Ça fait onze euros ».' },
+      { kind: 'expression', fr: 'Le marchand dit « Et avec ça ? ». Il veut savoir…', ta: '« Et avec ça ? » என்று கேட்கும்போது வியாபாரி என்ன தெரிந்துகொள்ள விரும்புகிறார்?', options: ['si elle veut autre chose', 'si elle paie par carte', 'si elle a un sac'], answer: 0, explanation: '« Et avec ça ? » = இதோடு வேறு ஏதாவது வேண்டுமா? (கடைகளில் வழக்கமான கேள்வி).' },
+      { kind: 'completer', fr: 'Complétez : « Oui, elles viennent d’… ! »', ta: 'நிறைவு செய்யுங்கள்: « ஆம், இப்போதுதான் … ! »', options: ['arriver', 'acheter', 'partir'], answer: 0, explanation: '« venir d’arriver » = இப்போதுதான் வந்து சேர்ந்தது.' }
+    ]
+  },
+  {
+    id: 10,
+    title: { fr: 'Une annonce à la gare', ta: 'ரயில் நிலைய அறிவிப்பு' },
+    intro: 'ரயில் நிலைய ஒலிபெருக்கி அறிவிப்பைக் கேட்டு, ரயில், நேரம், நடைமேடை ஆகியவற்றைப் புரிந்துகொள்ளுங்கள். தேர்வு போல, இரண்டு முறை மட்டும் கேட்கலாம்.',
+    situation: 'நீங்கள் பாரிஸ் லியோன் நிலையத்தில் லியோனுக்குச் செல்லும் ரயிலுக்காகக் காத்திருக்கிறீர்கள். ஓர் அறிவிப்பு ஒலிக்கிறது.',
+    maxPlays: 2,
+    lines: [
+      { who: 'Annonce', fr: 'Mesdames et messieurs, votre attention, s’il vous plaît.', ta: 'பயணிகளே, தயவுசெய்து கவனியுங்கள்.' },
+      { who: 'Annonce', fr: 'Le train à destination de Lyon, prévu à quatorze heures dix, partira avec vingt minutes de retard.', ta: '14.10 மணிக்குப் புறப்பட வேண்டிய லியோன் ரயில் இருபது நிமிடம் தாமதமாகப் புறப்படும்.' },
+      { who: 'Annonce', fr: 'Il partira de la voie numéro sept.', ta: 'அது ஏழாம் நடைமேடையிலிருந்து புறப்படும்.' },
+      { who: 'Annonce', fr: 'Nous vous prions de nous excuser pour ce retard.', ta: 'இந்தத் தாமதத்துக்கு மன்னிப்புக் கோருகிறோம்.' }
+    ],
+    questions: [
+      { kind: 'info', fr: 'Où va le train ?', ta: 'ரயில் எங்கே செல்கிறது?', options: ['À Lyon', 'À Lille', 'À Paris'], answer: 0, explanation: '« à destination de Lyon » = லியோனுக்குச் செல்லும்.' },
+      { kind: 'nombre', fr: 'À quelle heure le train devait partir ?', ta: 'ரயில் முதலில் எத்தனை மணிக்குப் புறப்பட இருந்தது?', options: ['14 h 10', '14 h 20', '4 h 10'], answer: 0, explanation: '« quatorze heures dix » = 14.10 (மதியம் 2.10).' },
+      { kind: 'nombre', fr: 'Combien de minutes de retard ?', ta: 'எத்தனை நிமிடம் தாமதம்?', options: ['Dix minutes', 'Vingt minutes', 'Sept minutes'], answer: 1, explanation: '« vingt minutes de retard » = இருபது நிமிடத் தாமதம்.' },
+      { kind: 'lieu', fr: 'De quelle voie part le train ?', ta: 'ரயில் எந்த நடைமேடையிலிருந்து புறப்படுகிறது?', options: ['Voie 1', 'Voie 7', 'Voie 17'], answer: 1, explanation: '« la voie numéro sept » — ரயில் நிலையத்தில் « voie » = நடைமேடை / தண்டவாளம்.' },
+      { kind: 'intention', fr: 'Pourquoi cette annonce ?', ta: 'இந்த அறிவிப்பு எதற்காக?', options: ['Pour informer d’un retard', 'Pour annoncer une grève', 'Pour vendre des billets'], answer: 0, explanation: 'ரயில் தாமதம் பற்றிப் பயணிகளுக்குத் தெரிவிக்க: « retard », « Nous vous prions de nous excuser ».' }
+    ]
+  }
