@@ -1586,6 +1586,34 @@ describe('règles et limites des migrations 20261130 à 20261217', () => {
   });
 });
 
+describe('sauvegarde des données de TEST (scripts/backup-test.mjs)', () => {
+  test('toutes les tables de public sont sauvegardées, avec leurs propres lignes', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, { full_name: 'Élève A' });
+      await db.query("insert into public.beta_invites (email) values ('invite@test.invalid')");
+      await as(db, student(A), async (q) => {
+        await save(q, 'A1', 1, 2, 3);
+        await q('select public.increment_tutor_usage()');
+        await q("select * from public.save_assessment_result('stage', 'A1', 'A1.1', 8, 10)");
+        for (const { call } of STUDENT_TABLES) await q(call);
+      }, { commit: true });
+      const { comptes, ...saved } = (await db.query(readFileSync(new URL('../supabase/verification/sauvegarde-donnees.sql', import.meta.url), 'utf8'))).rows[0].donnees;
+      // Liste lue dans la base : une future table oubliée dans la sauvegarde fait échouer ce test.
+      const { rows: tables } = await db.query("select tablename as name from pg_tables where schemaname = 'public' order by 1");
+      assert.deepEqual(Object.keys(saved).sort(), tables.map((t) => t.name).sort(), 'tables de supabase/verification/sauvegarde-donnees.sql');
+      for (const { name } of tables) {
+        const { rows } = await db.query(`select to_jsonb(t) as line from public.${name} t`);
+        assert.ok(rows.length > 0, `${name} : le test doit y mettre une donnée`);
+        assert.deepEqual(saved[name], rows.map((r) => r.line), name);
+      }
+      assert.equal(comptes, 1);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
 describe('réparation de l’historique de TEST (docs/PLAN-REPARATION-MIGRATIONS.md), répétée en local', () => {
   const WRITING = '20261217010000_writing_submissions.sql';
   const sqlFile = (path) => readFileSync(new URL(`../supabase/${path}`, import.meta.url), 'utf8');
@@ -1616,7 +1644,9 @@ describe('réparation de l’historique de TEST (docs/PLAN-REPARATION-MIGRATIONS
   }
   const history = async (db) => (await db.query('select * from supabase_migrations.schema_migrations order by version')).rows;
   const schema = async (db) => (await db.query(sqlFile('verification/empreinte-schema.sql'))).rows;
-  const data = async (db) => (await db.query(sqlFile('verification/sauvegarde-donnees.sql'))).rows[0].donnees;
+  // writing_submissions n'existait pas encore sur TEST ce jour-là : retirée de la sauvegarde.
+  const BACKUP = sqlFile('verification/sauvegarde-donnees.sql').replace(/,\s*'writing_submissions', \(select[^)]*\([^)]*\)[^)]*\)/, '');
+  const data = async (db) => (await db.query(BACKUP)).rows[0].donnees;
 
   test('les fichiers de sauvegarde et de comparaison sont en lecture seule', () => {
     for (const name of ['empreinte-schema', 'sauvegarde-historique', 'sauvegarde-donnees']) assertReadOnly(sqlFile(`verification/${name}.sql`));

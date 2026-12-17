@@ -133,7 +133,7 @@ git status --short
 npm run test:all
 node scripts/supabase-test.mjs functions list
 node scripts/supabase-test.mjs db query --linked -f supabase/verification/etat-stripe.sql
-node scripts/backup-test.mjs C:\sauvegardes-french-academy\avant-c1-c2
+node scripts/backup-test.mjs C:\sauvegardes-french-academy\avant-c1-c2-complet
 npm run db:dry-run
 ```
 
@@ -143,7 +143,7 @@ npm run db:dry-run
 | `test:all` | Tout réussi. Si le PC manque de mémoire : `$env:VITEST_MAX_WORKERS=2` avant de relancer |
 | `functions list` | Les trois fonctions Stripe en version 11. Sinon, elles ont changé : refaire la sauvegarde |
 | `etat-stripe.sql` | Trois prix présents, identiques à ceux de Stripe en mode test ; appel direct « permis » |
-| `backup-test.mjs` | Sauvegarde créée. Elle contient les tables `public`, **pas les comptes ni les mots de passe** |
+| `backup-test.mjs` | Sauvegarde créée. Elle contient toutes les tables `public` (vérifié par `test:db`), **pas les comptes ni les mots de passe** |
 | `db:dry-run` | Une seule migration : `20261218000000_server_account_deletion.sql` |
 
 - Faire aussi le contrôle de la clé (partie 2) et les réglages Stripe (partie 3).
