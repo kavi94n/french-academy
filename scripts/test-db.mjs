@@ -21,7 +21,7 @@ import { readFileSync } from 'node:fs';
 import { after, before, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
-import { createServer } from 'vite';
+import { openModules } from './vite-load.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const migration = (name) => readFileSync(new URL(`../supabase/migrations/${name}`, import.meta.url), 'utf8');
@@ -35,7 +35,7 @@ const GRANTS = process.env.TEST_GRANTS_FILE
   ? readFileSync(process.env.TEST_GRANTS_FILE, 'utf8')
   : migration('20261123000000_api_grants.sql');
 // Migrations suivantes, appliquées dans l'ordre après les droits (sauf withLater: false).
-const LATER_NAMES = ['20261124000000_delete_account.sql', '20261125000000_subscriptions.sql', '20261126000000_subscriptions_index.sql', '20261127000000_beta_invites.sql', '20261128000000_launch_offer.sql'];
+const LATER_NAMES = ['20261124000000_delete_account.sql', '20261125000000_subscriptions.sql', '20261126000000_subscriptions_index.sql', '20261127000000_beta_invites.sql', '20261128000000_launch_offer.sql', '20261129000000_assessment_results.sql', '20261202000000_formules_lancement.sql', '20261203000000_minutes_ia.sql'];
 const LATER = LATER_NAMES.map(migration);
 
 const A = '11111111-1111-4111-8111-111111111111';
@@ -140,6 +140,7 @@ describe('migrations exécutées dans PostgreSQL', () => {
       where n.nspname = 'public' and c.relkind = 'r' order by 1`);
     assert.deepEqual(rows, [
       { relname: 'app_settings', relrowsecurity: true },
+      { relname: 'assessment_results', relrowsecurity: true },
       { relname: 'beta_invites', relrowsecurity: true },
       { relname: 'lesson_progress', relrowsecurity: true },
       { relname: 'plans', relrowsecurity: true },
@@ -154,6 +155,7 @@ describe('migrations exécutées dans PostgreSQL', () => {
       select tablename, policyname, cmd, roles::text as roles, qual from pg_policies
       where schemaname = 'public' order by tablename, policyname`);
     assert.deepEqual(rows.map((r) => [r.tablename, r.policyname, r.cmd]), [
+      ['assessment_results', 'assessment_results_select_own', 'SELECT'],
       ['lesson_progress', 'progress_select_own', 'SELECT'],
       ['plans', 'plans_select_active', 'SELECT'],
       ['profiles', 'profiles_select_own', 'SELECT'],
@@ -180,9 +182,13 @@ describe('migrations exécutées dans PostgreSQL', () => {
       where n.nspname = 'public' order by 1`);
     const byName = Object.fromEntries(rows.map((r) => [r.proname, r]));
     assert.deepEqual(Object.keys(byName),
-      ['consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'enforce_beta_invite', 'handle_new_user',
-        'increment_tutor_usage', 'launch_offer', 'launch_offer_active', 'my_entitlements', 'save_lesson_result',
+      ['assessment_skills_ok', 'consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'enforce_beta_invite', 'handle_new_user',
+        'increment_tutor_usage', 'launch_offer', 'launch_offer_active', 'my_entitlements', 'save_assessment_result', 'save_lesson_result',
         'setting_timestamp', 'start_trial', 'touch_updated_at']);
+    assert.deepEqual([byName.save_assessment_result.anon, byName.save_assessment_result.authenticated], [false, true], 'save_assessment_result');
+    assert.deepEqual([byName.assessment_skills_ok.anon, byName.assessment_skills_ok.authenticated], [false, false], 'assessment_skills_ok');
+    assert.equal(byName.save_assessment_result.prosecdef, true);
+    assert.equal(byName.assessment_skills_ok.prosecdef, true);
     assert.deepEqual([byName.launch_offer.anon, byName.launch_offer.authenticated], [true, true], 'état public de l’offre');
     for (const name of ['consume_tutor_message', 'delete_my_account', 'my_entitlements']) {
       assert.deepEqual([byName[name].anon, byName[name].authenticated], [false, true], name);
@@ -357,10 +363,10 @@ describe('save_lesson_result avec deux élèves', () => {
   });
 
   test('toutes les vraies leçons (209) sont acceptées par la fonction', async () => {
-    const server = await createServer({ mode: 'test', root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
+    const vite = await openModules();
     let count = 0;
     try {
-      const { lessonsByLevel } = await server.ssrLoadModule('/src/data/lessons.js');
+      const { lessonsByLevel } = await vite.load('/src/data/lessons.js');
       await as(db, student(A), async (q) => {
         for (const [level, lessons] of Object.entries(lessonsByLevel)) {
           for (const lesson of lessons) {
@@ -370,7 +376,7 @@ describe('save_lesson_result avec deux élèves', () => {
         }
       }); // transaction annulée : ces essais ne restent pas en base
     } finally {
-      await server.close();
+      await vite.close();
     }
     assert.ok(count >= 200, `${count} leçons`);
   });
@@ -808,18 +814,18 @@ describe('abonnements, premier mois gratuit, limites (20261125000000_subscriptio
   const consume = (db, sub) => as(db, student(sub), (q) => q('select * from public.consume_tutor_message()').then((r) => r.rows[0]), { commit: true });
   const setSub = (db, id, sql) => db.query(`update public.subscriptions set ${sql} where user_id = $1`, [id]);
 
-  test('inscription : essai premium d’un mois ouvert automatiquement', async () => {
+  test('inscription : essai de 24 heures (formule trial) ouvert automatiquement', async () => {
     const db = await freshDatabase();
     try {
       await signup(db, A, { full_name: 'A' });
-      const { rows: [sub] } = await db.query(`select plan_id, status, trial_ends_at between now() + interval '1 month' - interval '1 minute'
-        and now() + interval '1 month' as one_month from public.subscriptions where user_id = $1`, [A]);
-      assert.deepEqual(sub, { plan_id: 'premium', status: 'trialing', one_month: true });
+      const { rows: [sub] } = await db.query(`select plan_id, status, trial_ends_at between now() + interval '24 hours' - interval '1 minute'
+        and now() + interval '24 hours' as one_day from public.subscriptions where user_id = $1`, [A]);
+      assert.deepEqual(sub, { plan_id: 'trial', status: 'trialing', one_day: true });
       const e = await entitlements(db, A);
-      assert.equal(e.plan_id, 'premium');
+      assert.equal(e.plan_id, 'trial');
       assert.equal(e.is_trial, true);
       assert.deepEqual(e.levels, ['A1', 'A2', 'B1', 'B2']);
-      assert.equal(e.tutor_daily_limit, 30);
+      assert.equal(e.tutor_daily_limit, 5);
       assert.equal(e.tutor_used_today, 0);
     } finally {
       await db.close();
@@ -833,11 +839,11 @@ describe('abonnements, premier mois gratuit, limites (20261125000000_subscriptio
       const plan = async () => (await entitlements(db, A)).plan_id;
       await setSub(db, A, "trial_ends_at = now() - interval '1 second'");
       assert.equal(await plan(), 'free', 'essai terminé');
-      assert.deepEqual((await entitlements(db, A)).levels, ['A1']);
-      await setSub(db, A, "status = 'active', current_period_end = now() + interval '10 days'");
-      assert.equal(await plan(), 'premium', 'payé');
+      assert.deepEqual((await entitlements(db, A)).levels, [], 'après l’essai : aucun accès sans paiement');
+      await setSub(db, A, "plan_id = 'standard', status = 'active', current_period_end = now() + interval '10 days'");
+      assert.equal(await plan(), 'standard', 'payé');
       await setSub(db, A, "status = 'past_due'");
-      assert.equal(await plan(), 'premium', 'délai de grâce jusqu’à la fin de période');
+      assert.equal(await plan(), 'standard', 'délai de grâce jusqu’à la fin de période');
       await setSub(db, A, "current_period_end = now() - interval '1 second'");
       assert.equal(await plan(), 'free', 'période terminée');
       await setSub(db, A, "status = 'canceled', current_period_end = now() + interval '10 days'");
@@ -853,16 +859,17 @@ describe('abonnements, premier mois gratuit, limites (20261125000000_subscriptio
   test('limite du tuteur : appliquée côté serveur, rien n’est compté au-delà', async () => {
     const db = await freshDatabase();
     try {
-      await signup(db, A, {});
-      await setSub(db, A, "trial_ends_at = now() - interval '1 second'"); // formule gratuite : 3 par jour
+      await signup(db, A, {}); // essai de 24 h : 5 messages
       const results = [];
-      for (let i = 0; i < 5; i += 1) results.push(await consume(db, A));
+      for (let i = 0; i < 7; i += 1) results.push(await consume(db, A));
       assert.deepEqual(results.map((r) => [r.allowed, r.used, r.daily_limit]),
-        [[true, 1, 3], [true, 2, 3], [true, 3, 3], [false, 3, 3], [false, 3, 3]]);
-      assert.equal((await db.query('select count from public.tutor_usage where user_id = $1', [A])).rows[0].count, 3);
-      assert.equal((await entitlements(db, A)).tutor_used_today, 3);
-      await setSub(db, A, "trial_ends_at = now() + interval '1 day'"); // de nouveau premium : 30
-      assert.deepEqual(Object.values(await consume(db, A)), [true, 4, 30]);
+        [[true, 1, 5], [true, 2, 5], [true, 3, 5], [true, 4, 5], [true, 5, 5], [false, 5, 5], [false, 5, 5]]);
+      assert.equal((await db.query('select count from public.tutor_usage where user_id = $1', [A])).rows[0].count, 5);
+      assert.equal((await entitlements(db, A)).tutor_used_today, 5);
+      await setSub(db, A, "trial_ends_at = now() - interval '1 second'"); // essai fini, sans paiement : aucun message
+      assert.deepEqual(Object.values(await consume(db, A)), [false, 5, 0]);
+      await setSub(db, A, "plan_id = 'standard', status = 'active', current_period_end = now() + interval '10 days'"); // Standard : 10 (minutes IA réduites, 1er décembre)
+      assert.deepEqual(Object.values(await consume(db, A)), [true, 6, 10]);
     } finally {
       await db.close();
     }
@@ -872,7 +879,7 @@ describe('abonnements, premier mois gratuit, limites (20261125000000_subscriptio
     const db = await freshDatabase();
     try {
       await signup(db, A, {});
-      await db.query("update public.plans set tutor_daily_limit = 0 where id = 'premium'");
+      await db.query("update public.plans set tutor_daily_limit = 0 where id = 'trial'");
       assert.deepEqual(Object.values(await consume(db, A)), [false, 0, 0]);
       assert.equal((await db.query('select count(*)::int as n from public.tutor_usage')).rows[0].n, 0);
     } finally {
@@ -895,7 +902,7 @@ describe('abonnements, premier mois gratuit, limites (20261125000000_subscriptio
       ]) {
         await expectError(as(db, student(A), (q) => q(sql, [A])), '42501');
       }
-      assert.deepEqual(await as(db, anon, (q) => q('select id from public.plans order by sort_order').then((r) => r.rows.map((x) => x.id))), ['free', 'premium']);
+      assert.deepEqual(await as(db, anon, (q) => q('select id from public.plans order by sort_order').then((r) => r.rows.map((x) => x.id))), ['cours', 'standard', 'premium'], 'essai et gratuit ne sont pas proposés à l’achat');
       await expectError(as(db, anon, (q) => q('select * from public.subscriptions')), '42501');
       for (const fn of ['my_entitlements()', 'consume_tutor_message()']) {
         await expectError(as(db, anon, (q) => q(`select * from public.${fn}`)), '42501');
@@ -903,8 +910,8 @@ describe('abonnements, premier mois gratuit, limites (20261125000000_subscriptio
       await expectError(as(db, student(A), (q) => q('select public.effective_plan_id($1)', [B])), '42501');
       await expectError(as(db, { role: 'authenticated' }, (q) => q('select * from public.my_entitlements()')), '28000');
       await expectError(as(db, { role: 'authenticated' }, (q) => q('select * from public.consume_tutor_message()')), '28000');
-      await db.query("update public.plans set is_active = false where id = 'premium'");
-      assert.equal((await as(db, anon, (q) => q('select id from public.plans'))).rows.length, 1, 'formule inactive invisible');
+      await db.query("update public.plans set is_active = false where id in ('cours', 'standard')");
+      assert.equal((await as(db, anon, (q) => q('select id from public.plans'))).rows.length, 1, 'formules inactives invisibles');
     } finally {
       await db.close();
     }
@@ -953,6 +960,40 @@ describe('abonnements, premier mois gratuit, limites (20261125000000_subscriptio
     }
   });
 
+  test('formules de lancement : essai 24 h, puis Cours 9,99 €, Standard 24,98 €, Premium 39,98 € ; réexécutable', async () => {
+    const db = await freshDatabase();
+    try {
+      const all = ['A1', 'A2', 'B1', 'B2'];
+      const plans = async () => (await db.query(`select id, price_cents, billing_interval, levels, tutor_daily_limit, tutor_weekly_minutes, is_active
+        from public.plans order by sort_order, id`)).rows;
+      const expected = [
+        { id: 'free', price_cents: 0, billing_interval: null, levels: [], tutor_daily_limit: 0, tutor_weekly_minutes: null, is_active: false },
+        { id: 'trial', price_cents: 0, billing_interval: null, levels: all, tutor_daily_limit: 5, tutor_weekly_minutes: null, is_active: false },
+        { id: 'cours', price_cents: 999, billing_interval: 'month', levels: all, tutor_daily_limit: 0, tutor_weekly_minutes: 0, is_active: true },
+        { id: 'standard', price_cents: 2498, billing_interval: 'month', levels: all, tutor_daily_limit: 10, tutor_weekly_minutes: 70, is_active: true },
+        { id: 'premium', price_cents: 3998, billing_interval: 'month', levels: all, tutor_daily_limit: 20, tutor_weekly_minutes: 140, is_active: true }
+      ];
+      assert.deepEqual(await plans(), expected);
+      await db.query("update public.plans set stripe_price_id = 'price_std' where id = 'standard'");
+      await db.exec(LATER[LATER_NAMES.indexOf('20261202000000_formules_lancement.sql')]);
+      await db.exec(LATER[LATER_NAMES.indexOf('20261203000000_minutes_ia.sql')]);
+      assert.deepEqual(await plans(), expected, 'réexécutable (formules puis minutes IA réduites)');
+      assert.equal((await db.query("select stripe_price_id from public.plans where id = 'standard'")).rows[0].stripe_price_id, 'price_std',
+        'le prix Stripe déjà renseigné est conservé');
+      await signup(db, A, {});
+      const e = await entitlements(db, A);
+      assert.deepEqual([e.plan_id, e.is_trial, e.levels, e.tutor_daily_limit], ['trial', true, all, 5]);
+      await setSub(db, A, "plan_id = 'cours', status = 'active', trial_ends_at = null, current_period_end = now() + interval '1 month'");
+      const c = await entitlements(db, A);
+      assert.deepEqual([c.plan_id, c.levels, c.tutor_daily_limit], ['cours', all, 0], 'Cours : tous les niveaux, pas d’IA');
+      assert.equal((await consume(db, A)).allowed, false);
+      await setSub(db, A, "plan_id = 'premium'");
+      assert.deepEqual([(await entitlements(db, A)).plan_id, (await entitlements(db, A)).tutor_daily_limit], ['premium', 20]);
+    } finally {
+      await db.close();
+    }
+  });
+
   test('droits de table exacts (ACL) et migration réexécutable', async () => {
     const db = await freshDatabase();
     try {
@@ -962,7 +1003,8 @@ describe('abonnements, premier mois gratuit, limites (20261125000000_subscriptio
         where relname in ('plans', 'subscriptions') and relnamespace = 'public'::regnamespace`)).rows.map((r) => [r.relname, r.acl]));
       assert.equal(acl.plans, '{postgres=arwdDxtm/postgres,anon=r/postgres,authenticated=r/postgres,service_role=r/postgres}');
       assert.equal(acl.subscriptions, '{postgres=arwdDxtm/postgres,authenticated=r/postgres,service_role=arw/postgres}');
-      assert.equal((await db.query('select count(*)::int as n from public.plans')).rows[0].n, 2);
+      // Formules de lancement (20261202000000) : free, trial, cours, standard, premium.
+      assert.equal((await db.query('select count(*)::int as n from public.plans')).rows[0].n, 5);
       assert.equal((await db.query('select count(*)::int as n from public.subscriptions')).rows[0].n, 1);
     } finally {
       await db.close();
@@ -1102,7 +1144,7 @@ describe('période de lancement gratuite (20261128000000_launch_offer.sql)', () 
       await setDates(db, new Date(Date.now() - 86_400_000).toISOString(), new Date(Date.now() + 30 * 86_400_000).toISOString());
       assert.equal((await offer(db, anon)).active, true);
       assert.deepEqual(await plan(db, A), { plan_id: 'premium', levels: ['A1', 'A2', 'B1', 'B2'] });
-      assert.equal((await as(db, student(A), (q) => q('select * from public.consume_tutor_message()'), { commit: true })).rows[0].daily_limit, 30);
+      assert.equal((await as(db, student(A), (q) => q('select * from public.consume_tutor_message()'), { commit: true })).rows[0].daily_limit, 20); // premium : 20 messages (≈ minutes) par jour depuis le 1er décembre
     } finally {
       await db.close();
     }
@@ -1155,6 +1197,140 @@ describe('script de vérification destiné à TEST (supabase/verification/tests-
       assert.deepEqual((await db.query("select key, value from public.app_settings where key like 'launch%' order by key")).rows,
         [{ key: 'launch_free_end', value: null }, { key: 'launch_free_start', value: null }]);
       assert.equal((await db.query('select count(*)::int as n from auth.users')).rows[0].n, 0);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe('résultats des évaluations (20261129000000_assessment_results.sql)', () => {
+  const SAVE = 'select * from public.save_assessment_result($1, $2, $3, $4, $5, $6, $7)';
+  const saveResult = (q, kind, level, ref, score, total, skills = null, duration = null) =>
+    q(SAVE, [kind, level, ref, score, total, skills === null ? null : JSON.stringify(skills), duration]).then((r) => r.rows[0]);
+  const exam = (co, ce, pe, po) => ({ co: { score: co, total: 25 }, ce: { score: ce, total: 25 }, pe: { score: pe, total: 25 }, po: { score: po, total: 25 } });
+
+  test('seuils calculés par le serveur : étape 70 %, examen 50/100 et 5/25 par épreuve, positionnement sans réussite', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await as(db, student(A), async (q) => {
+        assert.equal((await saveResult(q, 'stage', 'A1', 'A1.1', 7, 10)).passed, true);
+        assert.equal((await saveResult(q, 'stage', 'A1', 'A1.1', 6, 10)).passed, false);
+        assert.equal((await saveResult(q, 'skill_unit', 'A1', 'CO-A1-1', 5, 7)).passed, true);
+        assert.equal((await saveResult(q, 'level_exam', 'A1', 'A1-exam-1', 60, 100, exam(20, 20, 10, 10), 3600)).passed, true);
+        assert.equal((await saveResult(q, 'level_exam', 'A1', 'A1-exam-1', 60, 100, exam(25, 25, 6, 4))).passed, false);
+        assert.equal((await saveResult(q, 'level_exam', 'A1', 'A1-exam-1', 49, 100, exam(13, 12, 12, 12))).passed, false);
+        assert.equal((await saveResult(q, 'placement', 'A2', 'placement-1', 12, 20)).passed, null);
+      }, { commit: true });
+      const rows = (await db.query('select kind, score, total, passed, user_id from public.assessment_results order by id')).rows;
+      assert.equal(rows.length, 7);
+      assert.ok(rows.every((r) => r.user_id === A));
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('entrées invalides refusées (22023), sans créer de ligne', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      const bad = [
+        ['quiz', 'A1', 'x', 1, 2], ['stage', 'C1', 'x', 1, 2], ['stage', 'A1', 'x y', 1, 2], ['stage', 'A1', 'x', 3, 2],
+        ['stage', 'A1', 'x', -1, 2], ['stage', 'A1', 'x', 1, 0], ['stage', 'A1', 'x', 1, 2, null, -5],
+        ['level_exam', 'A1', 'x', 50, 100], ['level_exam', 'A1', 'x', 50, 100, { xx: { score: 1, total: 2 } }],
+        ['level_exam', 'A1', 'x', 50, 100, { co: { score: 3, total: 2 } }], ['level_exam', 'A1', 'x', 50, 100, { co: { score: 'a', total: 2 } }],
+        ['level_exam', 'A1', 'x', 50, 100, {}], ['level_exam', 'A1', 'x', 50, 100, [1]]
+      ];
+      for (const args of bad) await expectError(as(db, student(A), (q) => saveResult(q, ...args)), '22023');
+      assert.equal((await db.query('select count(*)::int as n from public.assessment_results')).rows[0].n, 0);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('lecture de ses seuls résultats ; écriture directe interdite ; anon refusé ; sans identité refusé', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await signup(db, B, {});
+      await as(db, student(A), (q) => saveResult(q, 'stage', 'A1', 'A1.1', 8, 10), { commit: true });
+      await as(db, student(B), (q) => saveResult(q, 'stage', 'A1', 'A1.2', 9, 10), { commit: true });
+      const seen = await as(db, student(B), (q) => q('select user_id, ref from public.assessment_results'));
+      assert.deepEqual(seen.rows, [{ user_id: B, ref: 'A1.2' }]);
+      await expectError(as(db, student(A), (q) => q("insert into public.assessment_results (kind, level, ref, score, total, passed) values ('stage', 'A1', 'A1.1', 10, 10, true)")), '42501');
+      await expectError(as(db, student(A), (q) => q('update public.assessment_results set score = 10')), '42501');
+      await expectError(as(db, student(A), (q) => q('delete from public.assessment_results')), '42501');
+      await expectError(as(db, anon, (q) => q('select * from public.assessment_results')), '42501');
+      await expectError(as(db, anon, (q) => saveResult(q, 'stage', 'A1', 'A1.1', 1, 1)), '42501');
+      await expectError(as(db, { role: 'authenticated' }, (q) => saveResult(q, 'stage', 'A1', 'A1.1', 1, 1)), '28000');
+      await expectError(as(db, student(A), (q) => q('select public.assessment_skills_ok($1, 0)', ['{"co": {"score": 1, "total": 1}}'])), '42501');
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('limite de 100 tentatives par jour (P0001 assessment_attempt_limit)', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await as(db, student(A), async (q) => {
+        for (let i = 0; i < 100; i += 1) await saveResult(q, 'stage', 'A1', 'A1.1', 1, 10);
+      }, { commit: true });
+      await assert.rejects(as(db, student(A), (q) => saveResult(q, 'stage', 'A1', 'A1.1', 1, 10)),
+        (error) => error.code === 'P0001' && /assessment_attempt_limit/.test(error.message));
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('suppression du compte : ses résultats partent avec lui, ceux de l’autre restent', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await signup(db, B, {});
+      for (const sub of [A, B]) await as(db, student(sub), (q) => saveResult(q, 'stage', 'A1', 'A1.1', 8, 10), { commit: true });
+      await as(db, student(A), (q) => q('select public.delete_my_account()'), { commit: true });
+      const left = (await db.query('select user_id from public.assessment_results')).rows.map((r) => r.user_id);
+      assert.deepEqual(left, [B]);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('droits de table exacts et migration réexécutable', async () => {
+    const db = await freshDatabase();
+    try {
+      await db.exec(LATER[LATER_NAMES.indexOf('20261129000000_assessment_results.sql')]);
+      const { rows } = await db.query(`
+        select r.role, p.priv from (values ('anon'), ('authenticated')) r(role)
+        cross join (values ('SELECT'), ('INSERT'), ('UPDATE'), ('DELETE'), ('TRUNCATE'), ('REFERENCES'), ('TRIGGER')) p(priv)
+        where has_table_privilege(r.role, 'public.assessment_results', p.priv)`);
+      assert.deepEqual(rows, [{ role: 'authenticated', priv: 'SELECT' }]);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+describe('script de vérification destiné à TEST (supabase/verification/tests-resultats-evaluations.sql)', () => {
+  const SCRIPT = readFileSync(new URL('../supabase/verification/tests-resultats-evaluations.sql', import.meta.url), 'utf8');
+
+  test('réussit et ne laisse aucune donnée (ROLLBACK)', async () => {
+    const db = await freshDatabase();
+    try {
+      const results = await db.exec(SCRIPT);
+      assert.ok(results.some((r) => r.rows?.[0]?.resultat === "TOUS LES TESTS DES RÉSULTATS D'ÉVALUATION RÉUSSIS"));
+      assert.equal((await db.query('select count(*)::int as n from public.assessment_results')).rows[0].n, 0);
+      assert.equal((await db.query('select count(*)::int as n from auth.users')).rows[0].n, 0);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('échoue sans la migration des résultats', async () => {
+    const db = await freshDatabase({ withLater: false });
+    try {
+      await assert.rejects(db.exec(SCRIPT), /assessment_results/);
     } finally {
       await db.close();
     }

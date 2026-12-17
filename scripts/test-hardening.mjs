@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { openModules } from './vite-load.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -153,9 +153,9 @@ test('bornes : la contrainte de table correspond aux bornes de la fonction', () 
 // ---------------------------------------------------------------- vraies leçons : aucune donnée légitime refusée
 
 test('données légitimes : toutes les vraies leçons passent les bornes', async () => {
-  const server = await createServer({ mode: 'test', root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
+  const vite = await openModules();
   try {
-    const { lessonsByLevel } = await server.ssrLoadModule('/src/data/lessons.js');
+    const { lessonsByLevel } = await vite.load('/src/data/lessons.js');
     let count = 0;
     for (const [level, lessons] of Object.entries(lessonsByLevel)) {
       assert.ok(LEVELS.includes(level), level);
@@ -171,7 +171,7 @@ test('données légitimes : toutes les vraies leçons passent les bornes', async
     }
     assert.ok(count >= 200, `${count} leçons seulement`);
   } finally {
-    await server.close();
+    await vite.close();
   }
 });
 
@@ -327,15 +327,11 @@ test('migration réexécutable : chaque contrainte est supprimée avant d’êtr
 // ---------------------------------------------------------------- progress.js exécuté réellement
 
 async function loadProgressModule() {
-  const server = await createServer({ mode: 'test',
-    root,
-    logLevel: 'error',
-    server: { middlewareMode: true },
-    appType: 'custom',
+  const vite = await openModules({
     resolve: { alias: [{ find: /^\.\.\/supabase$/, replacement: `${root}scripts/tests/fake-supabase.js` }] }
   });
-  const module = await server.ssrLoadModule('/src/lib/progress.js');
-  return { module, close: () => server.close() };
+  const module = await vite.load('/src/lib/progress.js');
+  return { module, close: () => vite.close() };
 }
 
 const fakeState = () => globalThis.__fakeSupabase;
