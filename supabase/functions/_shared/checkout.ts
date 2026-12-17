@@ -1,5 +1,5 @@
 // Ouverture d'un paiement Stripe : un élève ne peut jamais avoir deux abonnements.
-// Utilisé par stripe-checkout, testé par scripts/test-stripe.mjs.
+// Utilisé par stripe-checkout (et en partie par delete-account), testé par scripts/test-stripe.mjs.
 //
 // Ordre important :
 //   1. un seul client Stripe par élève, enregistré dans la base AVANT le paiement ;
@@ -32,9 +32,9 @@ const EXISTS: CheckoutResult = { status: 409, body: { error: "subscription_exist
 const IN_PROGRESS: CheckoutResult = { status: 409, body: { error: "checkout_in_progress" } };
 const CHECK_FAILED: CheckoutResult = { status: 503, body: { error: "subscription_check_failed" } };
 
-const ownerOf = (sub: StripeObject) => (sub.metadata as { user_id?: string } | undefined)?.user_id;
-const subscriptionsOf = (stripe: Stripe, customer: string) => stripe.list("subscriptions", { customer, status: "all" });
-const openSessions = (stripe: Stripe, customer: string) => stripe.list("checkout/sessions", { customer, status: "open" });
+export const ownerOf = (sub: StripeObject) => (sub.metadata as { user_id?: string } | undefined)?.user_id;
+export const subscriptionsOf = (stripe: Stripe, customer: string) => stripe.list("subscriptions", { customer, status: "all" });
+export const openSessions = (stripe: Stripe, customer: string) => stripe.list("checkout/sessions", { customer, status: "open" });
 
 // Abonnement non terminé de l'élève (sans metadata.user_id, il appartient au client Stripe, donc à lui).
 const hasOngoing = (subscriptions: StripeObject[], userId: string) =>
@@ -43,7 +43,7 @@ const hasOngoing = (subscriptions: StripeObject[], userId: string) =>
 // true si aucune de ces pages ne peut plus être payée. Une fermeture refusée peut vouloir dire que la page
 // vient d'être fermée par une autre demande, ou payée : on relit la liste (et l'appelant relit ensuite les
 // abonnements, ce qui détecte le paiement).
-async function closeSessions(stripe: Stripe, customer: string, sessions: StripeObject[]): Promise<boolean> {
+export async function closeSessions(stripe: Stripe, customer: string, sessions: StripeObject[]): Promise<boolean> {
   const results = await Promise.allSettled(sessions.map((s) => stripe.post(`checkout/sessions/${s.id}/expire`)));
   if (results.every((r) => r.status === "fulfilled")) return true;
   const stillOpen = new Set((await openSessions(stripe, customer)).map((s) => s.id));
@@ -129,7 +129,9 @@ export async function openCheckout(input: {
     const closed = !newer && await closeSessions(stripe, customer, others);
     // Une autre page a pu être payée entre-temps.
     const paid = hasOngoing(await subscriptionsOf(stripe, customer), user.id);
-    if (closed && !paid) return { status: 200, body: { url: session.url } };
+    // Compte supprimé pendant la demande : delete-account ferme les pages qu'il voit, celle-ci ferme les autres.
+    const accountExists = Boolean(await store.read());
+    if (closed && !paid && accountExists) return { status: 200, body: { url: session.url } };
     await closeSessions(stripe, customer, [session]);
     return paid ? EXISTS : newer ? IN_PROGRESS : CHECK_FAILED;
   } catch (error) {

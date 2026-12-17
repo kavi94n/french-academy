@@ -10,8 +10,9 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders, isAllowedOrigin, parseAllowedOrigins } from "../_shared/cors.ts";
-import { openCheckout, type SubscriptionStore } from "../_shared/checkout.ts";
+import { openCheckout } from "../_shared/checkout.ts";
 import { stripeClient } from "../_shared/stripe-api.ts";
+import { subscriptionStore } from "../_shared/subscription-store.ts";
 
 const ALLOWED = parseAllowedOrigins(Deno.env.get("ALLOWED_ORIGINS"));
 const STRIPE_KEY = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
@@ -53,54 +54,15 @@ Deno.serve(async (req) => {
     .maybeSingle();
   if (!plan || !plan.stripe_price_id || plan.price_cents <= 0) return json({ error: "invalid_plan" }, 400);
 
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+    auth: { persistSession: false },
+  });
   const result = await openCheckout({
     stripe: stripeClient(STRIPE_KEY),
-    store: subscriptionStore(user.id),
+    store: subscriptionStore(admin, user.id),
     user: { id: user.id, email: user.email ?? null },
     priceId: plan.stripe_price_id,
     siteUrl: SITE_URL,
   });
   return json(result.body, result.status);
 });
-
-// Ligne public.subscriptions de l'élève authentifié. Écrit avec service_role : les élèves ne peuvent
-// que lire cette table (migration 20261125000000_subscriptions.sql).
-function subscriptionStore(userId: string): SubscriptionStore {
-  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
-    auth: { persistSession: false },
-  });
-  const read = async () => {
-    const { data, error } = await admin
-      .from("subscriptions")
-      .select("status, current_period_end, stripe_customer_id, stripe_subscription_id")
-      .eq("user_id", userId)
-      .maybeSingle();
-    if (error) throw new Error(`base ${error.code}`);
-    return data;
-  };
-  return {
-    read,
-    async claimCustomer(customerId) {
-      // Écrit seulement si aucun client n'est enregistré : deux demandes simultanées gardent le même.
-      const { data, error } = await admin
-        .from("subscriptions")
-        .update({ stripe_customer_id: customerId })
-        .eq("user_id", userId)
-        .is("stripe_customer_id", null)
-        .select("stripe_customer_id");
-      if (error) throw new Error(`base ${error.code}`);
-      if (data?.length) return customerId;
-      let row = await read();
-      if (!row) {
-        // Aucune ligne (compte sans essai) : formule vide, aucun droit.
-        const { error: insertError } = await admin
-          .from("subscriptions")
-          .insert({ user_id: userId, plan_id: "free", status: "expired", stripe_customer_id: customerId });
-        if (insertError && insertError.code !== "23505") throw new Error(`base ${insertError.code}`);
-        row = await read();
-      }
-      if (!row?.stripe_customer_id) throw new Error("client Stripe non enregistré");
-      return row.stripe_customer_id;
-    },
-  };
-}

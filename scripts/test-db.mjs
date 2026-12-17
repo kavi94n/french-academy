@@ -42,8 +42,10 @@ const LATER_NAMES = [
   '20261127000000_beta_invites.sql', '20261128000000_launch_offer.sql', '20261129000000_assessment_results.sql',
   '20261130000000_review_items.sql', '20261201000000_error_reports.sql', '20261202000000_formules_lancement.sql',
   '20261203000000_minutes_ia.sql', '20261216000000_phrase_series.sql', '20261217000000_vocab_progress.sql',
-  '20261217010000_writing_submissions.sql'
+  '20261217010000_writing_submissions.sql', '20261218000000_server_account_deletion.sql'
 ];
+// Retire aux élèves l'appel direct à delete_my_account() : la suppression passe par la fonction Edge.
+const SERVER_DELETION = '20261218000000_server_account_deletion.sql';
 const LATER = LATER_NAMES.map(migration);
 
 const A = '11111111-1111-4111-8111-111111111111';
@@ -83,14 +85,14 @@ const LEGACY_DEFAULTS = `
   alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 `;
 
-async function freshDatabase({ withInit = true, withHardening = true, withGrants = true, withLater = withGrants, defaults = 'supabase' } = {}) {
+async function freshDatabase({ withInit = true, withHardening = true, withGrants = true, withLater = withGrants, without = [], defaults = 'supabase' } = {}) {
   const db = new PGlite();
   await db.exec(SUPABASE_SHIM);
   await db.exec(defaults === 'legacy' ? LEGACY_DEFAULTS : SUPABASE_DEFAULTS);
   if (withInit) await db.exec(INIT);
   if (withHardening) await db.exec(HARDENING);
   if (withGrants) await db.exec(GRANTS);
-  if (withLater) for (const sql of LATER) await db.exec(sql);
+  if (withLater) for (const name of LATER_NAMES) if (!without.includes(name)) await db.exec(migration(name));
   return db;
 }
 
@@ -108,6 +110,9 @@ async function as(db, { role = 'authenticated', sub = null }, fn, { commit = fal
     throw error;
   }
 }
+
+// Ce que fait le service de connexion quand delete-account supprime un compte.
+const deleteUser = (db, id) => db.query('delete from auth.users where id = $1', [id]);
 
 const student = (sub) => ({ role: 'authenticated', sub });
 const anon = { role: 'anon' };
@@ -216,10 +221,10 @@ describe('migrations exécutées dans PostgreSQL', () => {
     assert.equal(byName.save_assessment_result.prosecdef, true);
     assert.equal(byName.assessment_skills_ok.prosecdef, true);
     assert.deepEqual([byName.launch_offer.anon, byName.launch_offer.authenticated], [true, true], 'état public de l’offre');
-    for (const name of ['consume_tutor_message', 'delete_my_account', 'my_entitlements']) {
+    for (const name of ['consume_tutor_message', 'my_entitlements']) {
       assert.deepEqual([byName[name].anon, byName[name].authenticated], [false, true], name);
     }
-    for (const name of ['effective_plan_id', 'enforce_beta_invite', 'launch_offer_active', 'setting_timestamp', 'start_trial']) {
+    for (const name of ['delete_my_account', 'effective_plan_id', 'enforce_beta_invite', 'launch_offer_active', 'setting_timestamp', 'start_trial']) {
       assert.deepEqual([byName[name].anon, byName[name].authenticated], [false, false], name);
     }
     for (const name of ['consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'enforce_beta_invite', 'handle_new_user',
@@ -743,7 +748,7 @@ describe('suppression du compte (20261124000000_delete_account.sql)', () => {
            (select count(*)::int from public.tutor_usage where user_id = $1) as usage`, [id])).rows[0];
 
   test('l’élève supprime son compte : toutes ses données disparaissent, celles des autres restent', async () => {
-    const db = await freshDatabase();
+    const db = await freshDatabase({ without: [SERVER_DELETION] });
     try {
       await signup(db, A, { full_name: 'Élève A', phone: '0600000000' });
       await signup(db, B, { full_name: 'Élève B' });
@@ -760,7 +765,7 @@ describe('suppression du compte (20261124000000_delete_account.sql)', () => {
   });
 
   test('visiteur (anon) : exécution refusée ; appel sans identité : refusé (28000)', async () => {
-    const db = await freshDatabase();
+    const db = await freshDatabase({ without: [SERVER_DELETION] });
     try {
       await signup(db, A, {});
       await expectError(as(db, anon, (q) => q('select public.delete_my_account()')), '42501');
@@ -772,7 +777,7 @@ describe('suppression du compte (20261124000000_delete_account.sql)', () => {
   });
 
   test('aucun moyen de viser un autre compte : la fonction n’a pas de paramètre', async () => {
-    const db = await freshDatabase();
+    const db = await freshDatabase({ without: [SERVER_DELETION] });
     try {
       const { rows } = await db.query(`
         select pronargs, prosecdef, proconfig,
@@ -787,7 +792,7 @@ describe('suppression du compte (20261124000000_delete_account.sql)', () => {
   });
 
   test('la migration est réexécutable', async () => {
-    const db = await freshDatabase();
+    const db = await freshDatabase({ without: [SERVER_DELETION] });
     try {
       await db.exec(LATER[0]);
     } finally {
@@ -827,7 +832,7 @@ describe('script de vérification destiné à TEST (supabase/verification/tests-
   test('échoue sans la migration de suppression', async () => {
     const db = await freshDatabase({ withLater: false });
     try {
-      await assert.rejects(db.exec(SCRIPT), /delete_my_account/);
+      await assert.rejects(db.exec(SCRIPT), /ÉCHEC D01|delete_my_account/);
     } finally {
       await db.close();
     }
@@ -982,7 +987,7 @@ describe('abonnements, premier mois gratuit, limites (20261125000000_subscriptio
   });
 
   test('suppression du compte refusée tant qu’un abonnement payant est actif', async () => {
-    const db = await freshDatabase();
+    const db = await freshDatabase({ without: [SERVER_DELETION] });
     try {
       await signup(db, A, {});
       await setSub(db, A, "status = 'active', current_period_end = now() + interval '1 month', stripe_subscription_id = 'sub_a'");
@@ -1339,7 +1344,7 @@ describe('résultats des évaluations (20261129000000_assessment_results.sql)', 
       await signup(db, A, {});
       await signup(db, B, {});
       for (const sub of [A, B]) await as(db, student(sub), (q) => saveResult(q, 'stage', 'A1', 'A1.1', 8, 10), { commit: true });
-      await as(db, student(A), (q) => q('select public.delete_my_account()'), { commit: true });
+      await deleteUser(db, A);
       const left = (await db.query('select user_id from public.assessment_results')).rows.map((r) => r.user_id);
       assert.deepEqual(left, [B]);
     } finally {
@@ -1492,7 +1497,7 @@ for (const { table, call } of STUDENT_TABLES) {
     });
 
     test('suppression du compte : les lignes de A partent, celles de B restent', async () => {
-      await as(db, student(A), (q) => q('select public.delete_my_account()'), { commit: true });
+      await deleteUser(db, A);
       assert.deepEqual((await db.query(`select user_id from public.${table}`)).rows, [{ user_id: B }]);
     });
   });
@@ -1591,7 +1596,7 @@ describe('réparation de l’historique de TEST (docs/PLAN-REPARATION-MIGRATIONS
     20261130000000: '20261128232138', 20261201000000: '20261129092532', 20261202000000: '20261130215607',
     20261203000000: '20261201202202', 20261216000000: '20261216220037', 20261217000000: '20261216222356'
   };
-  const APPLIED = LATER_NAMES.filter((name) => name !== WRITING);
+  const APPLIED = LATER_NAMES.filter((name) => name < WRITING); // état de TEST ce jour-là
 
   async function likeTest() {
     const db = await freshDatabase({ withLater: false });
@@ -1622,7 +1627,7 @@ describe('réparation de l’historique de TEST (docs/PLAN-REPARATION-MIGRATIONS
 
   test('réparation, writing_submissions, puis retours : aucune donnée modifiée, état de départ retrouvé', async () => {
     const db = await likeTest();
-    const complete = await freshDatabase();
+    const complete = await freshDatabase({ without: [SERVER_DELETION] });
     try {
       const [historyBefore, schemaBefore, dataBefore] = [await history(db), await schema(db), await data(db)];
       assert.equal(dataBefore.assessment_results.length, 1);
@@ -1715,4 +1720,60 @@ describe('scripts de l’étape 5 avec l’inscription sur invitation activée (
       }
     });
   }
+});
+
+describe('suppression du compte par le serveur (20261218000000_server_account_deletion.sql)', () => {
+  const call = (q) => q('select public.delete_my_account()');
+  const usersLeft = async (db) => (await db.query('select id from auth.users order by id')).rows.map((r) => r.id);
+
+  test('appel direct refusé à l’élève et au visiteur ; réexécutable ; le retour en arrière le rétablit', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await signup(db, B, {});
+      await db.exec(migration(SERVER_DELETION));
+      for (const who of [student(A), anon, { role: 'service_role' }]) await expectError(as(db, who, call), '42501');
+      assert.deepEqual(await usersLeft(db), [A, B]);
+      await db.exec(readFileSync(new URL('../supabase/retour/server_account_deletion.sql', import.meta.url), 'utf8'));
+      await expectError(as(db, anon, call), '42501');
+      await as(db, student(A), call, { commit: true });
+      assert.deepEqual(await usersLeft(db), [B]);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('toutes les données de l’élève disparaissent, dans TOUTES les tables ; celles de l’autre restent', async () => {
+    const db = await freshDatabase();
+    try {
+      for (const id of [A, B]) {
+        await signup(db, id, { full_name: 'Élève', phone: '0600000000' });
+        await as(db, student(id), async (q) => {
+          await save(q, 'A1', 1, 2, 3);
+          await q('select public.increment_tutor_usage()');
+          await q("select * from public.save_assessment_result('stage', 'A1', 'A1.1', 8, 10)");
+          for (const { call: write } of STUDENT_TABLES) await q(write);
+        }, { commit: true });
+      }
+      // Tables qui désignent un élève : trouvées dans la base, pour ne pas oublier une future table.
+      const { rows: tables } = await db.query(`
+        select c.conrelid::regclass::text as name, a.attname as col, c.confdeltype as rule
+          from pg_constraint c join pg_attribute a on a.attrelid = c.conrelid and a.attnum = c.conkey[1]
+         where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.connamespace = 'public'::regnamespace`);
+      assert.deepEqual(tables.map((t) => t.name).sort(), ['assessment_results', 'error_reports', 'lesson_progress', 'profiles',
+        'review_items', 'subscriptions', 'tutor_usage', 'vocab_progress', 'writing_submissions']);
+      const { rows: columns } = await db.query(`
+        select table_name from information_schema.columns where table_schema = 'public' and column_name = 'user_id'`);
+      for (const { table_name: name } of columns) assert.ok(tables.some((t) => t.name === name), `${name} : user_id sans lien vers auth.users`);
+      const count = async (table, id) => (await db.query(`select count(*)::int as n from public.${table.name} where ${table.col} = $1`, [id])).rows[0].n;
+      for (const table of tables) {
+        assert.equal(table.rule, 'c', `${table.name} : effacement en cascade`);
+        assert.ok(await count(table, A) > 0, `${table.name} : le test doit y mettre une donnée`);
+      }
+      await deleteUser(db, A);
+      for (const table of tables) assert.deepEqual([await count(table, A), await count(table, B) > 0], [0, true], table.name);
+    } finally {
+      await db.close();
+    }
+  });
 });

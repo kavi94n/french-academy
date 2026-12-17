@@ -1,4 +1,4 @@
-// Banc d'essai des fonctions stripe-checkout et stripe-webhook : exécute leur VRAI code (index.ts) dans
+// Banc d'essai des fonctions stripe-checkout, stripe-webhook et delete-account : exécute leur VRAI code (index.ts) dans
 // Node, avec un faux Stripe et une fausse base en mémoire. Aucun réseau : toute autre adresse échoue.
 import { createHmac } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -9,6 +9,8 @@ import { pathToFileURL } from 'node:url';
 
 export const USER = '11111111-1111-4111-8111-111111111111';
 export const EMAIL = 'eleve@test.invalid';
+export const PASSWORD = 'mot-de-passe-a';
+export const OTHER_USER = '22222222-2222-4222-8222-222222222222';
 const SECRET = 'whsec_test_fictif_0123456789';
 const PERIOD_END = Math.floor(Date.now() / 1000) + 20 * 86_400;
 
@@ -38,6 +40,11 @@ export class FakeStripe {
     };
     this.subscriptions.push(sub);
     return sub;
+  }
+
+  openSession({ customer, user }) {
+    const params = new URLSearchParams({ 'metadata[user_id]': user });
+    return this.#answer('POST', 'checkout/sessions', null, new URLSearchParams([...params, ['customer', customer]]));
   }
 
   // L'élève paie sur la page Stripe. Refusé si la session a été fermée.
@@ -97,7 +104,7 @@ export class FakeStripe {
     }
     if (method === 'POST' && path === 'checkout/sessions') {
       const id = this.id('cs');
-      const session = { id, url: `https://checkout.test/${id}`, status: 'open', created: Math.floor(Date.now() / 1000), customer: params.get('customer'), params };
+      const session = { id, url: `https://checkout.test/${id}`, status: 'open', created: Math.floor(Date.now() / 1000), customer: params.get('customer'), metadata: { user_id: params.get('metadata[user_id]') }, params };
       this.sessions.push(session);
       return Response.json({ id, url: session.url, created: session.created });
     }
@@ -119,13 +126,70 @@ export class FakeDatabase {
   row = { user_id: USER, plan_id: 'trial', status: 'trialing', current_period_end: null, cancel_at_period_end: false, stripe_customer_id: null, stripe_subscription_id: null, updated_at: 'v0' };
   fail = null; // (table, opération) => true
   deletedAccount = false; // compte supprimé : la clé étrangère refuse l'insertion
+  accounts = new Map([
+    [USER, { id: USER, email: EMAIL, password: PASSWORD }],
+    [OTHER_USER, { id: OTHER_USER, email: 'autre@test.invalid', password: 'mot-de-passe-b' }]
+  ]);
+  authFail = null; // (opération) => erreur | null : service de connexion en panne
+  onDelete = null; // crochet : agir pendant la suppression du compte
+  openVerifications = 0; // sessions ouvertes par la vérification du mot de passe
   #version = 0;
 
-  client(_url, key) {
+  client(_url, key, options) {
     const service = key === 'cle-service';
+    const token = options?.global?.headers?.Authorization;
     return {
-      auth: { getUser: async () => ({ data: { user: { id: USER, email: EMAIL } }, error: null }) },
+      auth: this.#auth(service, { 'Bearer jeton': USER, 'Bearer jeton-b': OTHER_USER }[token]),
       from: (table) => this.#query(table, service)
+    };
+  }
+
+  #auth(service, caller) {
+    const tick = () => new Promise((resolve) => setImmediate(resolve));
+    const failure = (error) => ({ data: { user: null }, error });
+    const find = async (id) => {
+      await tick();
+      const account = this.accounts.get(id);
+      return account ? { data: { user: { id: account.id, email: account.email } }, error: null } : failure({ status: 404, code: 'user_not_found' });
+    };
+    const onlyService = () => { if (!service) throw new Error('appel administrateur sans la clé de service'); };
+    return {
+      getUser: async () => {
+        const error = this.authFail?.('getUser');
+        const result = await find(caller);
+        return error ? failure(error) : result.error ? failure({ status: 403, code: 'bad_jwt' }) : result;
+      },
+      signInWithPassword: async ({ email, password }) => {
+        await tick();
+        const error = this.authFail?.('signIn');
+        if (error) return failure(error);
+        const account = [...this.accounts.values()].find((a) => a.email === email && a.password === password);
+        if (!account) return failure({ status: 400, code: 'invalid_credentials' });
+        this.openVerifications += 1;
+        return { data: { user: { id: account.id, email } }, error: null };
+      },
+      signOut: async ({ scope }) => {
+        if (scope !== 'local') throw new Error('les autres appareils de l’élève ne doivent pas être déconnectés');
+        this.openVerifications -= 1;
+        return { error: null };
+      },
+      admin: {
+        getUserById: (id) => { onlyService(); return find(id); },
+        deleteUser: async (id) => {
+          onlyService();
+          const result = await find(id);
+          const error = this.authFail?.('deleteUser');
+          if (error || result.error) return failure(error || result.error);
+          await this.onDelete?.();
+          this.accounts.delete(id);
+          if (id === USER) {
+            this.row = null;
+            this.deletedAccount = true;
+          }
+          const late = this.authFail?.('afterDelete');
+          return late ? failure(late) : { data: { user: {} }, error: null };
+        }
+      }
     };
   }
 
@@ -173,7 +237,8 @@ const ENV = {
 
 let current = null; // { stripe, database } du test en cours
 
-async function loadFunction(name) {
+async function loadFunction(name, overrides = {}) {
+  const env = { ...ENV, ...overrides };
   const url = new URL(`../supabase/functions/${name}/index.ts`, import.meta.url);
   const source = readFileSync(url, 'utf8')
     .replace(/import \{ createClient \} from "npm:@supabase\/supabase-js@2";/, 'const createClient = globalThis.__createClient;')
@@ -181,7 +246,7 @@ async function loadFunction(name) {
   const folder = mkdtempSync(join(tmpdir(), 'fa-stripe-'));
   let handler;
   globalThis.__createClient = (...args) => current.database.client(...args);
-  globalThis.Deno = { env: { get: (key) => ENV[key] }, serve: (fn) => { handler = fn; } };
+  globalThis.Deno = { env: { get: (key) => env[key] }, serve: (fn) => { handler = fn; } };
   try {
     const file = join(folder, 'index.mts');
     writeFileSync(file, source);
@@ -194,6 +259,8 @@ async function loadFunction(name) {
 
 const checkoutHandler = await loadFunction('stripe-checkout');
 const webhookHandler = await loadFunction('stripe-webhook');
+const deleteWithoutStripe = await loadFunction('delete-account', { STRIPE_SECRET_KEY: undefined });
+const deleteHandler = await loadFunction('delete-account');
 
 export function sandbox() {
   const stripe = new FakeStripe();
@@ -210,6 +277,14 @@ export function sandbox() {
     async checkout(plan) {
       const response = await checkoutHandler(new Request('http://f/stripe-checkout', {
         method: 'POST', headers: { Origin: 'https://fa.example', Authorization: 'Bearer jeton', 'Content-Type': 'application/json' }, body: JSON.stringify({ plan_id: plan })
+      }));
+      return { status: response.status, ...(await response.json()) };
+    },
+    async remove({ token = 'Bearer jeton', body = { password: PASSWORD }, origin = 'https://fa.example', payments = true } = {}) {
+      const headers = { Origin: origin, 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = token;
+      const response = await (payments ? deleteHandler : deleteWithoutStripe)(new Request('http://f/delete-account', {
+        method: 'POST', headers, body: typeof body === 'string' ? body : JSON.stringify(body)
       }));
       return { status: response.status, ...(await response.json()) };
     },

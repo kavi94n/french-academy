@@ -13,12 +13,12 @@ Les sections suivantes décrivent l'état **au moment de la vérification**. Dep
 | I4 — tests de base | **Réglé** : toutes les migrations sont testées, et un test échoue si l'une est oubliée. |
 | I2 — historique des migrations | **Réglé sur TEST** : 16 numéros alignés, schéma identique aux fichiers (`docs/PLAN-REPARATION-MIGRATIONS.md`). |
 | I3 — textes écrits | **Réglé sur TEST** : `writing_submissions` appliquée et testée. |
-| **C2 — suppression de compte** | **À faire, obligatoire avant tout vrai paiement** (voir ci-dessous). |
+| **C2 — suppression de compte** | Corrigé et testé en local, **pas déployé. Obligatoire avant tout vrai paiement** (voir ci-dessous). |
 
 ### À faire plus tard : outils de test
 
-- **Cinq scripts de `supabase/verification/` échouent quand l'inscription sur invitation est activée**, comme sur TEST (essai en local). Ce ne sont pas des défauts du site :
-  - comptes fictifs refusés, il faut inviter leurs adresses dans la transaction : `tests-abonnements.sql`, `tests-fonctionnels-test.sql`, `tests-offre-lancement.sql`, `tests-suppression-compte.sql` ;
+- **Cinq scripts de `supabase/verification/` échouaient quand l'inscription sur invitation est activée**, comme sur TEST (essai en local). Ce ne sont pas des défauts du site :
+  - comptes fictifs refusés, il faut inviter leurs adresses dans la transaction : `tests-abonnements.sql`, `tests-fonctionnels-test.sql`, `tests-offre-lancement.sql` (`tests-suppression-compte.sql` est adapté avec C2, mais demande sa migration) ;
   - le script exige que le réglage soit désactivé au départ : `tests-beta-invites.sql`.
 - **Nettoyage de TEST** : 4 comptes fictifs (`e2e-a-mx0ayv24`, `e2e-b-mx0ayv24`, `e2e-a-mxktch34`, `e2e-b-mxktch34`) et 2 invitations fictives (`e2e-a-mxku8qpc`, `e2e-b-mxku8qpc`), toutes en `@test.invalid`. Probablement des restes de tests navigateur du 28 novembre et du 12 décembre. Rien n'a été supprimé ; à faire avec l'accord du responsable.
 
@@ -28,10 +28,33 @@ Les sections suivantes décrivent l'état **au moment de la vérification**. Dep
   1. l'élève paie, puis supprime son compte avant l'arrivée du webhook ;
   2. l'abonnement est `unpaid`, `paused` ou `incomplete` : la base le note « expiré » et accepte la suppression.
 - **Déjà couvert** : deux abonnements connus, dont un seul est résilié. La suppression est refusée.
-- **Correction prévue** :
-  1. une fonction serveur vérifie tous les abonnements de l'élève chez Stripe, et refuse la suppression si l'un d'eux n'est pas terminé ou si Stripe ne répond pas ;
-  2. une migration retire aux élèves le droit d'appeler directement `delete_my_account()`.
-- **Ordre** : après la réparation des migrations, car elle ajoute une migration.
+- **Correction (en local)** :
+  1. la fonction Edge `delete-account` vérifie le mot de passe, ferme les pages de paiement, relit tous les abonnements de l'élève chez Stripe, et refuse la suppression si l'un d'eux peut encore être facturé ou si Stripe ne répond pas ;
+  2. la migration `20261218000000_server_account_deletion.sql` retire aux élèves le droit d'appeler directement `delete_my_account()` (retour : `supabase/retour/server_account_deletion.sql`).
+
+**Ordre de déploiement** (chaque étape avec l'accord du responsable) :
+
+| Étape | Action | Suppression du compte pendant cette étape |
+|---|---|---|
+| 1 | Déployer `stripe-webhook`, `stripe-portal`, `stripe-checkout` (corrections C1), puis attendre 24 h | Ancien système, toujours disponible |
+| 2 | Déployer `delete-account` | Ancien système, toujours disponible |
+| 3 | Publier le site, puis supprimer un compte de test | Nouveau système ; une ancienne page encore ouverte utilise l'ancien |
+| 4 | Migration : `npm run db:dry-run`, puis `npm run db:push:test` | Nouveau système seulement ; une ancienne page reçoit un refus, sans rien supprimer |
+
+- Les 24 h de l'étape 1 : les anciennes pages de paiement n'étaient pas liées à un client Stripe, donc `delete-account` ne peut pas les retrouver. Elles expirent en 24 h au plus.
+- Si l'étape 3 passe avant l'étape 2, la suppression échoue sans rien effacer. Si l'étape 4 passe avant l'étape 3, les élèves ne peuvent plus supprimer leur compte.
+- Retour en arrière, dans l'ordre inverse : droits d'abord, puis ancien site. À éviter dès que de vrais paiements existent.
+
+**Ce qui reste chez Stripe** : le client (adresse e-mail, identifiant de l'élève), le nom et l'adresse de facturation s'ils ont été saisis, le moyen de paiement (4 derniers chiffres, jamais le numéro complet sur le site), les abonnements, paiements et factures. Les pièces comptables doivent en général être gardées plusieurs années. La durée, et l'effacement du reste, sont à valider avec un comptable ou un juriste, puis à écrire dans la page de confidentialité (I5).
+
+**Limites connues**
+
+- Un retard de paiement (`past_due`, `unpaid`) bloque la suppression, même si l'abonnement est résilié : Stripe peut encore réessayer la carte. L'élève doit payer, ou attendre la fin. Règle acceptée par le responsable le 17/12/2026.
+- Un achat commencé mais non terminé (`incomplete`) bloque jusqu'à environ 24 h.
+- Après une suppression, un élève dont l'abonnement finit plus tard pourrait le réactiver par le lien du portail Stripe. Le webhook écrit alors une alerte.
+- La limite d'essais du mot de passe est celle de Supabase. Les demandes viennent du serveur : beaucoup d'essais en peu de temps peuvent gêner d'autres élèves quelques minutes.
+- Si un captcha est activé un jour sur la connexion, `delete-account` devra l'envoyer aussi.
+
 - **Règle** : ne pas activer de clé Stripe réelle tant que C2 n'est pas corrigé, testé et déployé.
 
 ## 1. En bref

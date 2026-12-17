@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const supabase = vi.hoisted(() => ({
   auth: { signInWithPassword: vi.fn(), signOut: vi.fn() },
+  functions: { invoke: vi.fn() },
   rpc: vi.fn()
 }));
 vi.mock('../supabase', () => ({ default: supabase }));
@@ -46,35 +47,53 @@ describe('translateDbError', () => {
 });
 
 describe('deleteMyAccount', () => {
+  const refusal = (status, error) => ({ data: null, error: { context: new Response(JSON.stringify({ error }), { status }) } });
+  const { invoke } = supabase.functions;
+
   beforeEach(() => {
+    invoke.mockReset();
+    supabase.rpc.mockReset();
     supabase.auth.signInWithPassword.mockReset();
     supabase.auth.signOut.mockReset().mockResolvedValue({ error: null });
-    supabase.rpc.mockReset();
+    window.localStorage.clear();
   });
 
-  it('mot de passe faux : aucune suppression', async () => {
-    supabase.auth.signInWithPassword.mockResolvedValue({ error: { code: 'invalid_credentials' } });
-    const result = await deleteMyAccount({ email: 'e@test.invalid', password: 'faux' });
-    expect(result.step).toBe('password');
+  it('passe par la fonction serveur avec le mot de passe seulement, puis ferme la session', async () => {
+    invoke.mockResolvedValue({ data: { deleted: true }, error: null });
+    expect(await deleteMyAccount({ password: 'bon' })).toEqual({ error: null });
+    expect(invoke).toHaveBeenCalledExactlyOnceWith('delete-account', { body: { password: 'bon' } });
     expect(supabase.rpc).not.toHaveBeenCalled();
-    expect(supabase.auth.signOut).not.toHaveBeenCalled();
-  });
-
-  it('mot de passe correct : appelle delete_my_account puis ferme la session', async () => {
-    supabase.auth.signInWithPassword.mockResolvedValue({ error: null });
-    supabase.rpc.mockResolvedValue({ error: null });
-    const result = await deleteMyAccount({ email: 'e@test.invalid', password: 'bon' });
-    expect(result.error).toBeNull();
-    expect(supabase.auth.signInWithPassword).toHaveBeenCalledWith({ email: 'e@test.invalid', password: 'bon' });
-    expect(supabase.rpc).toHaveBeenCalledWith('delete_my_account');
+    expect(supabase.auth.signInWithPassword).not.toHaveBeenCalled();
     expect(supabase.auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
   });
 
-  it('échec de la suppression : session conservée, erreur renvoyée', async () => {
-    supabase.auth.signInWithPassword.mockResolvedValue({ error: null });
-    supabase.rpc.mockResolvedValue({ error: { code: '42501' } });
-    const result = await deleteMyAccount({ email: 'e@test.invalid', password: 'bon' });
-    expect(result.step).toBe('delete');
+  it('efface aussi les données de l’élève gardées dans ce navigateur, pas les réglages de l’appareil', async () => {
+    for (const key of ['fa-writing-v1', 'fa-tutor-conversation-v1', 'fa-word-notebook', 'fa-activity', 'fa-text-size', 'fa-french-voice', 'autre-site']) {
+      window.localStorage.setItem(key, 'x');
+    }
+    window.sessionStorage.setItem('fa-tutor-conversation-v1', 'x');
+    invoke.mockResolvedValue({ data: { deleted: true }, error: null });
+    await deleteMyAccount({ password: 'bon' });
+    expect(Object.keys(window.localStorage).sort()).toEqual(['autre-site', 'fa-french-voice', 'fa-text-size']);
+    expect(window.sessionStorage.getItem('fa-tutor-conversation-v1')).toBeNull();
+  });
+
+  it.each([
+    [403, 'invalid_password'], [409, 'subscription_active'], [429, 'too_many_attempts'],
+    [503, 'deletion_check_failed'], [503, 'deletion_failed'], [401, 'not_authenticated']
+  ])('refus %i %s : code transmis, session et données conservées', async (status, code) => {
+    window.localStorage.setItem('fa-writing-v1', 'x');
+    invoke.mockResolvedValue(refusal(status, code));
+    expect(await deleteMyAccount({ password: 'x' })).toEqual({ error: code });
+    expect(supabase.auth.signOut).not.toHaveBeenCalled();
+    expect(window.localStorage.getItem('fa-writing-v1')).toBe('x');
+  });
+
+  it('fonction absente, erreur inconnue ou réseau coupé : résultat annoncé comme inconnu', async () => {
+    for (const answer of [refusal(404, 'NOT_FOUND'), refusal(500, 'détail interne'), { data: null, error: new Error('réseau') }, { data: {}, error: null }]) {
+      invoke.mockResolvedValueOnce(answer);
+      expect(await deleteMyAccount({ password: 'x' })).toEqual({ error: 'no_answer' });
+    }
     expect(supabase.auth.signOut).not.toHaveBeenCalled();
   });
 });

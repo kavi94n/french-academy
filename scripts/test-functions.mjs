@@ -1,7 +1,7 @@
 // Tests des modules purs des fonctions Edge (supabase/functions/_shared/*.ts), exécutés par Node
 // (suppression native des types TypeScript), plus des vérifications statiques des fonctions.
-// Les fonctions elles-mêmes ne sont PAS exécutées ici ; stripe-checkout et stripe-webhook le sont dans
-// scripts/test-stripe.mjs, avec un faux Stripe. Run: npm run test:functions
+// Les fonctions elles-mêmes ne sont PAS exécutées ici ; stripe-checkout, stripe-webhook et
+// delete-account le sont dans scripts/test-stripe.mjs et test-delete-account.mjs, avec un faux Stripe. Run: npm run test:functions
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -362,7 +362,7 @@ describe('voix de Claire (Azure) : demande et SSML', () => {
 });
 
 describe('vérifications statiques des fonctions Edge', () => {
-  const functions = ['ai-tutor', 'stripe-checkout', 'stripe-portal', 'stripe-webhook'];
+  const functions = ['ai-tutor', 'delete-account', 'stripe-checkout', 'stripe-portal', 'stripe-webhook'];
 
   test('aucune fonction n’autorise toutes les origines (CORS « * »)', () => {
     for (const name of functions) assert.doesNotMatch(read(`supabase/functions/${name}/index.ts`), /Allow-Origin["']?\s*:\s*["']\*/, name);

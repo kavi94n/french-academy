@@ -129,19 +129,11 @@ begin
   if not (select allowed from public.consume_tutor_message()) then
     raise exception 'ÉCHEC S05 : limite premium non appliquée';
   end if;
-  begin
-    perform public.delete_my_account();
-    raise exception 'ÉCHEC S05 : compte supprimé malgré un abonnement payant actif';
-  exception when sqlstate 'P0001' then
-    if sqlerrm <> 'active_paid_subscription' then raise; end if;
-  end;
 end $$;
 
--- S06 : G (essai) supprime son compte -> abonnement supprimé en cascade
-select set_config('request.jwt.claims', '{"sub": "f2f2f2f2-f2f2-4f2f-8f2f-f2f2f2f2f2f2", "role": "authenticated"}', true);
-select public.delete_my_account();
-
+-- S06 : compte de G supprimé par le serveur -> abonnement supprimé en cascade
 reset role;
+delete from auth.users where id = 'f2f2f2f2-f2f2-4f2f-8f2f-f2f2f2f2f2f2';
 do $$
 begin
   if exists (select 1 from public.subscriptions where user_id = 'f2f2f2f2-f2f2-4f2f-8f2f-f2f2f2f2f2f2') then

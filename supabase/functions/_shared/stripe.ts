@@ -85,6 +85,14 @@ export function isOngoing(status: unknown): boolean {
   return status !== "canceled" && status !== "incomplete_expired";
 }
 
+// Stripe peut-il encore prélever l'élève ? Non si l'abonnement est terminé, ou payé à jour et résilié pour
+// la fin de période. Un retard de paiement reste facturable même résilié : Stripe réessaie la carte.
+// deno-lint-ignore no-explicit-any
+export function isBillable(sub: any): boolean {
+  if (!isOngoing(sub?.status)) return false;
+  return !((sub.status === "active" || sub.status === "trialing") && isEnding(sub));
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export type SubscriptionRow = {

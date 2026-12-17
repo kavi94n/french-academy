@@ -1,6 +1,6 @@
 // RÉEL : suppression des comptes fictifs par l'interface (RGPD art. 17). Exécuté en DERNIER :
-// il nettoie aussi le projet TEST. L'abonnement « payant » de A est simulé en base (identifiants
-// Stripe fictifs, aucun appel à Stripe) pour vérifier le blocage de la suppression.
+// il nettoie aussi le projet TEST. Demande la fonction delete-account déployée. L'abonnement de A a des
+// identifiants Stripe fictifs : Stripe ne les connaît pas, donc rien ne doit être supprimé.
 import { expect, test } from '@playwright/test';
 import { credentials, login, runTestSql } from './helpers';
 
@@ -36,14 +36,14 @@ test('mauvais mot de passe : rien n’est supprimé', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'என் சுயவிவரம்' })).toBeVisible();
 });
 
-test('abonnement payant actif : suppression refusée avec explication, puis acceptée après résiliation', async ({ page }) => {
+test('abonnement impossible à vérifier chez Stripe : suppression refusée, puis acceptée sans client Stripe', async ({ page }) => {
   runTestSql(`update public.subscriptions set status = 'active', current_period_end = now() + interval '1 month',
     stripe_customer_id = 'cus_e2e_fictif', stripe_subscription_id = 'sub_e2e_fictif' where user_id = '${a.id}';`);
   await login(page, a);
   await deleteThroughUi(page, a);
-  await expect(page.getByRole('alert')).toContainText('சந்தாவை ரத்து செய்யுங்கள்');
+  await expect(page.getByRole('alert')).toContainText('உங்கள் கணக்கு நீக்கப்படவில்லை');
 
-  runTestSql(`update public.subscriptions set cancel_at_period_end = true where user_id = '${a.id}';`);
+  runTestSql(`update public.subscriptions set stripe_customer_id = null, stripe_subscription_id = null where user_id = '${a.id}';`);
   await deleteThroughUi(page, a);
   await expect(page).toHaveURL(/\/$/);
   await loginFails(page, a);

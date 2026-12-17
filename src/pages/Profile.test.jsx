@@ -1,10 +1,12 @@
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Route, Routes } from 'react-router-dom';
 import { renderWithProviders, signedIn } from '../test/render';
 
 const account = vi.hoisted(() => ({ deleteMyAccount: vi.fn(), exportMyData: vi.fn() }));
+const billing = vi.hoisted(() => ({ openBillingPortal: vi.fn() }));
+vi.mock('../lib/subscription', async (importOriginal) => ({ ...(await importOriginal()), ...billing }));
 vi.mock('../lib/account', async (importOriginal) => ({ ...(await importOriginal()), ...account }));
 vi.mock('../supabase', () => ({ default: {} }));
 
@@ -86,13 +88,56 @@ describe('suppression du compte', () => {
 
   it('mot de passe faux : erreur traduite, l’élève reste sur la page', async () => {
     const user = userEvent.setup();
-    account.deleteMyAccount.mockResolvedValue({ error: { code: 'invalid_credentials' }, step: 'password' });
+    account.deleteMyAccount.mockResolvedValue({ error: 'invalid_password' });
     page(signedIn());
     await openDelete(user);
     await user.type(screen.getByLabelText(/உறுதிப்படுத்த/), 'நீக்கு');
     await user.click(screen.getByRole('button', { name: 'நிரந்தரமாக நீக்கு' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு.');
-    expect(account.deleteMyAccount).toHaveBeenCalledWith({ email: 'eleve@test.invalid', password: 'mot-de-passe' });
+    expect(account.deleteMyAccount).toHaveBeenCalledWith({ password: 'mot-de-passe' });
+    expect(screen.queryByRole('button', { name: PORTAL })).not.toBeInTheDocument();
+  });
+
+  const PORTAL = 'சந்தாவை ரத்து செய்யும் பக்கம்';
+  async function submit(user) {
+    await openDelete(user);
+    await user.type(screen.getByLabelText(/உறுதிப்படுத்த/), 'நீக்கு');
+    await user.click(screen.getByRole('button', { name: 'நிரந்தரமாக நீக்கு' }));
+  }
+
+  it('abonnement encore facturable : message en tamoul et bouton vers le portail Stripe', async () => {
+    const user = userEvent.setup();
+    account.deleteMyAccount.mockResolvedValue({ error: 'subscription_active' });
+    billing.openBillingPortal.mockResolvedValue({ error: 'portal_failed' });
+    page(signedIn());
+    await submit(user);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/கணக்கு நீக்கப்படவில்லை.*சந்தாவை ரத்து செய்யுங்கள்/);
+    await user.click(screen.getByRole('button', { name: PORTAL }));
+    expect(billing.openBillingPortal).toHaveBeenCalledTimes(1);
+    expect(await screen.findByText(/சந்தா நிர்வாகப் பக்கத்தைத் திறக்க முடியவில்லை/)).toBeInTheDocument();
+  });
+
+  it.each([
+    ['deletion_check_failed', /கணக்கு நீக்கப்படவில்லை/], ['deletion_failed', /கணக்கு நீக்கப்படவில்லை/],
+    ['too_many_attempts', /சில நிமிடங்கள்/], ['not_authenticated', /மீண்டும் உள்நுழை/], ['no_answer', /பதில் கிடைக்கவில்லை/]
+  ])('%s : message en tamoul, sans bouton de résiliation', async (error, text) => {
+    const user = userEvent.setup();
+    account.deleteMyAccount.mockResolvedValue({ error });
+    page(signedIn());
+    await submit(user);
+    expect(await screen.findByRole('alert')).toHaveTextContent(text);
+    expect(screen.queryByRole('button', { name: PORTAL })).not.toBeInTheDocument();
+  });
+
+  it('double clic : une seule demande de suppression', async () => {
+    const user = userEvent.setup();
+    account.deleteMyAccount.mockReturnValue(new Promise(() => {}));
+    page(signedIn());
+    await openDelete(user);
+    await user.type(screen.getByLabelText(/உறுதிப்படுத்த/), 'நீக்கு');
+    const button = screen.getByRole('button', { name: 'நிரந்தரமாக நீக்கு' });
+    await act(async () => { button.click(); button.click(); });
+    expect(account.deleteMyAccount).toHaveBeenCalledTimes(1);
   });
 
   it('suppression réussie : retour à l’accueil', async () => {

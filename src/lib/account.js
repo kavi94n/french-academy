@@ -1,4 +1,5 @@
 import supabase from '../supabase';
+import { functionErrorCode } from './function-error';
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 export const GENDERS = ['male', 'female', 'other', 'prefer_not_to_say'];
@@ -72,14 +73,32 @@ export async function exportMyData(user) {
   };
 }
 
-// RGPD art. 17 (effacement). Le mot de passe est redemandé : un ordinateur resté connecté ne
-// suffit pas à supprimer le compte. Ensuite, delete_my_account() efface auth.users et, en cascade,
-// toutes les lignes de public ; la session locale est enfin fermée.
-export async function deleteMyAccount({ email, password }) {
-  const check = await supabase.auth.signInWithPassword({ email, password });
-  if (check.error) return { error: check.error, step: 'password' };
-  const { error } = await supabase.rpc('delete_my_account');
-  if (error) return { error, step: 'delete' };
+const DELETE_ERRORS = ['invalid_password', 'subscription_active', 'too_many_attempts', 'deletion_check_failed', 'deletion_failed', 'not_authenticated'];
+
+// Réglages de l'appareil (taille du texte, voix…) : pas des données de l'élève, gardés après la suppression.
+const DEVICE_SETTINGS = ['fa-text-size', 'fa-french-voice', 'fa-speech-mode', 'fa-easy-reading', 'fa-welcome-done'];
+
+// Textes, conversation, carnet de mots… gardés dans ce navigateur.
+function clearDeviceData() {
+  for (const name of ['localStorage', 'sessionStorage']) {
+    try {
+      const storage = window[name];
+      for (const key of Object.keys(storage)) {
+        if (key.startsWith('fa-') && !DEVICE_SETTINGS.includes(key)) storage.removeItem(key);
+      }
+    } catch {
+      // stockage bloqué par le navigateur : rien n'y est enregistré
+    }
+  }
+}
+
+// RGPD art. 17 (effacement), par la fonction Edge delete-account : elle vérifie le mot de passe, puis
+// que Stripe ne peut plus facturer l'élève, et supprime enfin le compte et toutes ses lignes.
+// Renvoie { error: null } ou { error: code } ; 'no_answer' = on ne sait pas si la suppression a eu lieu.
+export async function deleteMyAccount({ password }) {
+  const { data, error } = await supabase.functions.invoke('delete-account', { body: { password } });
+  if (error || !data?.deleted) return { error: await functionErrorCode(error, DELETE_ERRORS, 'no_answer') };
+  clearDeviceData();
   await supabase.auth.signOut({ scope: 'local' });
   return { error: null };
 }

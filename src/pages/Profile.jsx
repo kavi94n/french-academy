@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { deleteMyAccount, exportMyData, GENDERS, LEVELS, LIMITS, translateDbError, validateProfile } from '../lib/account';
 import { translateAuthError } from '../lib/auth-errors';
+import { openBillingPortal } from '../lib/subscription';
 
 const GENDER_LABELS = {
   male: 'ஆண்',
@@ -12,6 +13,17 @@ const GENDER_LABELS = {
 };
 
 const DELETE_WORD = 'நீக்கு';
+
+const NOT_DELETED = 'உங்கள் கணக்கு நீக்கப்படவில்லை.';
+const DELETE_ERRORS = {
+  invalid_password: translateAuthError({ code: 'invalid_credentials' }),
+  subscription_active: `${NOT_DELETED} உங்கள் சந்தாவுக்கு இன்னும் கட்டணம் வசூலிக்கப்படலாம். முதலில் சந்தாவை ரத்து செய்யுங்கள் (நிலுவைத் தொகை இருந்தால் செலுத்துங்கள்), பின்னர் மீண்டும் முயலுங்கள். கட்டணத்தைப் பாதியில் நிறுத்தியிருந்தால், 24 மணிநேரம் கழித்து முயலுங்கள்.`,
+  deletion_check_failed: `${NOT_DELETED} உங்கள் சந்தாவை இப்போது சரிபார்க்க முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.`,
+  deletion_failed: `${NOT_DELETED} சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.`,
+  too_many_attempts: 'பல முறை முயன்றுவிட்டீர்கள். சில நிமிடங்கள் கழித்து மீண்டும் முயலுங்கள்.',
+  not_authenticated: 'உங்கள் அமர்வு முடிந்துவிட்டது. மீண்டும் உள்நுழைந்து முயலுங்கள்.',
+  no_answer: 'பதில் கிடைக்கவில்லை. இணைய இணைப்பைச் சரிபார்த்து, இந்தப் பக்கத்தை மீண்டும் ஏற்றிப் பாருங்கள்.'
+};
 
 function formFromProfile(profile, user) {
   return {
@@ -98,7 +110,7 @@ function ProfileForm({ user, profile }) {
       </form>
 
       <DataExport user={user} />
-      <DeleteAccount user={user} />
+      <DeleteAccount />
     </section>
   );
 }
@@ -133,13 +145,15 @@ function DataExport({ user }) {
   );
 }
 
-function DeleteAccount({ user }) {
+function DeleteAccount() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [password, setPassword] = useState('');
   const [word, setWord] = useState('');
   const [message, setMessage] = useState('');
   const [deleting, setDeleting] = useState(false);
+  const [mustCancel, setMustCancel] = useState(false); // abonnement encore facturable : portail Stripe
+  const running = useRef(false); // double clic : `deleting` n'est visible qu'au rendu suivant
 
   async function handleDelete(event) {
     event.preventDefault();
@@ -147,16 +161,25 @@ function DeleteAccount({ user }) {
       setMessage(`உறுதிப்படுத்த «${DELETE_WORD}» என்று தட்டச்சு செய்யுங்கள்.`);
       return;
     }
+    if (running.current) return;
+    running.current = true;
     setDeleting(true);
-    const { error, step } = await deleteMyAccount({ email: user.email, password });
+    setMessage('');
+    const { error } = await deleteMyAccount({ password });
+    running.current = false;
     setDeleting(false);
+    setMustCancel(error === 'subscription_active');
     if (error) {
-      if (step === 'password') setMessage(translateAuthError(error));
-      else if (error.message === 'active_paid_subscription') setMessage('முதலில் உங்கள் கட்டணச் சந்தாவை ரத்து செய்யுங்கள் (சந்தா பக்கம்), பின்னர் கணக்கை நீக்கலாம்.');
-      else setMessage(translateDbError(error));
+      setMessage(DELETE_ERRORS[error] ?? DELETE_ERRORS.no_answer);
       return;
     }
     navigate('/', { replace: true, state: { accountDeleted: true } });
+  }
+
+  async function openPortal() {
+    const { url, error } = await openBillingPortal();
+    if (error) setMessage('சந்தா நிர்வாகப் பக்கத்தைத் திறக்க முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.');
+    else window.location.assign(url);
   }
 
   return (
@@ -177,11 +200,14 @@ function DeleteAccount({ user }) {
             <button type="submit" className="danger-button" disabled={deleting}>
               {deleting ? 'நீக்குகிறது...' : 'நிரந்தரமாக நீக்கு'}
             </button>
-            <button type="button" className="secondary-button" onClick={() => { setOpen(false); setMessage(''); }}>ரத்து</button>
+            <button type="button" className="secondary-button" onClick={() => { setOpen(false); setMessage(''); setMustCancel(false); }}>ரத்து</button>
           </div>
         </form>
       )}
       {message && <p className="auth-message error" role="alert">{message}</p>}
+      {mustCancel && (
+        <button type="button" className="secondary-button" onClick={openPortal}>சந்தாவை ரத்து செய்யும் பக்கம்</button>
+      )}
     </div>
   );
 }

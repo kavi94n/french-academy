@@ -42,7 +42,7 @@ export function decideSubscription(input: {
     newestFirst(a.sub, b.sub)
   )[0];
   if (best) {
-    // « Se termine » seulement si TOUS se terminent : sinon delete_my_account() accepterait de supprimer
+    // « Se termine » seulement si TOUS se terminent : sinon la page annoncerait une fin pour
     // un compte dont l'autre abonnement continue d'être facturé.
     const ending = paid.every(isEnding);
     return { row: { ...best.row, cancel_at_period_end: ending }, alerts };
