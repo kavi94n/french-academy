@@ -66,6 +66,25 @@ export function mapStripeStatus(status: string): "active" | "past_due" | "cancel
   }
 }
 
+// Donne accès au contenu payant (past_due : délai de grâce pendant que Stripe réessaie la carte).
+export function isPaid(status: unknown): boolean {
+  return status === "active" || status === "trialing" || status === "past_due";
+}
+
+// Ne sera plus renouvelé. Selon la version de l'API, le portail Stripe pose cancel_at_period_end ou
+// une date de fin cancel_at.
+// deno-lint-ignore no-explicit-any
+export function isEnding(sub: any): boolean {
+  if (sub?.cancel_at_period_end) return true;
+  const periodEnd = sub?.current_period_end ?? sub?.items?.data?.[0]?.current_period_end;
+  return typeof sub?.cancel_at === "number" && typeof periodEnd === "number" && sub.cancel_at <= periodEnd;
+}
+
+// Abonnement non terminé : interdit un nouvel achat. Un statut inconnu compte comme non terminé.
+export function isOngoing(status: unknown): boolean {
+  return status !== "canceled" && status !== "incomplete_expired";
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export type SubscriptionRow = {
@@ -78,17 +97,21 @@ export type SubscriptionRow = {
   stripe_subscription_id: string;
 };
 
-// Événements customer.subscription.created/updated/deleted -> ligne à enregistrer.
-// L'identifiant de l'élève vient de metadata.user_id, posé par stripe-checkout.
-// Renvoie null pour un événement ignoré ou incomplet (prix inconnu, élève absent…).
-export function subscriptionRowFromEvent(
-  event: { type?: string; data?: { object?: Record<string, unknown> } },
-  priceToPlan: Record<string, string>,
-): SubscriptionRow | null {
+// deno-lint-ignore no-explicit-any
+type AnyObject = any;
+
+// Élève concerné par un événement d'abonnement, ou null (autre événement, abonnement étranger au site).
+// L'identifiant vient de metadata.user_id, posé par stripe-checkout.
+export function subscriptionOwner(event: { type?: string; data?: { object?: unknown } } | null): string | null {
   const types = ["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"];
   if (!event?.type || !types.includes(event.type)) return null;
-  // deno-lint-ignore no-explicit-any
-  const sub = event.data?.object as any;
+  const sub = event.data?.object as AnyObject;
+  const userId = sub?.metadata?.user_id;
+  return typeof sub?.id === "string" && typeof userId === "string" && UUID.test(userId) ? userId : null;
+}
+
+// Abonnement Stripe -> ligne à enregistrer ; null s'il est incomplet (prix inconnu, élève absent…).
+export function subscriptionRow(sub: AnyObject, priceToPlan: Record<string, string>): SubscriptionRow | null {
   if (!sub || typeof sub.id !== "string") return null;
   const userId = sub.metadata?.user_id;
   if (typeof userId !== "string" || !UUID.test(userId)) return null;
@@ -101,9 +124,9 @@ export function subscriptionRowFromEvent(
   return {
     user_id: userId,
     plan_id: planId,
-    status: event.type === "customer.subscription.deleted" ? "canceled" : mapStripeStatus(String(sub.status)),
+    status: mapStripeStatus(String(sub.status)),
     current_period_end: typeof periodEnd === "number" ? new Date(periodEnd * 1000).toISOString() : null,
-    cancel_at_period_end: Boolean(sub.cancel_at_period_end),
+    cancel_at_period_end: isEnding(sub),
     stripe_customer_id: typeof sub.customer === "string" ? sub.customer : null,
     stripe_subscription_id: sub.id,
   };

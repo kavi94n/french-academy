@@ -1,7 +1,7 @@
 // Tests des modules purs des fonctions Edge (supabase/functions/_shared/*.ts), exécutés par Node
 // (suppression native des types TypeScript), plus des vérifications statiques des fonctions.
-// Les fonctions elles-mêmes (Deno, réseau, Stripe) ne sont PAS exécutées ici : elles ne sont pas
-// déployées et aucune clé Stripe n'existe. Run: npm run test:functions
+// Les fonctions elles-mêmes ne sont PAS exécutées ici ; stripe-checkout et stripe-webhook le sont dans
+// scripts/test-stripe.mjs, avec un faux Stripe. Run: npm run test:functions
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, test } from 'node:test';
 import { corsHeaders, isAllowedOrigin, parseAllowedOrigins } from '../supabase/functions/_shared/cors.ts';
 import {
-  checkoutParams, mapStripeStatus, parseSignatureHeader, subscriptionRowFromEvent, verifyStripeSignature
+  checkoutParams, isOngoing, mapStripeStatus, parseSignatureHeader, subscriptionOwner, subscriptionRow, verifyStripeSignature
 } from '../supabase/functions/_shared/stripe.ts';
 import { buildClaireSsml, MAX_FR_CHARS, validateVoiceRequest } from '../supabase/functions/_shared/claire-voice.ts';
 
@@ -104,7 +104,7 @@ describe('événements Stripe -> abonnements', () => {
   });
 
   test('abonnement actif : ligne complète (fin de période lue sur l’élément, API récente)', () => {
-    assert.deepEqual(subscriptionRowFromEvent(event('customer.subscription.updated', sub()), prices), {
+    assert.deepEqual(subscriptionRow(sub(), prices), {
       user_id: USER, plan_id: 'premium', status: 'active',
       current_period_end: new Date(1_790_000_000 * 1000).toISOString(),
       cancel_at_period_end: false, stripe_customer_id: 'cus_1', stripe_subscription_id: 'sub_1'
@@ -112,25 +112,30 @@ describe('événements Stripe -> abonnements', () => {
   });
 
   test('ancienne API : current_period_end sur l’abonnement', () => {
-    const row = subscriptionRowFromEvent(event('customer.subscription.created', sub({ current_period_end: 1_700_000_000 })), prices);
+    const row = subscriptionRow(sub({ current_period_end: 1_700_000_000 }), prices);
     assert.equal(row.current_period_end, new Date(1_700_000_000 * 1000).toISOString());
   });
 
-  test('suppression -> canceled ; statuts Stripe sans accès -> expired', () => {
-    assert.equal(subscriptionRowFromEvent(event('customer.subscription.deleted', sub()), prices).status, 'canceled');
+  test('abonnement terminé -> canceled ; statuts Stripe sans accès -> expired', () => {
+    assert.equal(subscriptionRow(sub({ status: 'canceled' }), prices).status, 'canceled');
     for (const status of ['unpaid', 'incomplete', 'incomplete_expired', 'paused', 'inconnu']) {
       assert.equal(mapStripeStatus(status), 'expired', status);
     }
     assert.equal(mapStripeStatus('past_due'), 'past_due');
     assert.equal(mapStripeStatus('trialing'), 'active');
+    assert.deepEqual(['canceled', 'incomplete_expired'].map(isOngoing), [false, false]);
+    assert.equal(isOngoing('inconnu'), true, 'dans le doute : pas de nouvel achat');
   });
 
   test('ignorés : autre type, élève absent ou invalide, prix inconnu', () => {
-    assert.equal(subscriptionRowFromEvent(event('invoice.paid', sub()), prices), null);
-    assert.equal(subscriptionRowFromEvent(event('customer.subscription.updated', sub({ metadata: {} })), prices), null);
-    assert.equal(subscriptionRowFromEvent(event('customer.subscription.updated', sub({ metadata: { user_id: "x' or 1=1" } })), prices), null);
-    assert.equal(subscriptionRowFromEvent(event('customer.subscription.updated', sub()), {}), null);
-    assert.equal(subscriptionRowFromEvent({}, prices), null);
+    assert.equal(subscriptionOwner(event('customer.subscription.updated', sub())), USER);
+    assert.equal(subscriptionOwner(event('invoice.paid', sub())), null);
+    assert.equal(subscriptionOwner({}), null);
+    for (const metadata of [{}, { user_id: "x' or 1=1" }]) {
+      assert.equal(subscriptionOwner(event('customer.subscription.updated', sub({ metadata }))), null);
+      assert.equal(subscriptionRow(sub({ metadata }), prices), null);
+    }
+    assert.equal(subscriptionRow(sub(), {}), null);
   });
 });
 
@@ -365,7 +370,7 @@ describe('vérifications statiques des fonctions Edge', () => {
 
   test('webhook : corps brut lu avant JSON.parse, signature vérifiée avant toute écriture, état relu chez Stripe', () => {
     const source = read('supabase/functions/stripe-webhook/index.ts');
-    const order = ['req.text()', 'verifyStripeSignature(', 'JSON.parse(rawBody)', 'api.stripe.com/v1/subscriptions/', '.upsert('];
+    const order = ['req.text()', 'verifyStripeSignature(', 'JSON.parse(rawBody)', 'currentSubscriptions(stripe', '.insert(row)', '.update(row)'];
     const positions = order.map((needle) => source.indexOf(needle));
     assert.ok(positions.every((p) => p >= 0), `éléments manquants : ${order.filter((_, i) => positions[i] < 0)}`);
     assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'ordre incorrect');

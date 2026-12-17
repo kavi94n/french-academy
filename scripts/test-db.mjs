@@ -931,6 +931,30 @@ describe('abonnements, premier mois gratuit, limites (20261125000000_subscriptio
     }
   });
 
+  test('un seul abonnement : écritures de stripe-checkout et stripe-webhook (service_role)', async () => {
+    const db = await freshDatabase();
+    const service = (sql, params) => as(db, { role: 'service_role' }, (q) => q(sql, params), { commit: true });
+    try {
+      await signup(db, A, {});
+      // stripe-checkout : client Stripe réservé une seule fois, essai intact
+      const claim = `update public.subscriptions set stripe_customer_id = $2 where user_id = $1 and stripe_customer_id is null returning user_id`;
+      assert.equal((await service(claim, [A, 'cus_1'])).rows.length, 1);
+      assert.equal((await service(claim, [A, 'cus_2'])).rows.length, 0);
+      const { rows: [row] } = await db.query('select status, stripe_customer_id, updated_at::text as v from public.subscriptions where user_id = $1', [A]);
+      assert.deepEqual([row.status, row.stripe_customer_id], ['trialing', 'cus_1']);
+      // stripe-webhook : écriture refusée si la ligne a changé depuis la lecture
+      const write = `update public.subscriptions set plan_id = $3, status = 'active' where user_id = $1 and updated_at = $2::timestamptz returning user_id`;
+      assert.equal((await service(write, [A, row.v, 'premium'])).rows.length, 1);
+      assert.equal((await service(write, [A, row.v, 'standard'])).rows.length, 0, 'lecture périmée');
+      // élève sans ligne : formule vide, aucun droit
+      await db.query('delete from public.subscriptions where user_id = $1', [A]);
+      await service(`insert into public.subscriptions (user_id, plan_id, status, stripe_customer_id) values ($1, 'free', 'expired', 'cus_1')`, [A]);
+      assert.equal((await entitlements(db, A)).plan_id, 'free');
+    } finally {
+      await db.close();
+    }
+  });
+
   test('suppression du compte refusée tant qu’un abonnement payant est actif', async () => {
     const db = await freshDatabase();
     try {

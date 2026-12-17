@@ -77,18 +77,32 @@ export function formatPrice(plan) {
   return amount + per;
 }
 
-// Démarre un paiement Stripe Checkout (fonction Edge stripe-checkout). Renvoie { url } ou { error }.
+// Codes d'erreur des fonctions stripe-* qui ont leur propre message dans la page abonnement.
+const KNOWN_ERRORS = ['subscription_exists', 'checkout_in_progress', 'subscription_check_failed', 'no_customer'];
+
+// supabase-js met la réponse HTTP d'une fonction en erreur dans error.context.
+async function errorCode(error, fallback) {
+  try {
+    const body = await error.context.json();
+    return KNOWN_ERRORS.includes(body?.error) ? body.error : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+// Démarre un paiement Stripe Checkout (fonction Edge stripe-checkout). Renvoie { url } ou { error } ;
+// error = 'subscription_exists' (409) si l'élève a déjà un abonnement non terminé.
 export async function startCheckout(planId) {
   if (!paymentsEnabled) return { error: 'payments_disabled' };
   const { data, error } = await supabase.functions.invoke('stripe-checkout', { body: { plan_id: planId } });
-  if (error || !data?.url) return { error: 'checkout_failed' };
+  if (error || !data?.url) return { error: await errorCode(error, 'checkout_failed') };
   return { url: data.url };
 }
 
-// Portail client Stripe (résilier, changer de carte). Renvoie { url } ou { error }.
+// Portail client Stripe (changer de formule, résilier, changer de carte). Renvoie { url } ou { error }.
 export async function openBillingPortal() {
   if (!paymentsEnabled) return { error: 'payments_disabled' };
   const { data, error } = await supabase.functions.invoke('stripe-portal', { body: {} });
-  if (error || !data?.url) return { error: 'portal_failed' };
+  if (error || !data?.url) return { error: await errorCode(error, 'portal_failed') };
   return { url: data.url };
 }

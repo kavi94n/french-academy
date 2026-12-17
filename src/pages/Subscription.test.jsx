@@ -1,4 +1,4 @@
-import { act, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { freeEntitlements, renderWithProviders, signedIn, signedOut, trialEntitlements } from '../test/render';
 
@@ -9,8 +9,14 @@ const PLANS = [
   { id: 'standard', name_ta: 'ஸ்டாண்டர்ட்', price_cents: 2498, currency: 'eur', billing_interval: 'month', levels: ALL, tutor_daily_limit: 10, tutor_weekly_minutes: 70 },
   { id: 'premium', name_ta: 'பிரீமியம்', price_cents: 3998, currency: 'eur', billing_interval: 'month', levels: ALL, tutor_daily_limit: 20, tutor_weekly_minutes: 140 }
 ];
-const sub = vi.hoisted(() => ({ fetchPlans: vi.fn(), startCheckout: vi.fn(), openBillingPortal: vi.fn() }));
-vi.mock('../lib/subscription', async (importOriginal) => ({ ...(await importOriginal()), ...sub }));
+const sub = vi.hoisted(() => ({ fetchPlans: vi.fn(), startCheckout: vi.fn(), openBillingPortal: vi.fn(), enabled: false }));
+vi.mock('../lib/subscription', async (importOriginal) => ({
+  ...(await importOriginal()),
+  fetchPlans: sub.fetchPlans,
+  startCheckout: sub.startCheckout,
+  openBillingPortal: sub.openBillingPortal,
+  get paymentsEnabled() { return sub.enabled; }
+}));
 vi.mock('../supabase', () => ({ default: {} }));
 
 const { default: Subscription } = await import('./Subscription');
@@ -24,6 +30,8 @@ async function page(auth, route = '/abonnement') {
 beforeEach(() => {
   sub.fetchPlans.mockReset().mockResolvedValue({ plans: PLANS, error: null });
   sub.startCheckout.mockReset();
+  sub.openBillingPortal.mockReset().mockResolvedValue({ error: 'portal_failed' });
+  sub.enabled = false;
 });
 
 describe('page abonnement', () => {
@@ -79,5 +87,57 @@ describe('page abonnement', () => {
     const refreshEntitlements = vi.fn();
     await page(signedIn({ refreshEntitlements }), '/abonnement?paiement=ok');
     expect(refreshEntitlements).toHaveBeenCalled();
+  });
+
+  describe('un seul abonnement par élève', () => {
+    const subscribed = { ...trialEntitlements, plan_id: 'standard', plan_name_ta: 'ஸ்டாண்டர்ட்', status: 'active', is_trial: false, trial_ends_at: null };
+    const PORTAL = 'திட்டத்தை மாற்று / ரத்து செய்';
+    const click = (name) => act(async () => { fireEvent.click(screen.getByRole('button', { name })); });
+    beforeEach(() => { sub.enabled = true; });
+
+    it.each(['active', 'past_due'])('élève abonné (%s) : aucun bouton d’achat, message et bouton vers le portail', async (status) => {
+      await page(signedIn({ entitlements: { ...subscribed, status } }));
+      expect(screen.queryByRole('button', { name: /எடுக்க/ })).not.toBeInTheDocument();
+      expect(screen.getByText(/மீண்டும் பணம் செலுத்த வேண்டாம்/)).toBeInTheDocument();
+      await click(PORTAL);
+      expect(sub.openBillingPortal).toHaveBeenCalledTimes(1);
+      expect(sub.startCheckout).not.toHaveBeenCalled();
+    });
+
+    it('droits en cours de lecture : pas encore de bouton d’achat', async () => {
+      await page(signedIn({ entitlements: null, entitlementsLoading: true }));
+      expect(screen.queryByRole('button', { name: /எடுக்க/ })).not.toBeInTheDocument();
+    });
+
+    it('409 (webhook en retard) : message clair, droits relus, boutons d’achat remplacés par le portail', async () => {
+      sub.startCheckout.mockResolvedValue({ error: 'subscription_exists' });
+      const refreshEntitlements = vi.fn();
+      await page(signedIn({ entitlements: freeEntitlements, refreshEntitlements }));
+      await click('பிரீமியம் எடுக்க');
+      expect(screen.getByRole('alert')).toHaveTextContent(/ஏற்கனவே ஒரு சந்தா உள்ளது/);
+      expect(refreshEntitlements).toHaveBeenCalled();
+      expect(screen.queryByRole('button', { name: /எடுக்க/ })).not.toBeInTheDocument();
+      await click(PORTAL);
+      expect(sub.openBillingPortal).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      ['checkout_in_progress', /வேறொரு பக்கத்தில்/],
+      ['subscription_check_failed', /எந்தத் தொகையும் வசூலிக்கப்படவில்லை/]
+    ])('%s : message en tamoul, l’élève peut réessayer', async (error, text) => {
+      sub.startCheckout.mockResolvedValue({ error });
+      await page(signedIn({ entitlements: freeEntitlements }));
+      await click('பிரீமியம் எடுக்க');
+      expect(screen.getByRole('alert')).toHaveTextContent(text);
+      expect(screen.getByRole('button', { name: 'பிரீமியம் எடுக்க' })).toBeEnabled();
+    });
+
+    it('double clic : une seule demande de paiement', async () => {
+      sub.startCheckout.mockReturnValue(new Promise(() => {}));
+      await page(signedIn({ entitlements: freeEntitlements }));
+      const button = screen.getByRole('button', { name: 'பிரீமியம் எடுக்க' });
+      await act(async () => { button.click(); button.click(); });
+      expect(sub.startCheckout).toHaveBeenCalledTimes(1);
+    });
   });
 });

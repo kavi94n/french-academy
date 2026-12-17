@@ -23,7 +23,7 @@
     "test:security": "node --test scripts/test-hardening.mjs",
     "test:db": "node --test scripts/test-db.mjs",
     "preview": "vite preview --mode test",
-    "test:functions": "node --test scripts/test-functions.mjs",
+    "test:functions": "node --test scripts/test-functions.mjs scripts/test-stripe.mjs",
     "test:e2e": "playwright test",
     "test:guards": "node --test scripts/test-guards.mjs",
     "db:list": "node scripts/supabase-test.mjs migration list --linked",

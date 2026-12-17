@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const supabase = vi.hoisted(() => ({ rpc: vi.fn(), functions: { invoke: vi.fn() } }));
 vi.mock('../supabase', () => ({ default: supabase }));
@@ -46,5 +46,29 @@ describe('subscription', () => {
     expect(paymentsEnabled).toBe(false);
     expect(await startCheckout('premium')).toEqual({ error: 'payments_disabled' });
     expect(supabase.functions.invoke).not.toHaveBeenCalled();
+  });
+
+  describe('paiement activé : code d’erreur du serveur', () => {
+    afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
+    const refusal = (status, error) => ({ data: null, error: { context: new Response(JSON.stringify({ error }), { status }) } });
+
+    it('codes connus transmis, tout le reste devient un échec générique', async () => {
+      vi.stubEnv('VITE_PAYMENTS_ENABLED', 'true');
+      vi.resetModules();
+      const lib = await import('./subscription');
+      const { invoke } = supabase.functions;
+      for (const [status, code] of [[409, 'subscription_exists'], [409, 'checkout_in_progress'], [503, 'subscription_check_failed']]) {
+        invoke.mockResolvedValueOnce(refusal(status, code));
+        expect(await lib.startCheckout('premium')).toEqual({ error: code });
+      }
+      invoke.mockResolvedValueOnce(refusal(500, 'détail interne'));
+      expect(await lib.startCheckout('premium')).toEqual({ error: 'checkout_failed' });
+      invoke.mockResolvedValueOnce({ data: null, error: new Error('réseau') });
+      expect(await lib.startCheckout('premium')).toEqual({ error: 'checkout_failed' });
+      invoke.mockResolvedValueOnce({ data: { url: 'https://checkout.test/1' }, error: null });
+      expect(await lib.startCheckout('premium')).toEqual({ url: 'https://checkout.test/1' });
+      invoke.mockResolvedValueOnce(refusal(404, 'no_customer'));
+      expect(await lib.openBillingPortal()).toEqual({ error: 'no_customer' });
+    });
   });
 });

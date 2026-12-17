@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { fetchPlans, formatAmount, formatPrice, openBillingPortal, paymentsEnabled, startCheckout, trialTimeLeft } from '../lib/subscription';
@@ -6,6 +6,10 @@ import { fetchPlans, formatAmount, formatPrice, openBillingPortal, paymentsEnabl
 const ERRORS = {
   payments_disabled: 'இணையக் கட்டணம் இன்னும் தொடங்கப்படவில்லை. விரைவில்!',
   checkout_failed: 'கட்டணப் பக்கத்தைத் திறக்க முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.',
+  subscription_exists: 'உங்களுக்கு ஏற்கனவே ஒரு சந்தா உள்ளது. புதிய கட்டணம் எதுவும் வசூலிக்கப்படவில்லை. திட்டத்தை மாற்ற கீழே உள்ள பொத்தானை அழுத்துங்கள்.',
+  checkout_in_progress: 'கட்டணப் பக்கம் வேறொரு பக்கத்தில் ஏற்கனவே திறக்கப்பட்டுள்ளது. அங்கே தொடருங்கள், அல்லது சில நொடிகள் கழித்து மீண்டும் முயலுங்கள்.',
+  subscription_check_failed: 'உங்கள் சந்தாவை இப்போது சரிபார்க்க முடியவில்லை. எந்தத் தொகையும் வசூலிக்கப்படவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.',
+  no_customer: 'இந்தச் சந்தாவுக்கு இணையக் கட்டணம் எதுவும் இணைக்கப்படவில்லை; அதனால் நிர்வாகப் பக்கம் இல்லை.',
   portal_failed: 'சந்தா நிர்வாகப் பக்கத்தைத் திறக்க முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.'
 };
 
@@ -71,12 +75,14 @@ function CurrentStatus({ entitlements }) {
 }
 
 function Subscription() {
-  const { user, entitlements, refreshEntitlements } = useAuth();
+  const { user, entitlements, entitlementsLoading, refreshEntitlements } = useAuth();
   const [searchParams] = useSearchParams();
   const [plans, setPlans] = useState([]);
   const [plansError, setPlansError] = useState(false);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [alreadySubscribed, setAlreadySubscribed] = useState(false); // réponse 409 du serveur
+  const running = useRef(false); // double clic : `busy` n'est visible qu'au rendu suivant
   const checkout = searchParams.get('paiement'); // 'ok' | 'annule' (retour de Stripe Checkout)
 
   useEffect(() => {
@@ -97,18 +103,34 @@ function Subscription() {
   }, [checkout, refreshEntitlements]);
 
   async function go(action) {
+    if (running.current) return;
+    running.current = true;
     setMessage('');
     setBusy(true);
     const { url, error } = await action();
+    running.current = false;
     setBusy(false);
     if (error) {
+      if (error === 'subscription_exists') {
+        setAlreadySubscribed(true);
+        refreshEntitlements?.(); // le webhook est peut-être arrivé entre-temps
+      }
       setMessage(ERRORS[error] ?? ERRORS.checkout_failed);
       return;
     }
     window.location.assign(url);
   }
 
-  const isPaid = entitlements && !entitlements.is_trial && entitlements.plan_id !== 'free';
+  // Abonnement en cours (et non l'essai ou l'offre de lancement) : jamais de deuxième achat, le
+  // changement de formule passe par le portail Stripe.
+  const isPaid = Boolean(entitlements) && !entitlements.is_trial && entitlements.plan_id !== 'free'
+    && ['active', 'past_due'].includes(entitlements.status);
+  const canBuy = !isPaid && !alreadySubscribed && !entitlementsLoading;
+  const portalButton = (
+    <button type="button" className="secondary-button" disabled={busy} onClick={() => go(openBillingPortal)}>
+      திட்டத்தை மாற்று / ரத்து செய்
+    </button>
+  );
 
   return (
     <section className="section subscription-page">
@@ -131,9 +153,13 @@ function Subscription() {
               : 'இந்தத் திட்டத்தில் AI ஆசிரியர் இல்லை.'}
           </p>
           {isPaid && (
-            <button type="button" className="secondary-button" disabled={busy} onClick={() => go(openBillingPortal)}>
-              சந்தாவை நிர்வகி / ரத்து செய்
-            </button>
+            <>
+              <p>
+                உங்களுக்கு ஏற்கனவே ஒரு சந்தா உள்ளது; மீண்டும் பணம் செலுத்த வேண்டாம். திட்டத்தை மாற்ற, அட்டையைப்
+                புதுப்பிக்க அல்லது ரத்து செய்ய இந்தப் பொத்தானை அழுத்துங்கள்.
+              </p>
+              {portalButton}
+            </>
           )}
         </div>
       )}
@@ -150,7 +176,7 @@ function Subscription() {
               <PlanFeatures plan={plan} coursesPlan={plans.find((p) => p.id === 'cours')} />
               {current && <p className="plan-current">✓ உங்கள் தற்போதைய திட்டம்</p>}
               {plan.price_cents > 0 && !current && (
-                user ? (
+                user ? canBuy && (
                   <>
                     <button type="button" className="primary-button" disabled={busy || !paymentsEnabled}
                       onClick={() => go(() => startCheckout(plan.id))}>
@@ -168,7 +194,7 @@ function Subscription() {
       </div>
 
       {message && <p className="auth-message error" role="alert">{message}</p>}
-
+      {alreadySubscribed && !isPaid && portalButton}
     </section>
   );
 }

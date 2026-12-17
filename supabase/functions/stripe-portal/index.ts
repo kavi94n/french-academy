@@ -1,6 +1,7 @@
-// Supabase Edge Function : ouvre le portail client Stripe (résiliation, carte, factures).
+// Supabase Edge Function : ouvre le portail client Stripe (changement de formule, résiliation, carte, factures).
 // NON DÉPLOYÉE. Mêmes secrets que stripe-checkout (STRIPE_SECRET_KEY, SITE_URL, ALLOWED_ORIGINS).
-// Le portail doit être activé une fois dans le tableau de bord Stripe (Settings > Billing > Customer portal).
+// Le portail doit être activé une fois dans le tableau de bord Stripe (Settings > Billing > Customer portal),
+// avec le changement de formule autorisé entre les prix de la table plans : c'est le seul moyen de changer.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders, isAllowedOrigin, parseAllowedOrigins } from "../_shared/cors.ts";
