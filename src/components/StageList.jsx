@@ -17,8 +17,8 @@ function StageList({ level, progress, signedIn }) {
               <summary>
                 <span className="stage-id">{stage.id}</span>
                 <span className="stage-titles">
-                  <strong>{stage.ta}</strong>
-                  <small lang="fr">{stage.fr}</small>
+                  <strong lang="fr">{stage.fr}</strong>
+                  <small>({stage.ta})</small>
                 </span>
                 {signedIn && (
                   <span className="stage-progress" aria-label={`${p.done} / ${p.total} பாடங்கள் முடிந்தன`}>
@@ -39,8 +39,8 @@ function StageList({ level, progress, signedIn }) {
                   return (
                     <li key={id} className={result ? 'done' : ''}>
                       <Link to={`/cours/${level}/${id}`}>
-                        <span aria-hidden="true">{result ? '✓' : lesson?.cover ?? '•'}</span> {lesson?.title}
-                        <small lang="fr"> — {lesson?.french}</small>
+                        <span aria-hidden="true">{result ? '✓' : lesson?.cover ?? '•'}</span> <span lang="fr">{lesson?.french}</span>
+                        <small> ({lesson?.title})</small>
                       </Link>
                       {result && <span className="lesson-done">{result.score}/{result.total}</span>}
                     </li>
@@ -48,7 +48,7 @@ function StageList({ level, progress, signedIn }) {
                 })}
               </ul>
               {signedIn && p.next.length > 0 && p.done > 0 && (
-                <p className="hint">அடுத்து: {getLessonSummary(level, p.next[0])?.title}</p>
+                <p className="hint">அடுத்து: <span lang="fr">{getLessonSummary(level, p.next[0])?.french}</span> ({getLessonSummary(level, p.next[0])?.title})</p>
               )}
               <Link to={`/cours/${level}/etape/${stage.id}`} className="secondary-button">📝 {stage.id} படிநிலைத் தேர்வு</Link>
             </details>
