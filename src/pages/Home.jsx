@@ -1,11 +1,16 @@
 import { Link } from 'react-router-dom';
+import LevelFinder from '../components/LevelFinder';
 import LevelPicker from '../components/LevelPicker';
-import { features } from '../data/levels';
+import WelcomeGuide from '../components/WelcomeGuide';
 import { useAuth } from '../hooks/useAuth';
 import { useProgress } from '../hooks/useProgress';
+import { findNextLesson, firstLesson } from '../lib/next-lesson';
 
 function Hero() {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const { progress } = useProgress();
+  // Un seul bouton pour reprendre (élève connecté) ou commencer tout de suite, sans compte (A1 est libre).
+  const target = user ? findNextLesson(progress, profile?.current_level) : firstLesson();
 
   return (
     <section className="hero" id="accueil">
@@ -24,19 +29,20 @@ function Hero() {
         </p>
 
         <div className="hero-buttons">
-          {user ? (
-            <Link to="/tableau-de-bord" className="primary-button">
-              கற்றலைத் தொடருங்கள் →
-            </Link>
-          ) : (
-            <Link to="/inscription" className="primary-button">
-              இலவசமாகத் தொடங்குங்கள் →
+          {target && (
+            <Link to={`/cours/${target.level}/${target.lesson.id}`} className="primary-button cta-button">
+              {user ? '▶ பாடத்தைத் தொடருங்கள்' : '▶ முதல் பாடத்தைத் தொடங்குங்கள்'}
             </Link>
           )}
-
-          <Link to="/#niveaux" className="secondary-button">
-            பாடநெறிகளைப் பாருங்கள்
-          </Link>
+          {user ? (
+            <Link to="/tableau-de-bord" className="secondary-button">
+              என் முன்னேற்றம்
+            </Link>
+          ) : (
+            <Link to="/inscription" className="secondary-button">
+              இலவசமாகப் பதிவு செய்யுங்கள்
+            </Link>
+          )}
         </div>
       </div>
 
@@ -57,28 +63,6 @@ function Hero() {
   );
 }
 
-function Features() {
-  return (
-    <section className="features section" id="fonctionnalites">
-      <div className="section-heading">
-        <span>எங்களை ஏன் தேர்வு செய்ய வேண்டும்?</span>
-        <h2>புதிய முறையில் கற்றுக்கொள்ளுங்கள்</h2>
-        <p>பிரெஞ்சு மொழியில் முன்னேறத் தேவையான அனைத்தும் ஒரே இடத்தில்.</p>
-      </div>
-
-      <div className="features-grid">
-        {features.map((feature) => (
-          <div className="feature-card" key={feature.title}>
-            <div className="feature-icon">{feature.icon}</div>
-            <h3>{feature.title}</h3>
-            <p>{feature.description}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function Levels() {
   const { user } = useAuth();
   const { progress } = useProgress();
@@ -91,6 +75,7 @@ function Levels() {
         <p>தொடக்கநிலையிலிருந்து உயர்நிலை வரை பிரெஞ்சு கற்றுக்கொள்ளுங்கள்.</p>
       </div>
 
+      <LevelFinder />
       <LevelPicker progress={user ? progress : null} />
     </section>
   );
@@ -100,7 +85,7 @@ function Home() {
   return (
     <>
       <Hero />
-      <Features />
+      <WelcomeGuide />
       <Levels />
     </>
   );

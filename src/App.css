@@ -1350,6 +1350,10 @@ a.lesson-card {
   color: white;
 }
 
+.section-tabs button.active small {
+  opacity: 1; /* contraste suffisant sur fond bleu (axe color-contrast) */
+}
+
 .section-tabs small {
   opacity: 0.75;
 }
@@ -2444,20 +2448,46 @@ a.lesson-card {
   gap: 6px;
 }
 
+.stage-lessons {
+  gap: 10px;
+}
+
+/* Chaque sujet (leçon) dans son propre cadre, entièrement cliquable. */
 .stage-lessons li {
   display: flex;
   justify-content: space-between;
   gap: 8px;
   align-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.stage-lessons li:hover,
+.stage-lessons li:focus-within {
+  border-color: var(--primary);
+  background: var(--secondary);
 }
 
 .stage-lessons a {
+  flex: 1;
   color: var(--text);
-  padding: 6px 0;
+  padding: 12px 14px;
+  text-decoration: none;
+}
+
+.stage-lessons li.done {
+  border-color: #a6e3c0;
+  background: #f0fbf5;
 }
 
 .stage-lessons li.done a {
   color: #067647;
+}
+
+.stage-lessons .lesson-done {
+  padding-right: 14px;
 }
 
 .level-evaluation {
@@ -2466,7 +2496,8 @@ a.lesson-card {
 
 @media (max-width: 650px) {
   .stage-lessons small {
-    display: none;
+    font-size: 0.85em;
+    color: var(--text-light);
   }
 }
 
@@ -2566,3 +2597,3155 @@ a.lesson-card {
 .correction-detail {
   color: var(--text);
 }
+
+/* Unités de compétences (étape 4) */
+.skills-link {
+  display: block;
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: 12px;
+  background: white;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skills-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.skill-card h2 {
+  font-size: 1.15rem;
+  color: #102a56;
+  margin-bottom: 12px;
+}
+.skill-unit-list {
+  padding-left: 22px;
+}
+.skill-unit-list li {
+  margin: 8px 0;
+}
+.skill-phrases {
+  list-style: none;
+  padding: 0;
+}
+.skill-phrases li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.skill-pairs {
+  width: 100%;
+  border-collapse: collapse;
+}
+.skill-pairs td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.skill-transcript {
+  list-style: none;
+  padding: 12px 0 0;
+}
+.skill-transcript li {
+  margin-bottom: 10px;
+}
+.skill-document {
+  background: #f5f8ff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 10px 0;
+}
+.skill-document-kind {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+}
+.skill-textarea {
+  width: 100%;
+  font: inherit;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-top: 6px;
+}
+.checklist ul {
+  list-style: none;
+  padding: 0;
+}
+.checklist li {
+  margin: 8px 0;
+}
+.recorder audio {
+  display: block;
+  margin: 12px 0;
+  width: 100%;
+}
+.repeat-list .mic-button {
+  margin-left: 8px;
+  padding: 4px 10px;
+}
+
+/* Examens blancs (étape 5) */
+.exam-link {
+  border-left-color: #0b7a3e;
+}
+.exam-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+}
+.exam-table th,
+.exam-table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.exam-table tr.error td {
+  color: #b42318;
+  font-weight: 600;
+}
+.exam-timer {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  display: inline-block;
+  margin: 6px 0 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eaf1ff;
+  color: #102a56;
+  font-weight: 600;
+}
+.exam-timer.soon {
+  background: #fff4e5;
+  color: #8a4b00;
+}
+.exam-timer.over {
+  background: #fef3f2;
+  color: #b42318;
+  border-radius: 12px;
+}
+.exam-question legend .hint {
+  font-weight: 400;
+}
+.exam-form {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.exam-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.exam-form input {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.exam-cues {
+  padding-left: 22px;
+}
+.self-grid-row {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 10px 0;
+}
+.self-grid-choice {
+  display: inline-block;
+  margin-right: 18px;
+}
+/* Tableau de bord : mes évaluations */
+.skill-summary {
+  list-style: none;
+  padding: 0;
+}
+.skill-summary li {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.2fr) 2fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.skill-summary .progress-bar {
+  margin: 0;
+}
+/* Test de la voix française */
+.voice-quality.natural { color: #0b7a3e; font-weight: 600; }
+.voice-quality.standard { color: #102a56; }
+.voice-quality.basic,
+.voice-quality.none { color: #b42318; font-weight: 600; }
+.voice-list {
+  border: none;
+  padding: 0;
+}
+.voice-list > label,
+.voice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* =========================
+   SYSTÈME DE BOUTONS ET DE CARTES (UX débutants)
+   Une couleur = un rôle, partout dans l'application :
+   - bleu plein (.primary-button)   : action principale de la page (valider, enregistrer) ;
+   - vert (.cta-button, .card-cta)  : commencer quelque chose (leçon, niveau, examen) ;
+   - contour (.secondary-button)    : action secondaire (recommencer, retour) ;
+   - tuiles colorées                : choisir un type d'exercice (un clic suffit).
+   Cibles d'au moins 48 px, texte d'au moins 16 px (lisibilité de l'écriture tamoule).
+========================= */
+
+:root {
+  --cta: #0f7b3f;
+  --cta-dark: #0b5e30;
+  --focus-ring: 0 0 0 3px #ffffff, 0 0 0 6px #155eef;
+}
+
+.primary-button,
+.secondary-button,
+button.primary-button,
+button.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.primary-button {
+  box-shadow: 0 2px 0 #0c3d9e;
+}
+
+.primary-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.secondary-button,
+button.secondary-button {
+  border: 2px solid #cbd5e1;
+}
+
+.primary-button.cta-button,
+.cta-button {
+  background: var(--cta);
+  color: #ffffff;
+  box-shadow: 0 3px 0 var(--cta-dark);
+  font-size: 17px;
+  padding: 14px 28px;
+}
+
+.cta-button:hover:not(:disabled) {
+  background: var(--cta-dark);
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.quiz-option:focus-visible,
+.exercise-tile:focus-visible,
+.level-card-link:focus-visible,
+.topic-card-link:focus-visible,
+.section-tabs button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Cartes cliquables : toute la carte est le lien, le pied vert le montre. */
+.level-card-link,
+.topic-card-link {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.level-card-link {
+  border-width: 2px;
+}
+
+.level-card-link:hover,
+.lesson-card:has(.topic-card-link:hover) {
+  border-color: var(--cta);
+  box-shadow: 0 10px 24px rgba(15, 123, 63, 0.12);
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--cta);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.level-card-link:hover .card-cta,
+.topic-card-link:hover .card-cta {
+  background: var(--cta-dark);
+}
+
+/* Choix du type d'exercice : grandes tuiles colorées, un clic. */
+.exercise-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 12px 0 4px;
+}
+
+.exercise-tile {
+  --tile: #155eef;
+  --tile-bg: #eff6ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 116px;
+  padding: 14px 10px;
+  border: 2px solid var(--tile);
+  border-radius: 16px;
+  background: var(--tile-bg);
+  color: #102a56;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.exercise-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(16, 42, 86, 0.12);
+}
+
+.exercise-tile-icon {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.exercise-tile-hint {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tile);
+}
+
+.exercise-tile.active {
+  background: var(--tile);
+  color: #ffffff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+}
+
+.exercise-tile.active .exercise-tile-hint {
+  color: #ffffff;
+}
+
+.exercise-cards { --tile: #155eef; --tile-bg: #eff6ff; }
+.exercise-match { --tile: #7c3aed; --tile-bg: #f5f3ff; }
+.exercise-listen { --tile: #0e7490; --tile-bg: #ecfeff; }
+.exercise-type { --tile: #b45309; --tile-bg: #fffbeb; }
+.exercise-order { --tile: #be185d; --tile-bg: #fdf2f8; }
+.exercise-speak { --tile: #0f7b3f; --tile-bg: #f0fdf4; }
+
+/* Réponses à choisir : grandes, une lettre pour se repérer. */
+.quiz-option {
+  min-height: 52px;
+  padding: 12px 16px;
+  font-size: 16px;
+  border-width: 2px;
+  border-radius: 12px;
+}
+
+.quiz-option.selected {
+  box-shadow: 0 0 0 2px var(--primary) inset;
+}
+
+.section-tabs button {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+@media (max-width: 650px) {
+  .exercise-picker {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .exercise-tile {
+    min-height: 104px;
+  }
+
+  .cta-button,
+  .level-picker-action .primary-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exercise-tile,
+  .primary-button,
+  .level-card {
+    transition: none;
+  }
+
+  .exercise-tile:hover,
+  .level-card:hover {
+    transform: none;
+  }
+}
+
+/* Carte « continuer » : la prochaine leçon, en haut du tableau de bord. */
+.continue-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 28px;
+  padding: 22px 24px;
+  border: 2px solid var(--cta);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f0fdf4, #ffffff);
+}
+
+.continue-card h3 {
+  color: #102a56;
+  font-size: 22px;
+  margin: 6px 0 4px;
+}
+
+.continue-label {
+  color: var(--cta-dark);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+@media (max-width: 650px) {
+  .continue-card .cta-button {
+    width: 100%;
+  }
+}
+
+/* Leçon en 4 étapes : barre fixe en haut, bouton « étape suivante » à la fin de chaque étape. */
+.lesson-stepbar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  margin: 18px 0 8px;
+  padding: 10px 0;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.lesson-stepbar ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.lesson-stepbar button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #102a56;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lesson-stepbar button:hover {
+  border-color: var(--primary);
+}
+
+.lesson-stepbar button.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.lesson-stepbar button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.lesson-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #102a56;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.lesson-stepbar button.active .lesson-step-number {
+  background: #ffffff;
+  color: var(--primary);
+}
+
+.lesson-step {
+  scroll-margin-top: 90px;
+  padding-top: 18px;
+}
+
+.lesson-step:focus {
+  outline: none;
+}
+
+.lesson-step-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 14px;
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.lesson-step-next {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 30px;
+}
+
+@media (max-width: 650px) {
+  .lesson-stepbar ol {
+    gap: 4px;
+  }
+
+  .lesson-stepbar button {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 4px;
+    font-size: 13px;
+  }
+
+  .lesson-step-next .cta-button {
+    width: 100%;
+  }
+}
+
+/* Barre de navigation du bas : téléphone seulement. */
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 650px) {
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 14px rgba(16, 42, 86, 0.08);
+  }
+
+  .bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 4px 2px;
+    border-radius: 12px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .bottom-nav a span {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .bottom-nav a.active {
+    color: var(--primary);
+    background: var(--secondary);
+  }
+
+  .bottom-nav a:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  .bottom-nav .bottom-nav-continue {
+    margin-top: -22px;
+    min-height: 68px;
+    border-radius: 18px;
+    background: var(--cta);
+    color: #ffffff;
+    box-shadow: 0 4px 0 var(--cta-dark);
+  }
+
+  .bottom-nav .bottom-nav-continue span {
+    font-size: 24px;
+  }
+}
+
+/* =========================
+   Retours d'exercice (passage UX 5)
+   Toujours le même code : vert = juste, jaune = presque, orange = à revoir.
+   Une icône et un texte accompagnent la couleur (jamais la couleur seule).
+   ========================= */
+.exercise-progress {
+  width: 100%;
+}
+
+.exercise-progress-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin: 0 0 6px;
+}
+
+.exercise-count {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: #102a56;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.exercise-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin: 6px 0;
+  padding: 14px 16px;
+  border: 2px solid;
+  border-left-width: 8px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.exercise-feedback p {
+  margin: 0 0 6px;
+}
+
+.exercise-feedback p:last-child {
+  margin-bottom: 0;
+}
+
+.exercise-feedback-icon {
+  flex: none;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.exercise-feedback-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.exercise-feedback.correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.exercise-feedback.almost {
+  background: #fef9c3;
+  border-color: #ca8a04;
+  color: #713f12;
+}
+
+.exercise-feedback.wrong {
+  background: #ffedd5;
+  border-color: #ea580c;
+  color: #7c2d12;
+}
+
+.exercise-feedback .correction-detail {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.exercise-feedback .link-button {
+  color: inherit;
+  text-decoration: underline;
+  min-height: 44px;
+}
+
+/* La correction des exercices gradués et le résultat du quiz reprennent le même cadre. */
+.quiz-result.exercise-feedback {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* La bonne et la mauvaise réponse sont aussi marquées par un symbole. */
+.quiz-option.correct::after {
+  content: ' ✓';
+  font-weight: 800;
+  color: #166534;
+}
+
+.quiz-option.wrong::after {
+  content: ' ✗';
+  font-weight: 800;
+  color: #b91c1c;
+}
+
+/* « Suivant » : toujours le même gros bouton vert, au même endroit sous la réponse. */
+.next-button {
+  min-width: 220px;
+  font-size: 18px;
+}
+
+/* Écran de fin d'un exercice */
+.practice-done {
+  width: 100%;
+  padding: 18px;
+  border: 2px solid #bfdbfe;
+  border-radius: 16px;
+  background: #eff6ff;
+  color: #102a56;
+}
+
+.practice-done-score {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.practice-done-message {
+  margin: 0;
+  font-size: 16px;
+}
+
+.practice-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exercise-feedback {
+    animation: feedback-pop 0.25s ease-out;
+  }
+
+  @keyframes feedback-pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (max-width: 650px) {
+  .next-button,
+  .practice-done-actions button {
+    width: 100%;
+  }
+
+  .exercise-feedback {
+    font-size: 16px;
+  }
+}
+
+/* =========================
+   Accueil des débutants (passage UX 6) : carte de bienvenue, orientation de niveau, page d'aide
+   ========================= */
+.welcome-guide {
+  margin-top: 0;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  background: #eff6ff;
+  border-top: 3px solid #bfdbfe;
+  border-bottom: 3px solid #bfdbfe;
+}
+
+.welcome-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto 16px;
+}
+
+.welcome-head h2 {
+  margin: 0;
+  color: #102a56;
+  font-size: clamp(22px, 4vw, 30px);
+}
+
+.welcome-close {
+  flex: none;
+  min-width: 48px;
+  min-height: 48px;
+  border: 2px solid #93c5fd;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #102a56;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.welcome-close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.welcome-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.welcome-step {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border: 2px solid #dbeafe;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.welcome-icon {
+  flex: none;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.welcome-step h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #102a56;
+}
+
+.welcome-step p {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 18px auto 0;
+}
+
+/* Orientation de niveau */
+.level-finder {
+  max-width: 760px;
+  margin: 0 auto 24px;
+}
+
+.level-finder-closed {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.level-finder-open {
+  font-size: 17px;
+}
+
+.level-finder-ask {
+  font-size: 18px;
+  font-weight: 700;
+  color: #102a56;
+}
+
+.level-finder-example {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-left: 6px solid var(--primary);
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.level-finder-example p {
+  margin: 0 0 4px;
+}
+
+.level-finder-answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.answer-button {
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 3px solid;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.answer-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.answer-yes {
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.answer-no {
+  border-color: #94a3b8;
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.answer-button:hover {
+  filter: brightness(0.96);
+}
+
+.level-finder-result {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.level-finder-note {
+  margin-top: 14px;
+}
+
+.help-link-line {
+  margin-top: 18px;
+  text-align: center;
+}
+
+/* Page d'aide */
+.help-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.help-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid #bfdbfe;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #102a56;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.help-chip:hover {
+  border-color: var(--primary);
+}
+
+.help-card {
+  scroll-margin-top: 90px;
+}
+
+.help-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.help-points {
+  margin: 0 0 12px;
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.help-sample-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+  pointer-events: none;
+}
+
+.help-samples {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.help-samples .exercise-feedback {
+  margin: 0;
+  animation: none;
+}
+
+.help-faq {
+  margin-bottom: 8px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.help-faq summary {
+  min-height: 48px;
+  padding: 12px 16px;
+  font-weight: 700;
+  color: #102a56;
+  cursor: pointer;
+}
+
+.help-faq p {
+  margin: 0;
+  padding: 0 16px 14px;
+}
+
+.help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 650px) {
+  .welcome-step {
+    padding: 14px;
+  }
+
+  .welcome-actions > *,
+  .help-actions > * {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* =========================
+   Confort de lecture (passage UX 7) : écoute, vitesse de la voix, taille du texte
+   ========================= */
+.speak-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #93c5fd;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.speak-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.speak-button.playing {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* Bouton d'écoute principal : icône + mot, en forme de pilule. */
+.speak-button.speak-with-text {
+  width: auto;
+  gap: 6px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #102a56;
+}
+
+.speak-button.speak-with-text.playing {
+  color: #ffffff;
+}
+
+.speak-text {
+  font-family: inherit;
+}
+
+.lesson-header h2 .speak-button {
+  margin-left: 6px;
+}
+
+.visual-card .speak-button.speak-with-text {
+  width: 100%;
+  max-width: 180px;
+}
+
+/* Outils de la leçon : vitesse de la voix et taille du texte, côte à côte (empilés sur téléphone). */
+.lesson-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lesson-tools .speech-mode {
+  margin-top: 0;
+}
+
+.tool-label {
+  padding: 0 6px 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #102a56;
+}
+
+.speech-mode {
+  border: 2px solid #bfdbfe;
+}
+
+.speech-mode button {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.speech-mode button:focus-visible,
+.text-size-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.text-size-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border: 2px solid #bfdbfe;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.text-size-button {
+  min-width: 48px;
+  min-height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: #102a56;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.text-size-bigger {
+  font-size: 22px;
+}
+
+.text-size-button:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: default;
+}
+
+.text-size-value {
+  min-width: 5.5em;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #102a56;
+}
+
+/* Texte tamoul plus aéré dans les leçons ; lignes pas trop longues sur grand écran. */
+.lesson-page .lesson-block p,
+.lesson-page .lesson-block li {
+  line-height: 1.85;
+}
+
+.lesson-page .lesson-block > p {
+  max-width: 72ch;
+}
+
+/* Taille choisie par l'élève : tout le contenu de la leçon grandit (la barre des étapes reste fixe). */
+.lesson-page[data-text-size='large'] .lesson-header,
+.lesson-page[data-text-size='large'] .lesson-step {
+  zoom: 1.15;
+}
+
+.lesson-page[data-text-size='xlarge'] .lesson-header,
+.lesson-page[data-text-size='xlarge'] .lesson-step {
+  zoom: 1.3;
+}
+
+@media (max-width: 650px) {
+  .lesson-page .lesson-block p,
+  .lesson-page .lesson-block li {
+    font-size: 17px;
+  }
+
+  .lesson-tools > * {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .speech-mode button {
+    flex: 1;
+    padding: 8px 10px;
+  }
+}
+
+/* =========================
+   Motivation (passage UX 8) : série de jours, objectif du jour, badges
+   ========================= */
+.motivation {
+  margin-bottom: 28px;
+}
+
+.motivation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.motivation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.streak-card {
+  border-color: #fdba74;
+  background: #fff7ed;
+}
+
+.streak-number {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #7c2d12;
+}
+
+.streak-number small {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.motivation-message {
+  margin: 0;
+  font-size: 16px;
+  color: #1e293b;
+}
+
+.week-dots {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.week-dot > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #fdba74;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.week-dot.active > span {
+  border-color: #c2410c;
+  background: #c2410c;
+}
+
+.week-dot.today > span {
+  box-shadow: 0 0 0 3px #fed7aa;
+}
+
+.week-dot small {
+  font-size: 13px;
+  font-weight: 700;
+  color: #7c2d12;
+}
+
+.goal-card {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+.goal-card.done {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.goal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #102a56;
+}
+
+.goal-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.goal-choice button {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid #93c5fd;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #102a56;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.goal-choice button.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.goal-choice button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.badges-title {
+  margin: 22px 0 10px;
+  font-size: 18px;
+  color: #102a56;
+}
+
+.badge-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.badge-icon {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.badge strong {
+  font-size: 15px;
+  color: #102a56;
+}
+
+.badge small {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.badge.earned {
+  border-color: #facc15;
+  background: #fefce8;
+}
+
+.badge.earned small {
+  color: #166534;
+  font-weight: 700;
+}
+
+.badge.locked {
+  background: #f8fafc;
+}
+
+.badge.locked small {
+  color: #475569;
+}
+
+@media (max-width: 650px) {
+  .badge-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .week-dot > span {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* =========================
+   Carnet d'erreurs et révision (📕 / 🔁)
+   ========================= */
+.review-page .section-heading {
+  margin-bottom: 18px;
+}
+
+.review-start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.review-card .typing-prompt {
+  font-size: 20px;
+}
+
+.review-due-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 18px;
+  border: 2px solid #bfdbfe;
+  border-radius: 16px;
+  background: #eff6ff;
+}
+
+.review-due-card.has-due {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.notebook-level {
+  margin-top: 22px;
+}
+
+.notebook-level h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #102a56;
+}
+
+.notebook-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notebook-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.notebook-main {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.notebook-main p {
+  margin: 0 0 4px;
+}
+
+.notebook-fr {
+  font-size: 18px;
+  color: #102a56;
+}
+
+.notebook-ta {
+  color: #1e293b;
+}
+
+.notebook-wrong {
+  color: #7c2d12;
+}
+
+.notebook-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.notebook-box {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #14532d;
+  font-weight: 800;
+}
+
+@media (max-width: 650px) {
+  .notebook-meta {
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .notebook-remove {
+    width: 100%;
+  }
+}
+
+/* =========================
+   Conjugueur (🔤 வினை அட்டவணை)
+   ========================= */
+.conjugation-search {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.verb-results,
+.verb-popular {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid #bfdbfe;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #102a56;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.verb-chip:hover {
+  border-color: var(--primary);
+}
+
+.verb-chip:focus-visible,
+.polarity-toggle button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.verb-chip span {
+  color: #334155;
+  font-size: 15px;
+}
+
+.verb-header h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 28px;
+  color: #102a56;
+}
+
+.verb-meaning {
+  margin: 6px 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.verb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.verb-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: #102a56;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.verb-badge.warn {
+  background: #ffedd5;
+  color: #7c2d12;
+}
+
+.polarity-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.polarity-toggle button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid #93c5fd;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #102a56;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.polarity-toggle button.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.tense-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.tense-card {
+  padding: 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.tense-card h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: #102a56;
+}
+
+.tense-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.tense-table th {
+  width: 30%;
+  padding: 6px 8px 6px 0;
+  color: #475569;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tense-table td {
+  padding: 6px 4px;
+  color: #102a56;
+  font-weight: 700;
+}
+
+.tense-table tr + tr {
+  border-top: 1px solid #f1f5f9;
+}
+
+.tense-speak {
+  width: 48px;
+  text-align: right;
+}
+
+@media (max-width: 650px) {
+  .tense-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tense-table th {
+    width: auto;
+  }
+}
+
+/* =========================
+   Test de positionnement (🎯 நிலைத் தேர்வு)
+   ========================= */
+.placement-rules {
+  margin: 0 0 16px;
+  padding-left: 0;
+  list-style: none;
+  line-height: 1.8;
+}
+
+.placement-sentence {
+  margin: 12px 0;
+  font-size: 22px;
+  color: #102a56;
+}
+
+.placement-text {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  background: #eff6ff;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.placement-ask {
+  font-size: 18px;
+  font-weight: 700;
+  color: #102a56;
+}
+
+.placement-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.placement-option {
+  min-height: 52px;
+  font-size: 18px;
+}
+
+.placement-option.right {
+  border-color: #15803d;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.placement-option.wrong {
+  border-color: #c2410c;
+  background: #ffedd5;
+  color: #7c2d12;
+}
+
+.placement-option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.placement-option.dont-know {
+  grid-column: 1 / -1;
+}
+
+.placement-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+}
+
+.placement-note {
+  max-width: 760px;
+  margin: 16px auto 0;
+  text-align: center;
+}
+
+/* =========================
+   Dictionnaire au toucher (fiche d'un mot)
+   ========================= */
+.speakable-word.selected {
+  background: #dbeafe;
+  border-radius: 6px;
+}
+
+.word-card {
+  display: block;
+  margin: 8px 0;
+  padding: 10px 14px;
+  border: 2px solid #93c5fd;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #102a56;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.word-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+}
+
+.word-card-close {
+  min-width: 40px;
+  min-height: 40px;
+  margin-left: auto;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #334155;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.word-card-close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.word-card-line {
+  display: block;
+  margin-top: 4px;
+}
+
+.word-card-kind {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e0e7ff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.word-card small {
+  color: #475569;
+}
+
+/* =========================
+   Histoires graduées (📚 சிறு கதைகள்)
+   ========================= */
+.stories-level h3 {
+  margin: 18px 0 10px;
+  color: #102a56;
+}
+
+.story-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #102a56;
+  text-decoration: none;
+}
+
+.story-card:hover {
+  border-color: var(--primary);
+}
+
+.story-card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.story-card strong {
+  font-size: 19px;
+}
+
+.story-card small {
+  color: #475569;
+}
+
+.story-emoji {
+  font-size: 40px;
+}
+
+.story-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding-left: 26px;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.story-line-fr {
+  display: inline;
+}
+
+.story-line-toggle {
+  min-height: 36px;
+  margin-left: 6px;
+  padding: 2px 12px;
+  border: 1px solid #93c5fd;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.story-line-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.story-line-ta {
+  display: block;
+  margin-top: 2px;
+  color: #334155;
+  font-size: 16px;
+}
+
+.story-question {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.story-question legend {
+  padding: 0 6px;
+  font-weight: 700;
+  color: #102a56;
+}
+
+.story-next {
+  display: inline-block;
+  margin-top: 16px;
+}
+
+/* =========================
+   Atelier d'écoute : dictée et shadowing (🎧)
+   ========================= */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.lab-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lab-listen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.dictation-input {
+  width: 100%;
+  min-height: 72px;
+  font-size: 19px;
+  resize: vertical;
+}
+
+.dictation-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 20px;
+}
+
+.dict-word {
+  padding: 2px 8px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+}
+
+.dict-word.ok {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.dict-word.accent {
+  background: #fef9c3;
+  color: #713f12;
+}
+
+.dict-word.wrong {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.dict-word.missing {
+  border: 2px dashed #94a3b8;
+  color: #475569;
+}
+
+.dict-word small {
+  font-size: 14px;
+}
+
+.shadowing-sentence {
+  margin: 10px 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #102a56;
+}
+
+.shadowing-step {
+  margin: 16px 0 6px;
+  font-size: 18px;
+}
+
+.story-practice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 14px 0;
+}
+
+/* =========================
+   Mode « je lis difficilement » (📖 எளிதாகப் படிக்க)
+   Texte plus grand et aéré, lignes courtes, paragraphe en cours mis en valeur.
+   ========================= */
+.easy-reading-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.easy-reading-toggle .secondary-button.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.main-content[data-easy-reading='on'] {
+  font-size: 1.08em;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  word-spacing: 0.16em;
+}
+
+.main-content[data-easy-reading='on'] p,
+.main-content[data-easy-reading='on'] li {
+  max-width: 68ch;
+  text-align: left;
+}
+
+.main-content[data-easy-reading='on'] .lesson-block p,
+.main-content[data-easy-reading='on'] .lesson-block li {
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+
+/* Le paragraphe touché ou survolé est surligné : l'œil ne perd pas la ligne. */
+.main-content[data-easy-reading='on'] .lesson-block p:hover,
+.main-content[data-easy-reading='on'] .lesson-block li:hover,
+.main-content[data-easy-reading='on'] .lesson-block p:focus-within,
+.main-content[data-easy-reading='on'] .lesson-block li:focus-within {
+  background: #fef9c3;
+}
+
+/* Les mots français à toucher sont soulignés, pour qu'on sache qu'ils ont une fiche. */
+.main-content[data-easy-reading='on'] .speakable-word {
+  text-decoration: underline dotted #93c5fd;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-content[data-easy-reading='on'] .lesson-block p,
+  .main-content[data-easy-reading='on'] .lesson-block li {
+    transition: none;
+  }
+}
+
+/* =========================
+   Signaler une erreur (⚠️ பிழையைத் தெரிவி)
+   ========================= */
+.report-error-row {
+  margin: 16px 0;
+  text-align: right;
+}
+
+.report-error {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.report-error h3 {
+  margin: 0;
+}
+
+.report-error-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.report-error-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.report-error-choice input {
+  width: 20px;
+  height: 20px;
+}
+
+.report-error textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+/* =========================
+   Plan d'étude et rapport de la semaine (tableau de bord)
+   ========================= */
+.study-plan h3,
+.weekly-report h3 {
+  margin-top: 0;
+}
+
+.plan-choice {
+  margin: 0 0 10px;
+  padding: 0;
+  border: none;
+}
+
+.plan-choice legend {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.study-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0;
+  padding-left: 24px;
+}
+
+.study-tasks li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.study-tasks a {
+  font-weight: 700;
+}
+
+.study-task-minutes {
+  color: #475569;
+  font-size: 14px;
+}
+
+.weekly-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weekly-rows li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+
+.weekly-rows strong {
+  font-size: 22px;
+  color: #102a56;
+}
+
+.weekly-rows small {
+  color: #475569;
+}
+
+.weekly-advice {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+/* =========================
+   Outils d'apprentissage (🧰 கற்றல் கருவிகள்) : cartes alignées, colorées, entièrement cliquables
+   ========================= */
+.learning-tools {
+  margin-top: 28px;
+}
+
+.learning-tools-title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: #102a56;
+}
+
+.learning-tools-intro {
+  margin: 0 0 14px;
+}
+
+.learning-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learning-tools-grid li {
+  display: flex;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-height: 210px;
+  padding: 18px;
+  border: 2px solid #e2e8f0;
+  border-top: 6px solid var(--tool-color, var(--primary));
+  border-radius: 18px;
+  background: #ffffff;
+  color: #102a56;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.tool-card:hover {
+  border-color: var(--tool-color, var(--primary));
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  transform: translateY(-2px);
+}
+
+.tool-card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.tool-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tool-color, #1d4ed8) 12%, #ffffff);
+  font-size: 30px;
+}
+
+.tool-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tool-card-title {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.tool-card-fr {
+  color: var(--tool-color, var(--primary));
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tool-card-desc {
+  margin-top: 4px;
+  color: #334155;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tool-card-action {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--tool-color, var(--primary));
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+@media (max-width: 650px) {
+  .learning-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-card {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    align-items: start;
+  }
+
+  .tool-card-action {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-card {
+    transition: none;
+  }
+
+  .tool-card:hover {
+    transform: none;
+  }
+}
+
+/* Un petit espace entre le bouton d'écoute et la phrase française (histoires, listes de phrases). */
+.speak-button + .speakable,
+.speak-button + .vocab-fr {
+  margin-left: 10px;
+}
+
+/* Bouton d'enregistrement de la voix : bleu, texte blanc lisible sur une ligne (la règle générale
+   .mic-button, plus bas dans l'ordre que .primary-button, lui donnait un fond blanc → texte invisible). */
+.recorder .mic-button {
+  width: auto;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 2px solid #155eef;
+  background: #155eef;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.recorder .mic-button:hover {
+  background: #1048c7;
+}
+
+.recorder .mic-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Pendant l'enregistrement : rouge, pour qu'on voie bien qu'on enregistre. */
+.recorder .mic-button.listening {
+  border-color: #b91c1c;
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+/* =========================
+   Page de relecture du contenu (/relecture, développement seulement)
+   ========================= */
+.proofread-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.proofread-count {
+  margin: 0;
+  font-size: 18px;
+}
+
+.proofread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0;
+  padding-left: 28px;
+}
+
+.proofread-item {
+  padding: 12px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.proofread-item.checked {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.proofread-where {
+  color: #475569;
+}
+
+.proofread-fr {
+  margin: 6px 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #102a56;
+}
+
+.proofread-ta {
+  margin: 4px 0;
+  font-size: 17px;
+}
+
+.proofread-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.proofread-options span {
+  padding: 2px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+}
+
+.proofread-options span.right {
+  border-color: #15803d;
+  color: #14532d;
+  font-weight: 700;
+}
+
+.proofread-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Parcours vie réelle : dialogue en bulles (l'élève à droite), jeu de rôle */
+.scene-cast {
+  margin-top: 10px;
+  color: #334155;
+}
+
+.scene-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.scene-line {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #f1f5f9;
+}
+
+.scene-line.learner {
+  align-self: flex-end;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+}
+
+.scene-speaker {
+  display: block;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.role-play-prompt p {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f1f5f9;
+  font-size: 19px;
+}
+
+.role-play-prompt .scene-speaker {
+  display: inline;
+}
+
+@media (max-width: 600px) {
+  .scene-line {
+    max-width: 100%;
+  }
+}
+
+/* Écoute « கேளுங்கள் » (discrimination) : espace sous le bouton, pulsation pendant l'écoute */
+.discrimination .listen-button {
+  margin-bottom: 6px;
+}
+
+.discrimination .quiz-options {
+  margin-top: 12px;
+}
+
+.listen-button.playing {
+  animation: listen-pulse 1s ease-in-out infinite;
+}
+
+@keyframes listen-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(21, 94, 239, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(21, 94, 239, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listen-button.playing {
+    animation: none;
+    outline: 3px solid #93c5fd;
+  }
+}
+
+/* Pratique : titre de l'exercice ouvert (on y descend après un choix sur téléphone) */
+.practice-panel {
+  scroll-margin-top: 90px;
+}
+
+.practice-panel:focus {
+  outline: none;
+}
+
+.practice-panel-title {
+  margin: 0 0 10px;
+  color: #102a56;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Choix de l'exercice sur téléphone : tuiles plus compactes (3 par ligne) pour que l'exercice
+   choisi apparaisse juste en dessous, sans devoir descendre. */
+@media (max-width: 650px) {
+  .exercise-picker {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .exercise-tile {
+    min-height: 0;
+    gap: 3px;
+    padding: 10px 4px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .exercise-tile-icon {
+    font-size: 26px;
+  }
+
+  .exercise-tile-hint {
+    font-size: 11px;
+  }
+}
+
+/* Carnet « என் சொற்கள் » : bouton d'ajout dans la fiche d'un mot, liste et suppression */
+.word-card-save {
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 6px 14px;
+  border: 2px solid #0369a1;
+  border-radius: 999px;
+  background: #f0f9ff;
+  color: #0369a1;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.word-card-save.saved {
+  background: #0369a1;
+  color: #ffffff;
+}
+
+.word-card-save:focus-visible,
+.my-words-remove:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.my-words-count {
+  margin: 0 0 12px;
+  color: #102a56;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.my-words-list li {
+  align-items: center;
+}
+
+.my-words-remove {
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: auto;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  background: #fff5f5;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.my-words-empty ol {
+  padding-left: 22px;
+  line-height: 1.8;
+}
+
+/* Oral de l'examen blanc : conversation tour par tour avec l'examinateur */
+.exam-dialogue-lines .scene-line.current {
+  box-shadow: 0 0 0 3px #93c5fd;
+}
+
+.exam-dialogue-task {
+  display: block;
+  color: #102a56;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.exam-dialogue-example {
+  display: block;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.exam-dialogue-example small {
+  display: block;
+  color: #475569;
+}
+
+.exam-dialogue-ta {
+  margin-top: 4px;
+  color: #334155;
+  font-size: 15px;
+}
+
+.exam-dialogue-ta summary {
+  color: #1d4ed8;
+  cursor: pointer;
+}
+
+.exam-dialogue .button-row,
+.exam-dialogue > .cta-button,
+.exam-dialogue-end {
+  margin-top: 14px;
+}
+
+/* Examens blancs : choisir un examen de la série (1 à 5) */
+.exam-series {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+
+.exam-series-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid #155eef;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #155eef;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.exam-series-link.current {
+  background: #155eef;
+  color: #ffffff;
+}
+
+.exam-series-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Professeur IA : conversation vocale mains libres et correction de l'élève */
+.voice-panel {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  background: #f8fbff;
+}
+
+.voice-panel.listening {
+  border-color: #dc2626;
+  background: #fff5f5;
+}
+
+.voice-panel.speaking {
+  border-color: #155eef;
+}
+
+.voice-status {
+  margin: 0;
+  color: #102a56;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.voice-panel.listening .voice-status::before {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #dc2626;
+  content: '';
+  animation: listen-pulse 1s ease-in-out infinite;
+}
+
+.chat-fix {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #ecfdf3;
+  color: #14532d;
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-panel.listening .voice-status::before {
+    animation: none;
+  }
+}
+
+/* Professeur IA : un seul bouton et des sous-titres */
+.voice-stage {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  margin: 12px 0;
+  padding: 20px 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 20px;
+  background: #f8fbff;
+  text-align: center;
+}
+.voice-stage.listening { border-color: #dc2626; background: #fff5f5; }
+.voice-stage.speaking { border-color: #155eef; }
+.subtitle { width: 100%; max-width: 640px; }
+.subtitle-who {
+  margin: 0 0 4px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.subtitle-fr {
+  margin: 0;
+  color: #0f172a;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.subtitle-fr .speak-button { margin-left: 8px; vertical-align: middle; }
+.voice-stage.speaking .subtitle-fr { color: #155eef; }
+.subtitle-question { font-weight: 600; margin-top: 10px; }
+.subtitle-fr.typing { color: #94a3b8; }
+.subtitle-ta { margin: 8px 0 0; color: #475569; font-size: 16px; line-height: 1.6; }
+.subtitle.learner { padding-top: 12px; border-top: 1px dashed #cbd5e1; }
+.subtitle-me { margin: 0; color: #334155; font-size: 18px; font-style: italic; }
+.voice-big {
+  min-width: 220px;
+  min-height: 64px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(21, 94, 239, 0.3);
+}
+.voice-big:hover:not(:disabled) { background: var(--primary-dark); }
+.voice-big:disabled { opacity: 0.5; cursor: not-allowed; }
+.voice-big.stop { background: #dc2626; box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3); }
+.voice-big.interrupt { background: #fff; color: var(--primary); border: 2px solid var(--primary); box-shadow: none; }
+.voice-big.interrupt:hover:not(:disabled) { background: #eff6ff; }
+.tutor-more { margin: 12px 0; }
+.tutor-more > summary { cursor: pointer; color: #155eef; font-weight: 600; padding: 6px 0; }
+.voice-stage.listening .voice-status::before {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #dc2626;
+  content: "";
+}
+@media (max-width: 640px) {
+  .subtitle-fr { font-size: 21px; }
+  .voice-big { width: 100%; }
+}
+
+/* Professeur IA : langue du micro (français / tamoul) */
+.mic-lang { display: inline-flex; gap: 6px; padding: 4px; border-radius: 999px; background: #eef2ff; }
+.mic-lang button { border: none; border-radius: 999px; padding: 6px 14px; background: transparent; color: #334155; font-size: 15px; cursor: pointer; }
+.mic-lang button.active { background: var(--primary); color: #fff; font-weight: 700; }
+
+/* =========================
+   EXAMENS BLANCS : modes et écoute automatique
+========================= */
+.exam-choice {
+  border: 1px solid var(--border, #d0d5dd);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 14px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.exam-choice legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.exam-choice-option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.exam-choice-option.selected {
+  background: #eef4ff;
+  outline: 2px solid var(--primary, #1d4ed8);
+}
+
+/* Texte gris (traduction tamoule) sur le fond bleu clair d'une réponse choisie : contraste suffisant
+   (WCAG AA, petit texte), relevé par le test d'accessibilité sur /cours/B2/examen-blanc/1. */
+.exam-choice-option.selected .hint {
+  color: #475569;
+}
+
+.exam-mode-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: #eef4ff;
+  color: var(--primary-dark, #1e3a8a);
+}
+
+.exam-mode-badge.mode-training {
+  background: #ecfdf3;
+  color: #067647;
+}
+
+.exam-listening-phase {
+  font-weight: 700;
+  font-size: 1.1em;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f2f4f7;
+}
+
+.exam-listening-phase.phase-play {
+  background: #eef4ff;
+  color: var(--primary-dark, #1e3a8a);
+}
+
+.exam-listening-phase.phase-answer {
+  background: #fffaeb;
+}
+
+.exam-review summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* =========================
+   LEXIQUE (சொல் களஞ்சியம்)
+========================= */
+.lexique-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.lexique-tools label {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 220px;
+  font-weight: 600;
+}
+
+.lexique-tools input,
+.lexique-tools select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #d0d5dd);
+  font-size: 1rem;
+}
+
+.lexique-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.lexique-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--border, #e4e7ec);
+}
+
+.lexique-img {
+  font-size: 2.4rem;
+  line-height: 1;
+  width: 3rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.lexique-body p {
+  margin: 0 0 4px;
+}
+
+.lexique-fr strong {
+  font-size: 1.1rem;
+  color: var(--primary-dark, #1e3a8a);
+}
+
+.lexique-ta {
+  font-weight: 600;
+}
+
+.lexique-ex {
+  font-size: 0.92em;
+  border-left: 3px solid #c7d7fe;
+  padding-left: 8px;
+}
+/* Professeur : un seul bouton micro, qui montre l'étape de la conversation. */
+.voice-big.mic.listening { background: #16a34a; box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5); animation: mic-pulse 1.6s ease-out infinite; }
+.voice-big.mic.thinking,
+.voice-big.mic.speaking { background: #fff; color: var(--primary); border: 2px solid var(--primary); box-shadow: none; }
+@keyframes mic-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5); }
+  100% { box-shadow: 0 0 0 18px rgba(22, 163, 74, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-big.mic.listening { animation: none; }
+}
+
+/* Bêta publique (VITE_BETA_MODE=true) : bandeau discret « version test » en haut de chaque page. */
+.beta-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.4rem 1rem;
+  background: #eef4ff;
+  border-bottom: 1px solid #d6e3ff;
+  color: #1e3a8a;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.beta-banner .beta-banner-fr {
+  color: #475569;
+}
+
+.beta-banner a {
+  font-weight: 600;
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+
+/* Bêta publique : page qui demande un compte (message à la place d'une redirection). */
+.account-needed {
+  max-width: 640px;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.account-needed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Construire des phrases (pages Phrases et PhraseSeries). */
+.phrase-type { margin: 12px 0 4px; font-weight: 600; color: var(--primary, #1d4ed8); }
+.phrase-text { font-size: 1.25rem; line-height: 1.6; margin: 12px 0; }
+.phrase-blank { display: inline-block; min-width: 3.5em; padding: 0 6px; border-bottom: 2px solid var(--primary, #1d4ed8); text-align: center; font-weight: 700; }
+.phrase-options, .phrase-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.phrase-given { margin: 8px 0; }
+.phrase-given span { font-weight: 600; }
+.phrase-parts { margin: 8px 0; padding-left: 1.4em; font-size: 1.1rem; }
+.phrase-wrong { margin: 8px 0; color: #b45309; font-size: 1.1rem; text-decoration: line-through; text-decoration-thickness: 1px; }
+.phrase-fix { display: grid; gap: 6px; margin: 8px 0; }
+.phrase-fix textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: 1.1rem; border: 1.5px solid var(--border); border-radius: 12px; font-family: inherit; }
+.phrase-why, .phrase-rule { margin: 6px 0 0; }
+.phrase-progress .phrase-stats { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.phrase-series-list .phrase-series-number { display: inline-flex; align-items: center; justify-content: center; min-width: 2em; height: 2em; margin-right: 10px; border-radius: 999px; background: var(--secondary); font-weight: 700; }
+.phrase-series-list a { display: flex; align-items: center; }
+.phrase-focus-scores { list-style: none; padding: 0; display: grid; gap: 4px; }
+.phrase-done h2 { margin-top: 0; }
+
+/* Banque de vocabulaire (pages Vocabulary et VocabCategory). */
+.vocab-counts { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 8px 0 16px; }
+.vocab-counts li { padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; }
+.vocab-counts strong { font-size: 1.4rem; margin-right: 4px; }
+.vocab-categories { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 16px 0; }
+.vocab-category { display: flex; gap: 12px; align-items: center; padding: 14px; border: 1.5px solid var(--border); border-radius: 14px; background: #fff; color: inherit; text-decoration: none; height: 100%; box-sizing: border-box; }
+.vocab-category:hover, .vocab-category:focus-visible { border-color: var(--primary, #1d4ed8); }
+.vocab-category-icon { font-size: 2rem; }
+.vocab-card-body { min-width: 0; }
+.vocab-card-body p { margin: 2px 0; }
+.vocab-headword { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 1.15rem; }
+.vocab-ta { font-weight: 600; }
+.vocab-ipa { font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; }
+.vocab-example { margin-top: 6px !important; }
+.vocab-status { font-size: 0.8rem; padding: 2px 8px; border-radius: 999px; background: var(--secondary); }
+.vocab-status.mastered { background: #dcfce7; }
+.vocab-status.due { background: #fef3c7; }
+.vocab-prompt { font-size: 1.4rem; margin: 12px 0; }
+.vocab-image { font-size: 4rem; line-height: 1.2; }
+.vocab-sentence { font-size: 1.2rem; }
+.word-chip.right { background: #dcfce7; border-color: #16a34a; }
+.word-chip.wrong { background: #ffedd5; border-color: #ea580c; }
+.vocab-history, .vocab-missed { padding-left: 1.2em; }
+
+/* Atelier de phrases : réponses libres analysées par le professeur IA. */
+.phrase-base { font-size: 1.2rem; margin: 8px 0; padding: 8px 12px; border-left: 4px solid var(--primary, #1d4ed8); background: var(--secondary); border-radius: 8px; }
+.phrase-ai p { margin: 6px 0; }
+.phrase-ai-errors { padding-left: 1.2em; margin: 6px 0; display: grid; gap: 6px; }
+.phrase-wrong-words { text-decoration: line-through; color: #b45309; }
+.phrase-model { display: block; margin: 2px 0; }
+
+/* Compréhension : aides à la demande, traduction par paragraphe, bilan par type de question. */
+.skill-help details { margin: 6px 0; }
+.skill-help summary { cursor: pointer; font-weight: 600; }
+.skill-paragraph p { margin: 6px 0 2px; }
+.skill-paragraph .link-button { background: none; border: none; padding: 0; color: var(--primary, #1d4ed8); font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
+.skill-paragraph-ta { margin: 2px 0 8px; }
+.skill-kind-summary { list-style: none; padding: 0; display: grid; gap: 4px; }
+
+/* Compréhension de l'oral : débits, réplique en cours. */
+.listening-speeds { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.skill-transcript li.speaking { background: #dbeafe; border-radius: 8px; }
+
+/* Atelier d'expression écrite : correction. */
+.writing-original { white-space: pre-wrap; line-height: 1.7; }
+.writing-error { background: #ffedd5; border-bottom: 2px solid #ea580c; border-radius: 3px; padding: 0 2px; }
+.writing-corrected { white-space: pre-wrap; background: #f0fdf4; padding: 10px 12px; border-radius: 10px; }
+.writing-criteria, .writing-history { padding-left: 1.2em; }
+.writing-correction h4 { margin: 14px 0 6px; }
+
+/* Prononciation : mots reconnus / non reconnus, conseils. Simulations orales. */
+.pron-words { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.pron-words span { padding: 2px 8px; border-radius: 999px; }
+.pron-ok { background: #dcfce7; }
+.pron-missed { background: #ffedd5; border: 1px solid #ea580c; }
+.pron-tips { padding-left: 1.1em; margin: 4px 0; }
+.tutor-situations { margin: 12px 0; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 14px; background: #fff; }
+.tutor-situations summary { cursor: pointer; font-weight: 600; }
+.tutor-situations ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-top: 10px; }
+.tutor-situation { background: var(--secondary); padding: 8px 12px; border-radius: 10px; }
+.tutor-repeat { margin-top: 6px; }

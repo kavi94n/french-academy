@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { withTimeout } from './lib/fetch-timeout';
 
 // Seul projet autorisé : french-academy-test. Contrôle à l'exécution, en plus de vite.config.js :
 // un bundle construit avec une autre adresse refuse de se connecter.
@@ -19,6 +20,9 @@ export function assertAllowedClientConfig(url, key) {
 
 assertAllowedClientConfig(supabaseUrl, supabaseKey);
 
-const supabase = createClient(supabaseUrl, supabaseKey);
+const supabase = createClient(supabaseUrl, supabaseKey, {
+  // Chaque requête a un délai maximal (src/lib/fetch-timeout.js) : jamais d'attente infinie.
+  global: { fetch: withTimeout((...args) => fetch(...args)) }
+});
 
 export default supabase;

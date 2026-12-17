@@ -18,3 +18,6 @@ afterEach(() => {
 
 // jsdom does not implement scrolling (used by the tutor chat).
 if (typeof Element !== "undefined" && !Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
+
+// jsdom does not scroll the window either (exercise picker on phones): a silent no-op.
+if (typeof window !== 'undefined') window.scrollTo = () => {};

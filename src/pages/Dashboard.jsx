@@ -1,16 +1,26 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import AssessmentOverview from '../components/AssessmentOverview';
+import MotivationPanel from '../components/MotivationPanel';
+import ReviewDueCard from '../components/ReviewDueCard';
+import StudyPlan from '../components/StudyPlan';
+import WeeklyReport from '../components/WeeklyReport';
 import SubscriptionBanner from '../components/SubscriptionBanner';
 import { currentStage, stageProgress } from '../data/stages';
 import { levels } from '../data/levels';
 import { getLessonSummaries, getLessonSummary, totalLessonCount } from '../data/lesson-catalog';
-import { getOrderedLessons } from '../data/programme';
+import { useAssessments } from '../hooks/useAssessments';
 import { useAuth } from '../hooks/useAuth';
 import { useProgress } from '../hooks/useProgress';
+import { findNextLesson } from '../lib/next-lesson';
 import { progressKey } from '../lib/progress';
+import { getStudyPlan } from '../lib/study-plan';
 
 function Dashboard() {
   const { displayName, profile, updateProfile } = useAuth();
   const { progress, loading, error } = useProgress();
+  const assessments = useAssessments();
+  const [plan, setPlan] = useState(getStudyPlan); // plan d'étude (jours, minutes), gardé dans ce navigateur
 
   const rows = Object.values(progress);
   const completed = rows.length;
@@ -18,21 +28,7 @@ function Dashboard() {
   const totalPossible = rows.reduce((sum, row) => sum + row.total, 0);
   const accuracy = totalPossible ? Math.round((totalScore / totalPossible) * 100) : 0;
 
-  // First not-yet-completed lesson, starting from the learner's chosen level.
-  const startIndex = Math.max(
-    0,
-    levels.findIndex((item) => item.level === profile?.current_level)
-  );
-  let nextLesson = null;
-  for (const item of levels.slice(startIndex)) {
-    const lesson = getOrderedLessons(item.level).find(
-      (candidate) => !progress[progressKey(item.level, candidate.id)]
-    );
-    if (lesson) {
-      nextLesson = { level: item.level, lesson };
-      break;
-    }
-  }
+  const nextLesson = findNextLesson(progress, profile?.current_level);
 
   const recent = rows.slice(0, 5);
 
@@ -47,6 +43,33 @@ function Dashboard() {
       <SubscriptionBanner />
 
       {error && <p className="hint error" role="alert">முன்னேற்றத்தை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.</p>}
+
+      {nextLesson ? (
+        <div className="continue-card">
+          <div>
+            <span className="continue-label">▶ அடுத்த பாடம் · {nextLesson.level}</span>
+            <h3 lang="fr">{nextLesson.lesson.french}</h3>
+            <p>({nextLesson.lesson.title})</p>
+          </div>
+          <Link to={`/cours/${nextLesson.level}/${nextLesson.lesson.id}`} className="primary-button cta-button">
+            ▶ பாடத்தைத் தொடருங்கள்
+          </Link>
+        </div>
+      ) : (
+        !loading && (
+          <div className="continue-card">
+            <h3>🎉 Félicitations ! எல்லாப் பாடங்களையும் முடித்துவிட்டீர்கள்.</h3>
+          </div>
+        )
+      )}
+
+      <ReviewDueCard />
+
+      <StudyPlan plan={plan} onChange={setPlan} nextLesson={nextLesson} />
+
+      <MotivationPanel progress={progress} results={assessments.results} />
+
+      <WeeklyReport progress={progress} results={assessments.results} plan={plan} />
 
       <div className="stats-grid">
         <div className="stat-card">
@@ -79,27 +102,12 @@ function Dashboard() {
 
       <CurrentStage level={profile?.current_level ?? 'A1'} progress={progress} />
 
-      {nextLesson ? (
-        <div className="next-lesson">
-          <div>
-            <span className="lesson-number">அடுத்த பாடம் · {nextLesson.level}</span>
-            <h3>{nextLesson.lesson.title}</h3>
-            <p>{nextLesson.lesson.french}</p>
-          </div>
-          <Link
-            to={`/cours/${nextLesson.level}/${nextLesson.lesson.id}`}
-            className="primary-button"
-          >
-            தொடருங்கள் →
-          </Link>
-        </div>
-      ) : (
-        !loading && (
-          <div className="next-lesson">
-            <h3>🎉 Félicitations ! எல்லாப் பாடங்களையும் முடித்துவிட்டீர்கள்.</h3>
-          </div>
-        )
-      )}
+      <AssessmentOverview
+        results={assessments.results}
+        error={assessments.error}
+        loading={assessments.loading}
+        level={profile?.current_level ?? 'A1'}
+      />
 
       <h3 className="dashboard-subtitle">நிலை வாரியாக</h3>
       <div className="levels-grid">
@@ -132,7 +140,7 @@ function Dashboard() {
                 <li key={progressKey(row.level, row.lesson_id)}>
                   <Link to={`/cours/${row.level}/${row.lesson_id}`}>
                     <span className="level-badge small">{row.level}</span>
-                    {lesson ? lesson.title : `Leçon ${row.lesson_id}`}
+                    {lesson ? `${lesson.french} (${lesson.title})` : `Leçon ${row.lesson_id}`}
                   </Link>
                   <span>
                     {row.score}/{row.total} ·{' '}
@@ -149,6 +157,9 @@ function Dashboard() {
         <p>AI ஆசிரியருடன் பிரெஞ்சில் பேசிப் பயிற்சி செய்யுங்கள்.</p>
         <Link to="/tuteur" className="secondary-button">
           🎙️ AI ஆசிரியர்
+        </Link>{' '}
+        <Link to="/voix" className="secondary-button">
+          🔊 பிரெஞ்சுக் குரலைச் சோதியுங்கள்
         </Link>
       </div>
     </section>
@@ -177,7 +188,7 @@ function CurrentStage({ level, progress }) {
           <ul className="stage-lessons">
             {p.next.map((id) => {
               const lesson = getLessonSummary(level, id);
-              return <li key={id}><Link to={`/cours/${level}/${id}`}>{lesson?.cover} {lesson?.title}</Link></li>;
+              return <li key={id}><Link to={`/cours/${level}/${id}`}>{lesson?.cover} <span lang="fr">{lesson?.french}</span> ({lesson?.title})</Link></li>;
             })}
           </ul>
         </>

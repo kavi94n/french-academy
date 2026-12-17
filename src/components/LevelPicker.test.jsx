@@ -20,12 +20,13 @@ describe('LevelPicker', () => {
     expect(screen.getByText('53 பாடங்கள் · 0 முடிந்தது')).toBeInTheDocument();
   });
 
-  it('propose de commencer le niveau choisi', async () => {
+  it('un seul clic sur une carte ouvre le niveau (pas de bouton de validation)', async () => {
     const user = userEvent.setup();
     renderWithProviders(<LevelPicker progress={null} />, { path: '/', route: '/' });
+    const links = screen.getAllByRole('link');
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/cours/A1', '/cours/A2', '/cours/B1', '/cours/B2']);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
     await user.click(screen.getByText('56 பாடங்கள்'));
-    expect(screen.getByText('நீங்கள் தேர்ந்தெடுத்த நிலை: A1')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /A1 பாடநெறியைத் தொடங்குங்கள்/ }));
     expect(screen.getByText('autre page')).toBeInTheDocument(); // navigation vers /cours/A1
   });
 });

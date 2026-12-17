@@ -18,7 +18,7 @@ export const signedOut = {
   signOut: async () => {}
 };
 
-// Droits d'un élève en essai (premier mois gratuit) : tout est ouvert.
+// Droits d'un élève en essai (ici un essai long ouvert avant l'essai de 24 h) : tout est ouvert.
 export const trialEntitlements = {
   plan_id: 'premium',
   plan_name_ta: 'பிரீமியம்',
@@ -32,7 +32,7 @@ export const trialEntitlements = {
   tutor_used_today: 0
 };
 
-// Droits après la fin de l'essai, sans paiement : formule gratuite.
+// Droits après la fin de l'essai, sans paiement : formule gratuite vide (aucun niveau, pas de tuteur).
 export const freeEntitlements = {
   ...trialEntitlements,
   plan_id: 'free',
@@ -40,8 +40,14 @@ export const freeEntitlements = {
   status: 'trialing',
   is_trial: false,
   trial_ends_at: new Date(Date.now() - 86_400_000).toISOString(),
-  levels: ['A1'],
-  tutor_daily_limit: 3
+  levels: [],
+  tutor_daily_limit: 0
+};
+
+// Visiteur pendant la période de lancement gratuite : tous les niveaux ouverts, rien n'est enregistré.
+export const launchVisitor = {
+  ...signedOut,
+  launchOffer: { active: true, starts_at: '2026-11-01T00:00:00Z', ends_at: '2026-12-01T00:00:00Z' }
 };
 
 export function signedIn(overrides = {}) {

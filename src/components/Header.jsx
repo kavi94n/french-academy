@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { isBetaMode } from '../lib/beta';
 
 function Header() {
   const { user, displayName, signOut } = useAuth();
@@ -22,7 +23,7 @@ function Header() {
         <span className="logo-icon">F</span>
         <span>
           <strong>பிரெஞ்சு அகாடமி</strong>
-          <small>FRENCH ACADEMY</small>
+          <small>FRENCHMASTER</small>
         </span>
       </Link>
 
@@ -44,11 +45,7 @@ function Header() {
         <NavLink to="/cours">பாடநெறிகள்</NavLink>
         <NavLink to="/tuteur">AI ஆசிரியர்</NavLink>
         <NavLink to="/abonnement">சந்தா</NavLink>
-        {user ? (
-          <NavLink to="/tableau-de-bord">என் முன்னேற்றம்</NavLink>
-        ) : (
-          <Link to="/#fonctionnalites">சிறப்பம்சங்கள்</Link>
-        )}
+        {(user || isBetaMode()) && <NavLink to="/tableau-de-bord">என் முன்னேற்றம்</NavLink>}
       </nav>
 
       {user ? (

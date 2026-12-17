@@ -80,6 +80,7 @@ img {
 
 @media (max-width: 768px) {
   :root {
-    font-size: 15px;
+    /* 16 px minimum : l'écriture tamoule devient difficile à lire en dessous. */
+    font-size: 16px;
   }
 }

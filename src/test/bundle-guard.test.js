@@ -25,6 +25,16 @@ describe('découpage du contenu', () => {
     expect(offenders).toEqual([]);
   });
 
+  it('les rubriques du format complet sont chargées leçon par leçon, jamais avec le niveau', () => {
+    const loader = readFileSync(join(src, 'data', 'content-loader.js'), 'utf8');
+    expect(loader).toContain("import.meta.glob('./enrichments/*/*.js')");
+    expect(loader).not.toMatch(/enrichments\/\*\/\*\.js'\s*,\s*\{\s*eager/);
+    for (const level of ['a1', 'a2', 'b1', 'b2']) {
+      const chunk = readFileSync(join(src, 'data', 'levels', `${level}.js`), 'utf8');
+      expect(chunk).not.toMatch(/from\s+['"][./]*enrichments/);
+    }
+  });
+
   it('les niveaux sont chargés à la demande (imports dynamiques)', () => {
     const loader = readFileSync(join(src, 'data', 'content-loader.js'), 'utf8');
     for (const level of ['a1', 'a2', 'b1', 'b2']) {
