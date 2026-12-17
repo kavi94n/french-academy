@@ -12,6 +12,7 @@ import { corsHeaders, isAllowedOrigin, parseAllowedOrigins } from '../supabase/f
 import {
   checkoutParams, mapStripeStatus, parseSignatureHeader, subscriptionRowFromEvent, verifyStripeSignature
 } from '../supabase/functions/_shared/stripe.ts';
+import { buildClaireSsml, MAX_FR_CHARS, validateVoiceRequest } from '../supabase/functions/_shared/claire-voice.ts';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const USER = '11111111-1111-4111-8111-111111111111';
@@ -29,8 +30,30 @@ describe('CORS limité', () => {
     assert.equal(corsHeaders('https://evil.example', allowed)['Access-Control-Allow-Origin'], undefined);
     assert.equal(corsHeaders(null, allowed)['Access-Control-Allow-Origin'], undefined);
     assert.equal(corsHeaders('http://localhost:5173', allowed).Vary, 'Origin');
+    assert.equal(corsHeaders('http://localhost:5173', allowed)['Access-Control-Max-Age'], '7200', 'vérification préalable mise en cache');
     assert.equal(isAllowedOrigin('https://evil.example', allowed), false);
     assert.equal(isAllowedOrigin('https://french-academy.example', allowed), true);
+  });
+});
+
+describe('CORS : adresses de prévisualisation Cloudflare Pages du projet autorisé', () => {
+  const allowed = parseAllowedOrigins('https://french-academy-test.pages.dev,http://localhost:5173');
+  test('prévisualisation du même projet acceptée', () => {
+    assert.equal(isAllowedOrigin('https://9cd72cce.french-academy-test.pages.dev', allowed), true);
+    assert.equal(corsHeaders('https://ebb22533.french-academy-test.pages.dev', allowed)['Access-Control-Allow-Origin'], 'https://ebb22533.french-academy-test.pages.dev');
+  });
+  test('tout le reste refusé', () => {
+    for (const origin of [
+      'https://9cd72cce.autre-projet.pages.dev',
+      'http://9cd72cce.french-academy-test.pages.dev',
+      'https://a.b.french-academy-test.pages.dev',
+      'https://9cd72cce.french-academy-test.pages.dev.evil.example',
+      'https://evilfrench-academy-test.pages.dev',
+      'https://x.localhost:5173',
+    ]) {
+      assert.equal(isAllowedOrigin(origin, allowed), false, origin);
+      assert.equal(corsHeaders(origin, allowed)['Access-Control-Allow-Origin'], undefined, origin);
+    }
   });
 });
 
@@ -114,6 +137,8 @@ describe('événements Stripe -> abonnements', () => {
 describe('paramètres de Stripe Checkout', () => {
   test('abonnement lié à l’élève (metadata.user_id), retours vers /abonnement', () => {
     const params = checkoutParams({ priceId: 'price_premium', userId: USER, email: 'e@test.invalid', siteUrl: 'https://fa.example', customerId: null });
+    assert.equal(params.get('payment_method_types[0]'), 'card', 'carte (et Apple Pay / Google Pay) seulement');
+    assert.equal(params.get('payment_method_types[1]'), null);
     assert.equal(params.get('mode'), 'subscription');
     assert.equal(params.get('line_items[0][price]'), 'price_premium');
     assert.equal(params.get('subscription_data[metadata][user_id]'), USER);
@@ -136,12 +161,123 @@ describe('tuteur : module partagé et outil de comparaison (aucun appel)', () =>
     const source = read('supabase/functions/ai-tutor/index.ts');
     assert.match(source, /from "\.\.\/_shared\/tutor\.ts"/);
     assert.doesNotMatch(source, /function systemPrompt|function parseReply|function sanitizeHistory/);
-    const { parseReply, sanitizeHistory, systemPrompt } = await import('../supabase/functions/_shared/tutor.ts');
-    assert.match(systemPrompt('A2', 'Les pronoms'), /CEFR level is A2\. They are practising the topic: "Les pronoms"/);
-    assert.deepEqual(parseReply('FR: Bonjour !\nTA: வணக்கம்'), { french: 'Bonjour !', tamil: 'வணக்கம்' });
-    assert.deepEqual(parseReply('Bonjour'), { french: 'Bonjour', tamil: '' });
+    const { cleanReply, openingOf, parseReply, sanitizeHistory, systemPrompt } = await import('../supabase/functions/_shared/tutor.ts');
+    const reply = { french: 'Ah !', tamil: '', correction: 'Je travaillais en France.', question: 'Où ?' };
+    assert.equal(cleanReply(reply, 'je travaillais en france').correction, '', 'correction identique (sans accents ni ponctuation) supprimée');
+    assert.equal(cleanReply({ ...reply, correction: 'J’ai acheté du pain.' }, "j'ai acheté le pain").correction, 'J’ai acheté du pain.', 'vraie correction gardée');
+    assert.match(systemPrompt('A1', null), /no question in it/);
+    assert.deepEqual(cleanReply({ french: 'Enchantée, Kumar ! Tu as bien dit ton prénom. Tu habites où ?', tamil: '', correction: '', question: 'Tu habites où, Kumar ? Dis : « J’habite à … »' }, 'Je m’appelle Kumar.').french,
+      'Enchantée, Kumar ! Tu as bien dit ton prénom.', 'question jamais posée deux fois');
+    assert.equal(cleanReply({ french: 'Paris, c’est beau ! Moi, j’habite à Lyon.', tamil: '', correction: '', question: 'Tu es étudiante ?' }, 'x').french,
+      'Paris, c’est beau ! Moi, j’habite à Lyon.', 'phrase sans question gardée');
+    assert.equal(cleanReply({ french: 'Lyon est belle, n’est-ce pas ?', tamil: '', correction: '', question: 'Tu es médecin ?' }, 'x').french,
+      'Lyon est belle, n’est-ce pas ?', 'autre question gardée (pas un doublon)');
+    assert.match(systemPrompt('A1', null), /never French, never English/);
+    assert.match(systemPrompt('A2', 'Les pronoms'), /CEFR level is A2\. The lesson topic is: "Les pronoms"\. Stay on this topic\./);
+    const prompt = systemPrompt('A1', null);
+    assert.match(prompt, /written in Tamil, in Tamil script/);
+    assert.match(prompt, /ASK: <your one question, French only>$/, 'la question en français vient en dernier');
+    assert.match(prompt, /never a translation of your question/);
+    for (const situation of ['cannot build a sentence', 'One-word or very short answer', 'Long answer', 'in Tamil or English', 'does not understand', 'asks you to repeat', 'something harder', 'Several mistakes']) {
+      assert.ok(prompt.includes(situation), `situation prévue : ${situation}`);
+    }
+    assert.match(systemPrompt('A1', null, 'Comment tu t’appelles ?'), /You opened the conversation by saying: «Comment tu t’appelles \?»/);
+    assert.doesNotMatch(prompt, /You opened the conversation/);
+    assert.equal(openingOf([{ role: 'assistant', content: 'Bonjour ! Et toi, comment tu t’appelles ?' }, { role: 'user', content: 'Priya' }]), 'Bonjour ! Et toi, comment tu t’appelles ?');
+    assert.equal(openingOf([{ role: 'user', content: 'Salut' }]), null, 'pas d’accueil');
+    assert.equal(openingOf([{ role: 'assistant', content: 'x'.repeat(301) }, { role: 'user', content: 'y' }]), null, 'accueil trop long refusé');
+    assert.equal(openingOf([{ role: 'assistant', content: 'a «b» <c>' }]), 'a b c', 'guillemets et balises retirés');
+    assert.deepEqual(parseReply('FR: Bonjour !\nTA: வணக்கம்'), { french: 'Bonjour !', tamil: 'வணக்கம்', correction: '', question: '' });
+    assert.deepEqual(parseReply('FR: Tu as bien commencé. On dit : « Je suis allé au marché. »\nFIX: Je suis allé au marché.\nTA: «être» உடன் வரும்.\nASK: Qu’est-ce que tu as acheté ?'),
+      { french: 'Tu as bien commencé. On dit : « Je suis allé au marché. »', tamil: '«être» உடன் வரும்.', correction: 'Je suis allé au marché.', question: 'Qu’est-ce que tu as acheté ?' });
+    assert.deepEqual(parseReply('FR: Presque !\nTA: « du » வேண்டும்.\nSAY: « து » வேண்டும்.\nASK: Et toi ?'),
+      { french: 'Presque !', tamil: '« du » வேண்டும்.', correction: '', question: 'Et toi ?', tamilSpoken: '« து » வேண்டும்.' }, 'SAY : explication à lire, mots français en écriture tamoule');
+    assert.equal(parseReply('FR: A.\nTA: « du » வேண்டும்.\nSAY: « du » வேண்டும்.\nASK: B ?').tamilSpoken, undefined, 'SAY avec des lettres latines : ignoré (la voix lit TA)');
+    assert.match(systemPrompt('A1', null), /SAY:/);
+    assert.deepEqual(parseReply('ASK: Et toi ?'), { french: '', tamil: '', correction: '', question: 'Et toi ?' });
+    assert.deepEqual(parseReply('Bonjour'), { french: 'Bonjour', tamil: '', correction: '', question: '' });
+    const source2 = read('supabase/functions/ai-tutor/index.ts');
+    assert.match(source2, /timeout: 15_000/, 'délai serveur plus court que celui de la page (20 s)');
+    assert.match(source2, /systemPrompt\(level, topic, opening, scenario\)/);
+    assert.match(source2, /!reply\.french && !reply\.question/, 'jamais de réponse vide');
+    assert.match(source2, /cleanReply\(parseReply\(text\), messages\[messages\.length - 1\]\.content\)/);
     assert.equal(sanitizeHistory([{ role: 'assistant', content: 'x' }]), null);
     assert.deepEqual(sanitizeHistory([{ role: 'assistant', content: 'x' }, { role: 'user', content: 'y' }]), [{ role: 'user', content: 'y' }]);
+  });
+
+  test('streaming : réaction française envoyée dès que sa ligne est écrite, sans question', async () => {
+    const { earlyFrench, frenchAfter } = await import('../supabase/functions/_shared/tutor.ts');
+    assert.equal(earlyFrench('FR: Super, Kavi'), null, 'ligne FR pas finie');
+    assert.equal(earlyFrench('FR: Super, Kavi ! Tu as bien'), 'Super, Kavi !', 'première phrase finie : Claire commence sans attendre la ligne entière');
+    assert.equal(earlyFrench('FR: Super, Kavi !'), null, 'phrase peut-être pas finie (pas encore d’espace après)');
+    assert.equal(earlyFrench('FR: A. Tu viens ? B.\nASK: x'), 'A.', 'jamais de phrase après la question');
+    assert.equal(earlyFrench('FR: Super, Kavi ! Tu as bien parlé.\nASK:'), 'Super, Kavi ! Tu as bien parlé.');
+    assert.equal(earlyFrench('FR: Lyon est belle. Tu connais ?\nTA: x'), 'Lyon est belle.', 'question gardée pour la fin');
+    assert.equal(earlyFrench('FR: Tu connais Lyon ?\nASK: x'), null, 'rien à dire avant la question');
+    assert.equal(frenchAfter('Lyon est belle.', 'Lyon est belle. Tu connais ?'), 'Tu connais ?');
+    assert.equal(frenchAfter('Lyon est belle.', 'Lyon est belle.'), '');
+    assert.equal(frenchAfter('', 'Bonjour !'), 'Bonjour !');
+    assert.equal(frenchAfter('A.', 'B. A.'), '', 'jamais répété');
+    const source = read('supabase/functions/ai-tutor/index.ts');
+    assert.match(source, /body\.stream === true/);
+    assert.match(source, /text\/event-stream/);
+    assert.match(source, /rpc\("consume_tutor_message"\)[\s\S]*if \(body\.stream === true\)/, 'quota vérifié avant le streaming');
+    assert.match(source, /frenchAfter\(early, reply\.french\)/);
+  });
+
+  test('analyse d’une phrase libre et correction d’un texte : demandes bornées, réponses nettoyées', async () => {
+    const c = await import('../supabase/functions/_shared/checker.ts');
+    assert.deepEqual(c.validateCheck({ level: 'A1', task: 'Présentez-vous.', answer: ' Je  suis Kavi. ', models: ['Je m’appelle Kavi.'] }),
+      { level: 'A1', task: 'Présentez-vous.', given: [], models: ['Je m’appelle Kavi.'], answer: 'Je suis Kavi.' });
+    assert.equal(c.validateCheck({ task: 'x', answer: 'a'.repeat(c.MAX_ANSWER_CHARS + 1) }), null, 'réponse trop longue');
+    assert.equal(c.validateCheck({ answer: 'Bonjour' }), null, 'consigne obligatoire');
+    assert.equal(c.validateCheck({ task: 'x', answer: 'y', level: 'C2' }).level, 'A1');
+    assert.equal(c.validateWrite({ task: 'x', text: 'a'.repeat(c.MAX_TEXT_CHARS + 1) }), null, 'texte trop long');
+    assert.equal(c.validateWrite({ task: 'Décrivez votre famille.', text: 'Ma famille est grande.\nJ’ai deux frères.', minWords: 30 }).minWords, 30);
+    assert.deepEqual(c.extractJson('```json\n{"correct": true}\n```'), { correct: true });
+    assert.equal(c.extractJson('pas de json'), null);
+    const ok = c.cleanCheck({ correct: true, corrected: 'Je suis Kavi.', errors: [], example: 'Je suis Léa.' }, 'Je suis Kavi.');
+    assert.equal(ok.correct, true);
+    const accent = c.cleanCheck({ correct: true, errors: [{ type: 'orthographe', wrong: 'ecole', right: 'école', ta: 'அக்சென்ட் (accent) தேவை.' }] }, 'Je vais a l ecole');
+    assert.equal(accent.correct, true, 'un accent oublié ne rend pas la phrase fausse');
+    const wrong = c.cleanCheck({ correct: true, errors: [{ type: 'bizarre', wrong: 'à le', right: 'au', ta: 'à + le = au (contraction).' }] }, 'Je vais à le marché.');
+    assert.equal(wrong.correct, false, 'une erreur de grammaire signalée l’emporte');
+    assert.equal(wrong.errors[0].type, 'autre', 'type inconnu remplacé');
+    assert.equal(wrong.corrected, 'Je vais à le marché.', 'sans correction proposée : la phrase de l’élève');
+    assert.equal(c.cleanCheck({ errors: [] }, 'x'), null, 'réponse du modèle invalide');
+    const w = c.cleanWrite({ corrected: 'Bonjour.', errors: [{ type: 'accord', original: 'grand', correction: 'grande', ta: 'பெண்பால் (féminin).' }, { type: 'x', ta: 'sans original' }],
+      criteria: [{ id: 'grammaire', score: 9 }, { id: 'lexique', score: 3, ta: 'நன்று' }], improvements: [{ fr: 'Cordialement', ta: 'முறையான முடிவு' }] });
+    assert.equal(w.errors.length, 1, 'erreur sans citation du texte : ignorée');
+    assert.deepEqual(w.criteria.map((x) => x.id), ['consigne', 'coherence', 'lexique', 'grammaire', 'orthographe']);
+    assert.equal(w.criteria.find((x) => x.id === 'grammaire').score, 5, 'note bornée à 5');
+    assert.equal(w.score, 8, 'note indicative sur 25 = somme des critères');
+    assert.match(c.checkSystemPrompt('A2'), /Tamil script/);
+    assert.match(c.writeSystemPrompt('B1'), /exactly 5 criteria/);
+    const source = read('supabase/functions/ai-tutor/index.ts');
+    assert.match(source, /body\.mode === "check" \|\| body\.mode === "write"/);
+    assert.ok(source.indexOf('consume_tutor_message', source.indexOf('body.mode === "check"')) < source.indexOf('anthropic.beta.messages.create', source.indexOf('body.mode === "check"')), 'quota vérifié avant l’appel au modèle');
+  });
+
+  test('simulations orales : rôle choisi dans une liste fermée', async () => {
+    const { SCENARIOS, systemPrompt } = await import('../supabase/functions/_shared/tutor.ts');
+    assert.deepEqual(Object.keys(SCENARIOS).sort(), ['administration', 'aeroport', 'entretien', 'gare', 'medecin', 'prefecture', 'quotidien', 'restaurant', 'travail']);
+    assert.match(systemPrompt('A2', null, null, 'gare'), /ROLE PLAY: you play a ticket agent/);
+    assert.doesNotMatch(systemPrompt('A2', null, null, 'inconnu'), /ROLE PLAY/);
+    assert.doesNotMatch(systemPrompt('A2', null), /ROLE PLAY/);
+    assert.match(read('supabase/functions/ai-tutor/index.ts'), /Object\.hasOwn\(SCENARIOS, body\.scenario\)/);
+    const { SITUATIONS } = await import('../src/data/situations.js');
+    assert.deepEqual(SITUATIONS.map((x) => x.id).sort(), Object.keys(SCENARIOS).sort(), 'mêmes situations côté site et côté serveur');
+    for (const x of SITUATIONS) {
+      assert.match(x.ta, /[\u0B80-\u0BFF]/);
+      assert.match(x.opening, /[.?!]$/);
+    }
+  });
+
+  test('le site peut jouer la voix de Claire (MP3 en blob:) et le son de réveil (data:)', () => {
+    const csp = read('public/_headers').match(/Content-Security-Policy: (.*)/)[1];
+    const media = csp.split(';').map((d) => d.trim()).find((d) => d.startsWith('media-src'));
+    assert.deepEqual(media.split(/\s+/).slice(1).sort(), ["'self'", 'blob:', 'data:']);
+    assert.match(csp, /connect-src 'self' https:\/\/\*\.supabase\.co;/, 'rien d’autre n’est ouvert');
   });
 
   test('budget : pire cas = max_tokens atteint à chaque appel ; exécution refusée sans toutes les conditions', async () => {
@@ -149,17 +285,23 @@ describe('tuteur : module partagé et outil de comparaison (aucun appel)', () =>
     assert.ok(estimateTokens('வணக்கம்') > estimateTokens('bonjour'), 'le tamoul compte plus de jetons');
     assert.equal(worstCaseUsd('claude-opus-5-5', 1000), (1000 * 4 + 4096 * 20) / 1e6);
     const scenarios = JSON.parse(read('evals/tutor-scenarios.json')).scenarios;
-    assert.equal(scenarios.length, 20);
+    assert.equal(scenarios.length, 30);
+    const { selection } = await import('./tutor-eval.mjs');
+    const chosen = selection(['--models=haiku', '--only=P-'], scenarios);
+    assert.deepEqual(chosen.models, ['claude-haiku-5-5']);
+    assert.equal(chosen.scenarios.length, 10, 'les 10 situations de la mission');
+    assert.ok(chosen.scenarios.every((s) => s.opening && s.situation));
+    assert.ok(planBudget(chosen.scenarios, chosen.models).worstTotalUsd < 0.2, 'Haiku seul : quelques centimes au pire');
     assert.deepEqual([...new Set(scenarios.map((s) => s.level))], ['A1', 'A2', 'B1', 'B2']);
     const plan = planBudget(scenarios);
-    assert.ok(plan.worstTotalUsd < 3, `pire cas ${plan.worstTotalUsd}`);
-    const env = { ANTHROPIC_API_KEY: 'cle-fictive' };
+    assert.ok(plan.worstTotalUsd < 5, `pire cas ${plan.worstTotalUsd}`);
+    const env = { ANTHROPIC_API_KEY: 'sk-ant-cle-fictive' };
     assert.equal(executionRefusals({ args: [], env, plan }).length > 0, true, 'simulation par défaut');
-    assert.equal(executionRefusals({ args: ['--execute', '--max-usd=3'], env, plan }).some((r) => r.includes('authorized-by')), true);
+    assert.equal(executionRefusals({ args: ['--execute', '--max-usd=5'], env, plan }).some((r) => r.includes('authorized-by')), true);
     assert.equal(executionRefusals({ args: ['--execute', '--authorized-by=X Y', '--max-usd=0.5'], env, plan }).some((r) => r.includes('pire cas')), true);
     assert.equal(executionRefusals({ args: ['--execute', '--authorized-by=X Y', '--max-usd=50'], env, plan }).some((r) => r.includes('20 $')), true);
-    assert.equal(executionRefusals({ args: ['--execute', '--authorized-by=X Y', '--max-usd=3'], env: {}, plan }).some((r) => r.includes('ANTHROPIC_API_KEY')), true);
-    assert.deepEqual(executionRefusals({ args: ['--execute', '--authorized-by=X Y', '--max-usd=3'], env, plan }), []);
+    assert.equal(executionRefusals({ args: ['--execute', '--authorized-by=X Y', '--max-usd=5'], env: {}, plan }).some((r) => r.includes('ANTHROPIC_API_KEY')), true);
+    assert.deepEqual(executionRefusals({ args: ['--execute', '--authorized-by=X Y', '--max-usd=5'], env, plan }), []);
   });
 });
 
@@ -170,6 +312,47 @@ describe('scénarios de coût du tuteur (scripts/cost-scenarios.mjs, théoriques
     assert.equal(messageCost('claude-haiku-5-5', { input: 1500, output: 300 }), 0.0003);
     assert.equal(messageCost('claude-opus-5-5', { input: 1000, output: 0, cachedShare: 0.5 }), (500 * 4 + 500 * 0.2) / 1e6);
     assert.equal(messageCost('claude-haiku-5-5', { input: 1000, output: 0, cachedShare: 0.5 }), 1000 * 0.1 / 1e6);
+  });
+});
+
+describe('voix de Claire (Azure) : demande et SSML', () => {
+  test('demande validée : français obligatoire et court, balises et emojis retirés', () => {
+    assert.deepEqual(validateVoiceRequest({ fr: '  Bonjour <b>Arun</b> ! 👋 ', ta: 'வணக்கம்' }), { fr: 'Bonjour Arun !', ta: 'வணக்கம்' });
+    assert.deepEqual(validateVoiceRequest({ fr: 'Salut' }), { fr: 'Salut', ta: '' });
+    assert.equal(validateVoiceRequest({ fr: '' }), null);
+    assert.deepEqual(validateVoiceRequest({ ta: 'வணக்கம்' }), { fr: '', ta: 'வணக்கம்' }, 'note tamoule seule (préparée en parallèle)');
+    assert.equal(validateVoiceRequest({ fr: '', ta: '  ' }), null, 'aucun texte refusé');
+    assert.equal(validateVoiceRequest({ fr: 'a'.repeat(MAX_FR_CHARS + 1) }), null, 'texte trop long refusé');
+    assert.equal(validateVoiceRequest(null), null);
+  });
+
+  test('SSML : français (voix française, un peu ralenti) puis tamoul (voix tamoule), caractères échappés', () => {
+    const ssml = buildClaireSsml({ fr: 'Tom & Léa : « ok » <3', ta: 'நன்று' });
+    assert.match(ssml, /<voice name="fr-FR-DeniseNeural"><prosody rate="-8%">Tom &amp; Léa : « ok » &lt;3<\/prosody><\/voice>/);
+    assert.match(ssml, /<voice name="ta-IN-PallaviNeural"><break time="400ms"\/>நன்று<\/voice>/);
+    assert.ok(ssml.indexOf('fr-FR') < ssml.indexOf('ta-IN'), 'le français d’abord');
+    assert.doesNotMatch(buildClaireSsml({ fr: 'Bonjour', ta: '' }), /ta-IN/, 'sans note tamoule, pas de voix tamoule');
+    const mixed = buildClaireSsml({ fr: '', ta: 'நேற்று நடந்ததற்கு « j’ai acheté » என்று சொல்ல வேண்டும்.' });
+    assert.match(mixed, /<voice name="ta-IN-PallaviNeural">நேற்று நடந்ததற்கு « j’ai acheté » என்று சொல்ல வேண்டும்.<\/voice><\/speak>$/, 'explication tamoule : une seule voix, même pour les mots français cités');
+    assert.doesNotMatch(mixed, /Denise/, 'pas de changement de voix au milieu de l’explication');
+    assert.doesNotMatch(buildClaireSsml({ fr: '', ta: 'Pour une action passée, on utilise le passé composé.' }), /ta-IN/, 'explication écrite en français : jamais lue par la voix tamoule');
+    const one = buildClaireSsml({ fr: 'Super !', ta: '« j’ai acheté » என்று சொல்லுங்கள்.' }, { frVoice: 'fr-FR-VivienneMultilingualNeural', taVoice: 'fr-FR-VivienneMultilingualNeural' });
+    assert.equal((one.match(/<voice /g) ?? []).length, 1, 'une seule voix pour le français et le tamoul');
+    assert.match(one, /<lang xml:lang="fr-FR"><prosody rate="-8%">Super !<\/prosody><\/lang><break time="400ms"\/><lang xml:lang="fr-FR"><prosody rate="-8%">« j’ai acheté »<\/prosody><\/lang><lang xml:lang="ta-IN">என்று சொல்லுங்கள்.<\/lang>/);
+    assert.match(read('supabase/functions/claire-voice/index.ts'), /ONE_VOICE \|\| Deno\.env\.get\("CLAIRE_FR_VOICE"\)/, 'CLAIRE_VOICE prime sur les deux voix');
+    const tamilOnly = buildClaireSsml({ fr: '', ta: 'நன்று' });
+    assert.doesNotMatch(tamilOnly, /fr-FR-Denise/, 'note tamoule seule : pas de voix française');
+    assert.doesNotMatch(tamilOnly, /break/, 'note tamoule seule : pas de pause au début');
+  });
+
+  test('fonction claire-voice : élève connecté, formule avec professeur, clé Azure côté serveur seulement', () => {
+    const source = read('supabase/functions/claire-voice/index.ts');
+    assert.ok(source.includes('supabase.auth.getUser()'));
+    assert.ok(source.includes('rpc("my_entitlements")') && source.includes('tutor_daily_limit > 0'));
+    assert.ok(source.includes('Deno.env.get("AZURE_SPEECH_KEY")'));
+    assert.ok(source.includes('return json({ error: "voice_disabled" }, 503)'), 'sans clé : désactivée');
+    assert.ok(source.includes('validateVoiceRequest(body)'));
+    assert.doesNotMatch(source, /console\.log\([^)]*request\.(fr|ta)\b(?!\.length)/, 'aucun texte d’élève dans les journaux');
   });
 });
 
@@ -205,10 +388,10 @@ describe('vérifications statiques des fonctions Edge', () => {
     assert.doesNotMatch(source, /TUTOR_DAILY_LIMIT|increment_tutor_usage/);
   });
 
-  test('tuteur : Opus 5.5 par défaut, seul Haiku 5.5 en option, repli serveur seulement pour Opus', () => {
+  test('tuteur : Haiku 5.5 par défaut (décision du 1er décembre), Opus 5.5 en option, repli serveur seulement pour Opus', () => {
     const source = read('supabase/functions/ai-tutor/index.ts');
     assert.ok(source.includes('const ALLOWED_MODELS = ["claude-opus-5-5", "claude-haiku-5-5"];'));
-    assert.ok(source.includes(': "claude-opus-5-5";'), 'Opus 5.5 par défaut');
+    assert.ok(source.includes(': "claude-haiku-5-5";'), 'Haiku 5.5 par défaut');
     assert.match(source, /MODEL === "claude-opus-5-5"\s+\? \{ betas: \["server-side-fallback-2026-07-01"\], fallbacks: "default"/);
     assert.ok(source.includes('model: MODEL,'));
     assert.doesNotMatch(source, /model: "claude-/, 'aucun modèle codé en dur dans la requête');

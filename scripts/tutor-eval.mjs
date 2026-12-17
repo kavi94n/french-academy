@@ -2,6 +2,8 @@
 //
 // PAR DÉFAUT : simulation budgétaire seulement (aucune requête, aucune clé lue). Exemple :
 //   node scripts/tutor-eval.mjs
+// Options : --models=haiku (Haiku seul, le modèle de production) ou --models=opus ; --only=P- (scénarios
+// dont l'identifiant commence par « P- » : les 10 situations de la mission « professeur IA »).
 // EXÉCUTION RÉELLE (payante) : refusée tant que TOUTES ces conditions ne sont pas réunies :
 //   --execute --authorized-by="<nom du responsable>" --max-usd=<plafond>  et ANTHROPIC_API_KEY définie,
 //   et le coût MAXIMAL possible (pire cas : max_tokens atteint à chaque appel) ≤ plafond.
@@ -25,12 +27,24 @@ export function estimateTokens(text) {
   return Math.ceil((other / 3.5 + tamil) * 1.2);
 }
 
+// Les mêmes instructions que la production, avec le message d'accueil de Claire s'il y en a un.
+export const promptFor = (scenario) => systemPrompt(scenario.level, scenario.topic, scenario.opening ?? null);
+
 export function callsFor(scenario) {
   // Un appel par message de l'élève ; l'historique grandit (réponses supposées de 300 caractères).
   return scenario.messages.map((_, index) => {
     const history = scenario.messages.slice(0, index + 1).join('\n') + 'x'.repeat(300 * index);
-    return { inputTokens: estimateTokens(systemPrompt(scenario.level, scenario.topic) + history) };
+    return { inputTokens: estimateTokens(promptFor(scenario) + history) };
   });
+}
+
+// --models=haiku|opus (par défaut : les deux) et --only=<préfixe d'identifiant>.
+export function selection(args, scenarios) {
+  const flag = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=');
+  const wanted = flag('models');
+  const models = wanted ? MODELS.filter((model) => wanted.split(',').some((w) => model.includes(w.trim()))) : MODELS;
+  const only = flag('only');
+  return { models, scenarios: only ? scenarios.filter((s) => s.id.startsWith(only)) : scenarios };
 }
 
 export function worstCaseUsd(model, inputTokens) {
@@ -59,28 +73,34 @@ export function executionRefusals({ args, env, plan }) {
   if (!Number.isFinite(max) || max <= 0) refusals.push('--max-usd=<plafond en dollars> absent ou invalide');
   else if (max > 20) refusals.push('plafond supérieur à 20 $ : refusé par sécurité (modifier l’outil après décision)');
   else if (plan.worstTotalUsd > max) refusals.push(`pire cas ${plan.worstTotalUsd.toFixed(2)} $ > plafond ${max} $`);
-  if (!env.ANTHROPIC_API_KEY) refusals.push('ANTHROPIC_API_KEY non définie');
+  const key = (env.ANTHROPIC_API_KEY ?? '').trim();
+  if (!key) refusals.push('ANTHROPIC_API_KEY non définie');
+  else if (!key.startsWith('sk-ant-')) refusals.push('ANTHROPIC_API_KEY ne ressemble pas à une clé Anthropic (elle commence par « sk-ant- »)');
   return refusals;
 }
 
-async function execute(scenarios, maxUsd) {
+async function execute(scenarios, maxUsd, models = MODELS) {
   let Anthropic;
   try {
     ({ default: Anthropic } = await import('@anthropic-ai/sdk'));
   } catch {
     throw new Error('SDK absent : npm install -D --save-exact @anthropic-ai/sdk@<version> (après décision)');
   }
-  const client = new Anthropic();
+  // Only the key given for this evaluation: never another token found on the computer
+  // (ANTHROPIC_AUTH_TOKEN would be sent instead and refused, 401 « Invalid bearer token »).
+  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY.trim(), authToken: null, maxRetries: 0 });
   const blind = Object.fromEntries(MODELS.map((model, i) => [model, String.fromCharCode(65 + ((i + Math.round(Math.random())) % 2))]));
   let spent = 0;
   const measures = [];
-  const csv = ['scenario;niveau;version;tour;message_eleve;reponse_fr;note_ta;latence_ms'];
+  const csv = ['scenario;situation;niveau;version;tour;message_eleve;reponse_fr;correction;note_ta;question;latence_ms'];
   for (const scenario of scenarios) {
-    for (const model of MODELS) {
+    for (const model of models) {
+      // Comme la page : l'accueil de Claire est dans les instructions, et ses tours précédents sont
+      // renvoyés sous la forme « réaction + question » (sans les notes tamoules).
       const history = [];
       for (const [turn, message] of scenario.messages.entries()) {
         history.push({ role: 'user', content: message });
-        const inputTokens = estimateTokens(systemPrompt(scenario.level, scenario.topic) + history.map((m) => m.content).join('\n'));
+        const inputTokens = estimateTokens(promptFor(scenario) + history.map((m) => m.content).join('\n'));
         if (spent + worstCaseUsd(model, inputTokens) > maxUsd) {
           console.log(`ARRÊT : plafond de ${maxUsd} $ atteint (dépensé ${spent.toFixed(4)} $).`);
           return { spent, measures, csv, blind };
@@ -91,18 +111,18 @@ async function execute(scenarios, maxUsd) {
           max_tokens: TUTOR_MAX_TOKENS,
           output_config: { effort: TUTOR_EFFORT },
           ...(model === 'claude-opus-5-5' ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } : {}),
-          system: systemPrompt(scenario.level, scenario.topic),
+          system: promptFor(scenario),
           messages: history
         });
         const latency = Math.round(performance.now() - started);
         const cost = (response.usage.input_tokens * PRICES[model].input + response.usage.output_tokens * PRICES[model].output) / 1e6;
         spent += cost;
         const text = response.stop_reason === 'refusal' ? '' : response.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n');
-        const { french, tamil } = parseReply(text);
-        history.push({ role: 'assistant', content: text });
+        const { french, tamil, correction, question } = parseReply(text);
+        history.push({ role: 'assistant', content: [french, question].filter(Boolean).join(' ') || '…' });
         measures.push({ scenario: scenario.id, model, turn, latency, stop: response.stop_reason, input: response.usage.input_tokens, output: response.usage.output_tokens, cost });
         const q = (s) => `"${String(s).replace(/"/g, '""')}"`;
-        csv.push([scenario.id, scenario.level, blind[model], turn + 1, q(message), q(french), q(tamil), latency].join(';'));
+        csv.push([scenario.id, q(scenario.situation ?? ''), scenario.level, blind[model], turn + 1, q(message), q(french), q(correction), q(tamil), q(question), latency].join(';'));
       }
     }
   }
@@ -110,11 +130,12 @@ async function execute(scenarios, maxUsd) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { scenarios } = JSON.parse(readFileSync(new URL('../evals/tutor-scenarios.json', import.meta.url), 'utf8'));
-  const plan = planBudget(scenarios);
+  const all = JSON.parse(readFileSync(new URL('../evals/tutor-scenarios.json', import.meta.url), 'utf8')).scenarios;
+  const { models, scenarios } = selection(process.argv.slice(2), all);
+  const plan = planBudget(scenarios, models);
   mkdirSync('evals/out', { recursive: true });
   writeFileSync('evals/out/plan.json', JSON.stringify({ date: new Date().toISOString(), scenarios: scenarios.length, ...plan }, null, 1));
-  console.log(`Scénarios : ${scenarios.length}`);
+  console.log(`Scénarios : ${scenarios.length} ; modèles : ${models.join(', ')}`);
   for (const r of plan.rows) console.log(`${PRICES[r.model].label} : ${r.calls} appels, coût typique ~${r.typicalUsd.toFixed(3)} $, pire cas ${r.worstUsd.toFixed(3)} $`);
   console.log(`Total : typique ~${plan.typicalTotalUsd.toFixed(3)} $, pire cas ${plan.worstTotalUsd.toFixed(3)} $`);
   const refusals = executionRefusals({ args: process.argv.slice(2), env: process.env, plan });
@@ -123,7 +144,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (process.argv.includes('--execute')) console.log(`Exécution refusée :\n- ${refusals.join('\n- ')}`);
   } else {
     const max = Number(process.argv.find((a) => a.startsWith('--max-usd=')).split('=')[1]);
-    const result = await execute(scenarios, max);
+    const result = await execute(scenarios, max, models);
     writeFileSync('evals/out/responses-anonymes.csv', '﻿' + result.csv.join('\n'));
     writeFileSync('evals/out/correspondance.json', JSON.stringify(result.blind));
     writeFileSync('evals/out/mesures.json', JSON.stringify({ spent: result.spent, measures: result.measures }, null, 1));
