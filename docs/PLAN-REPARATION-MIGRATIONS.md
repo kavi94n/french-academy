@@ -1,6 +1,12 @@
 # Plan de réparation des migrations (projet TEST)
 
-Écrit le 17 décembre 2026. **Aucune étape de ce plan n'a été exécutée sur TEST.** Projet concerné : `french-academy-test` (`pheosjvetkelgtaprlyh`) uniquement.
+**Plan terminé.** Les étapes 0 à 5 ont été exécutées sur TEST, toutes avec le résultat attendu à la fin. Les 16 migrations sont alignées et le schéma est identique aux fichiers (243 éléments, 0 différence). Aucun retour en arrière n'a été nécessaire.
+
+À l'étape 5, les deux scripts de test ont d'abord été refusés (`beta_invite_required`) : l'inscription sur invitation est activée sur TEST. Ils invitent maintenant leurs adresses fictives dans la même transaction, annulée par le `ROLLBACK`. Le réglage n'a pas été changé.
+
+La sauvegarde `C:\sauvegardes-french-academy\avant-reparation` contient des données personnelles : à supprimer quand vous n'en avez plus besoin.
+
+Le reste du document est le plan d'origine, écrit le 17 décembre 2026. Projet concerné : `french-academy-test` (`pheosjvetkelgtaprlyh`) uniquement.
 
 ## 1. Ce que la comparaison montre
 
@@ -28,7 +34,7 @@ Deux remarques :
 
 ## 2. Ce qu'il ne faut pas faire
 
-- **Ne pas lancer `db push` avant la fin de l'étape 2.** Il sera probablement refusé, et la CLI peut proposer seulement `migration repair --status reverted`. Suivre ce conseil sans l'étape « applied » ferait rejouer les six fichiers.
+- **Ne pas lancer `db push` avant la fin de l'étape 2** (faite). Il sera probablement refusé, et la CLI peut proposer seulement `migration repair --status reverted`. Suivre ce conseil sans l'étape « applied » ferait rejouer les six fichiers.
 - Rejouer `phrase_series` échoue (erreur 23514) dès qu'un élève a fait une séance de vocabulaire.
 - Ne jamais utiliser `--include-all`.
 

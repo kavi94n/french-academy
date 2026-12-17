@@ -15,6 +15,12 @@ begin
   end if;
 end $$;
 
+-- Sur TEST, l'inscription sur invitation peut être activée : adresses fictives invitées ici, annulées par le ROLLBACK.
+insert into public.beta_invites (email, note) values
+  ('texte-a@test.invalid', 'vérification'),
+  ('texte-b@test.invalid', 'vérification')
+on conflict (email) do nothing;
+
 insert into auth.users (id, email, raw_user_meta_data) values
   ('c7c7c7c7-c7c7-4c7c-8c7c-c7c7c7c7c7c7', 'texte-a@test.invalid', '{"full_name": "Élève A"}'),
   ('d8d8d8d8-d8d8-4d8d-8d8d-d8d8d8d8d8d8', 'texte-b@test.invalid', '{"full_name": "Élève B"}');

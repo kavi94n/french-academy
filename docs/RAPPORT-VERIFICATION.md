@@ -10,9 +10,17 @@ Les sections suivantes décrivent l'état **au moment de la vérification**. Dep
 |---|---|
 | I7 — Git | Fait en local. Aucune copie hors de l'ordinateur. |
 | C1 — double abonnement | Corrigé dans le code (commit `4ee55cf`), avec M6 et le double clic de la section 6. **Pas déployé : TEST utilise encore l'ancien code.** |
-| I4 — tests de base | Fait : toutes les migrations sont testées, et un test échoue si l'une est oubliée. |
-| I2, I3 — migrations de TEST | Plan prêt, pas exécuté : `docs/PLAN-REPARATION-MIGRATIONS.md`. |
+| I4 — tests de base | **Réglé** : toutes les migrations sont testées, et un test échoue si l'une est oubliée. |
+| I2 — historique des migrations | **Réglé sur TEST** : 16 numéros alignés, schéma identique aux fichiers (`docs/PLAN-REPARATION-MIGRATIONS.md`). |
+| I3 — textes écrits | **Réglé sur TEST** : `writing_submissions` appliquée et testée. |
 | **C2 — suppression de compte** | **À faire, obligatoire avant tout vrai paiement** (voir ci-dessous). |
+
+### À faire plus tard : outils de test
+
+- **Cinq scripts de `supabase/verification/` échouent quand l'inscription sur invitation est activée**, comme sur TEST (essai en local). Ce ne sont pas des défauts du site :
+  - comptes fictifs refusés, il faut inviter leurs adresses dans la transaction : `tests-abonnements.sql`, `tests-fonctionnels-test.sql`, `tests-offre-lancement.sql`, `tests-suppression-compte.sql` ;
+  - le script exige que le réglage soit désactivé au départ : `tests-beta-invites.sql`.
+- **Nettoyage de TEST** : 4 comptes fictifs (`e2e-a-mx0ayv24`, `e2e-b-mx0ayv24`, `e2e-a-mxktch34`, `e2e-b-mxktch34`) et 2 invitations fictives (`e2e-a-mxku8qpc`, `e2e-b-mxku8qpc`), toutes en `@test.invalid`. Probablement des restes de tests navigateur du 28 novembre et du 12 décembre. Rien n'a été supprimé ; à faire avec l'accord du responsable.
 
 ### C2. Obligatoire avant tout vrai paiement : vérifier Stripe avant de supprimer un compte
 

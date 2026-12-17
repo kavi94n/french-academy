@@ -90,7 +90,7 @@ Run these from `french-academy/`:
 **Backend (`supabase/`)**
 - `migrations/` holds the schema, RLS policies, and triggers. `handle_new_user` copies signup metadata (`full_name`, `gender`, `date_of_birth`, `phone`) from `auth.users.raw_user_meta_data` into `profiles`. All tables use RLS that limits each user to their own rows. `tutor_usage` can only be written through the `increment_tutor_usage()` RPC, which is `security definer`.
 - **New Supabase projects grant nothing by default** (tables: only `Dxtm` to `anon`/`authenticated`; functions: no `EXECUTE`). Every new table or RPC needs explicit `grant`s in its migration, and `scripts/test-db.mjs` (which reproduces those defaults) must cover them; add each new migration to `LATER_NAMES` there (a test fails if one is missing).
-- `node scripts/compare-schema.mjs [--without=<version>]` compares the real TEST schema with the local migrations (read-only: one `SELECT`, through `scripts/query-test.mjs`). The TEST migration history has six shifted version numbers: until `docs/PLAN-REPARATION-MIGRATIONS.md` has been carried out, never run `db push`.
+- `node scripts/compare-schema.mjs [--without=<version>]` compares the real TEST schema with the local migrations (read-only: one `SELECT`, through `scripts/query-test.mjs`). The TEST migration history was repaired on 17 Dec 2026 (`docs/PLAN-REPARATION-MIGRATIONS.md`).
 - `supabase/verification/tests-*.sql` are single-transaction scripts ending in `ROLLBACK`, run on the TEST project with `npx supabase db query --linked -f <file>` and also locally by `test:db`.
 - `functions/ai-tutor/index.ts` is a Deno edge function that works like this:
   - It authenticates the caller's JWT and enforces the student's plan limit through `consume_tutor_message()`.

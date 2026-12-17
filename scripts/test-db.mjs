@@ -1689,3 +1689,30 @@ describe('réparation de l’historique de TEST (docs/PLAN-REPARATION-MIGRATIONS
     }
   });
 });
+
+// Réglage réel de TEST : sans invitation, la base refuse les comptes fictifs des scripts.
+describe('scripts de l’étape 5 avec l’inscription sur invitation activée (comme sur TEST)', () => {
+  for (const [file, message] of [
+    ['tests-textes-ecrits.sql', 'TOUS LES TESTS DES TEXTES ÉCRITS RÉUSSIS'],
+    ['tests-resultats-evaluations.sql', "TOUS LES TESTS DES RÉSULTATS D'ÉVALUATION RÉUSSIS"]
+  ]) {
+    test(`${file} : réussit et ne laisse rien après le ROLLBACK`, async () => {
+      const db = await freshDatabase();
+      try {
+        await db.exec("update public.app_settings set value = 'true'::jsonb where key = 'beta_invite_only'");
+        const results = await db.exec(readFileSync(new URL(`../supabase/verification/${file}`, import.meta.url), 'utf8'));
+        assert.ok(results.some((r) => r.rows?.[0]?.resultat === message));
+        const { rows } = await db.query(`
+          select (select count(*)::int from auth.users) as comptes,
+                 (select count(*)::int from public.beta_invites) as invitations,
+                 (select count(*)::int from public.assessment_results) as resultats,
+                 (select count(*)::int from public.writing_submissions) as textes,
+                 (select value from public.app_settings where key = 'beta_invite_only') as invitation_obligatoire`);
+        assert.deepEqual(rows, [{ comptes: 0, invitations: 0, resultats: 0, textes: 0, invitation_obligatoire: true }]);
+        await expectError(signup(db, A, {}), 'P0001'); // la règle est toujours active
+      } finally {
+        await db.close();
+      }
+    });
+  }
+});
