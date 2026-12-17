@@ -32,7 +32,7 @@ Les sections suivantes décrivent l'état **au moment de la vérification**. Dep
   1. la fonction Edge `delete-account` vérifie le mot de passe, ferme les pages de paiement, relit tous les abonnements de l'élève chez Stripe, et refuse la suppression si l'un d'eux peut encore être facturé ou si Stripe ne répond pas ;
   2. la migration `20261218000000_server_account_deletion.sql` retire aux élèves le droit d'appeler directement `delete_my_account()` (retour : `supabase/retour/server_account_deletion.sql`).
 
-**Ordre de déploiement** (chaque étape avec l'accord du responsable) :
+**Ordre de déploiement** (chaque étape avec l'accord du responsable ; commandes et essais dans `docs/PLAN-DEPLOIEMENT-TEST.md`) :
 
 | Étape | Action | Suppression du compte pendant cette étape |
 |---|---|---|
@@ -41,7 +41,7 @@ Les sections suivantes décrivent l'état **au moment de la vérification**. Dep
 | 3 | Publier le site, puis supprimer un compte de test | Nouveau système ; une ancienne page encore ouverte utilise l'ancien |
 | 4 | Migration : `npm run db:dry-run`, puis `npm run db:push:test` | Nouveau système seulement ; une ancienne page reçoit un refus, sans rien supprimer |
 
-- Les 24 h de l'étape 1 : les anciennes pages de paiement n'étaient pas liées à un client Stripe, donc `delete-account` ne peut pas les retrouver. Elles expirent en 24 h au plus.
+- Les 24 h de l'étape 1 (inutiles sur TEST avec une clé de test, obligatoires si de vrais paiements ont été ouverts avec l'ancien code) : les anciennes pages de paiement n'étaient pas liées à un client Stripe, donc `delete-account` ne peut pas les retrouver. Elles expirent en 24 h au plus.
 - Si l'étape 3 passe avant l'étape 2, la suppression échoue sans rien effacer. Si l'étape 4 passe avant l'étape 3, les élèves ne peuvent plus supprimer leur compte.
 - Retour en arrière, dans l'ordre inverse : droits d'abord, puis ancien site. À éviter dès que de vrais paiements existent.
 
