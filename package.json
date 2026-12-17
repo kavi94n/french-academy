@@ -6,11 +6,17 @@
   "scripts": {
     "dev": "vite --mode test",
     "dev:test": "vite --mode test",
-    "build": "vite build --mode test",
-    "build:test": "vite build --mode test",
+    "build": "vite build --mode test && node scripts/pack-audio.mjs dist",
+    "deploy:test": "npm run build && npx --yes wrangler@4 pages deploy dist --project-name french-academy-test --branch main --commit-dirty=true",
+    "build:test": "vite build --mode test && node scripts/pack-audio.mjs dist",
     "lint": "eslint .",
     "check:content": "node scripts/check-content.mjs",
     "build:index": "node scripts/build-lesson-index.mjs",
+    "build:glossary": "node scripts/build-glossary.mjs",
+    "build:lexique": "node scripts/build-lexique.mjs",
+    "audio:generate": "node scripts/generate-audio.mjs",
+    "audio:exams": "node scripts/exam-audio.mjs",
+    "video:make": "node scripts/video/make-video.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:all": "npm run test:guards && npm run lint && npm run check:content && npm test && npm run test:security && npm run test:functions && npm run test:db && npm run build",
@@ -26,11 +32,13 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",
+    "dotenv": "^18.0.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "1.18.0",
     "@axe-core/playwright": "4.10.2",
     "@electric-sql/pglite": "0.5.17",
     "@eslint/js": "^10.0.1",

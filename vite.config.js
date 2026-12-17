@@ -39,6 +39,12 @@ export default defineConfig(({ mode }) => {
       env: {
         VITE_SUPABASE_URL: 'http://supabase.invalid',
         VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_vitest',
+        // Les tests ne dépendent pas des réglages locaux (paiement et tuteur activés sur le site de test).
+        VITE_PAYMENTS_ENABLED: 'false',
+        VITE_TUTOR_ENABLED: 'false',
+        // Les tests du mode bêta l'activent eux-mêmes (vi.stubEnv) ; par défaut, comportement normal.
+        VITE_BETA_MODE: 'false',
+        VITE_FACEBOOK_URL: '',
       },
       restoreMocks: true,
     },

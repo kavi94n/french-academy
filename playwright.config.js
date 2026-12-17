@@ -17,6 +17,9 @@ export default defineConfig({
   testDir: './e2e',
   fullyParallel: false,
   workers: 1, // les fichiers partagent des comptes réels : exécution dans l'ordre (01-…, 99-…)
+  // Réseau réel vers Supabase TEST : un test qui échoue est relancé une fois. S'il passe alors, le rapport
+  // le marque « flaky » (instable) au lieu de « passed » : le problème reste visible, sans bloquer la suite.
+  retries: 1,
   timeout: 60_000,
   expect: { timeout: 10_000 },
   reporter: [['list'], ['json', { outputFile: 'e2e-results/results.json' }]],
@@ -57,6 +60,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 120_000,
-    env: { ...process.env }
+    // Tests réels de la connexion et des pages protégées : mode bêta désactivé (src/lib/beta.js).
+    env: { ...process.env, VITE_BETA_MODE: 'false' }
   }
 });
