@@ -48,6 +48,10 @@ describe('préparation du texte français', () => {
   it('découpage en phrases', async () => {
     const { speech } = await load();
     expect(speech.splitSentences('Bonjour ! Je m’appelle Priya. Et toi ?')).toEqual(['Bonjour !', 'Je m’appelle Priya.', 'Et toi ?']);
+    // Exemples séparés par « · » : une phrase (et une pause) par exemple, pas une seule traite.
+    expect(speech.splitSentences('vert → verte · noir → noire · blanc → blanche · violet → violette')).toEqual([
+      'vert , verte.', 'noir , noire.', 'blanc , blanche.', 'violet , violette'
+    ]);
   });
 
   it('groupes de mots : jamais de coupure après un mot lié (liaison, enchaînement, élision)', async () => {
@@ -62,6 +66,14 @@ describe('préparation du texte français', () => {
     expect(groups.some((g) => g.includes('Les enfants'))).toBe(true); // « les_enfants » jamais séparé
     expect(groups.some((g) => g.includes('leurs amis'))).toBe(true); // « leurs_amis » jamais séparé
     expect(groups.every((g) => g.split(' ').length <= 6)).toBe(true);
+  });
+
+  it('point d’interrogation ou d’exclamation détaché (typographie française) : jamais lu seul', async () => {
+    const { speech } = await load();
+    const groups = speech.splitGroups('Et toi, comment tu t’appelles ?');
+    expect(groups.at(-1)).toMatch(/t’appelles\?$/);
+    expect(groups.some((g) => /^[?!]$/.test(g.trim()))).toBe(false);
+    expect(speech.splitGroups('Bonjour !')).toEqual(['Bonjour!']);
   });
 });
 
@@ -88,16 +100,17 @@ describe('choix de la voix française', () => {
 describe('modes de lecture', () => {
   const TEXT = 'Bonjour, je m’appelle Priya. J’habite à Chennai avec ma famille.';
 
-  it('lent : groupes de souffle (ponctuation, propositions), pauses plus longues entre les phrases', async () => {
+  it('lent (par défaut) : petits groupes de 1 à 2 mots, silence entre les groupes, plus long entre les phrases', async () => {
     vi.useFakeTimers();
     const { log, speech } = await load();
-    const done = speech.speakSequence(speech.segmentsFor(TEXT, 'slow'), { rate: 0.8, pauseMs: 600 });
+    const done = speech.speakSequence(speech.segmentsFor(TEXT, 'slow'), { rate: 0.8, pauseMs: 550 });
     await vi.runAllTimersAsync();
-    expect(await done).toEqual({ completed: true, segments: 3 });
-    expect(log.map((l) => l.text)).toEqual(['Bonjour,', 'je m’appelle Priya.', 'J’habite à Chennai avec ma famille.']);
-    expect(speech.segmentsFor(TEXT, 'slow').map((s) => s.pauseAfter)).toEqual([550, 900, 900]);
+    expect(await done).toEqual({ completed: true, segments: 5 });
+    expect(log.map((l) => l.text)).toEqual(['Bonjour,', 'je m’appelle', 'Priya.', 'J’habite à Chennai', 'avec ma famille.']);
+    expect(speech.segmentsFor(TEXT, 'slow').map((s) => s.pauseAfter)).toEqual([550, 550, 1100, 550, 1100]);
     expect(speech.segmentsFor('Hier, nous sommes allés au marché et nous avons acheté des légumes.', 'slow').map((s) => s.text))
-      .toEqual(['Hier,', 'nous sommes allés au marché', 'et nous avons acheté des légumes.']);
+      .toEqual(['Hier,', 'nous sommes', 'allés au marché', 'et nous avons', 'acheté des légumes.']);
+    expect(speech.segmentsFor(TEXT, 'slow').map((s) => s.text).join(' ')).toBe(speech.prepareFrenchForSpeech(TEXT));
     expect(log.every((l) => l.rate === 0.8)).toBe(true);
   });
 
@@ -107,12 +120,10 @@ describe('modes de lecture', () => {
     expect(speech.segmentsFor(TEXT, 'normal')).toHaveLength(2);
   });
 
-  it('répétition : groupes de mots, pause plus longue', async () => {
+  it('deux vitesses seulement : lent et normal', async () => {
     const { speech } = await load();
-    const groups = speech.segmentsFor(TEXT, 'repeat').map((s) => s.text);
-    expect(groups.length).toBeGreaterThan(3);
-    expect(groups.join(' ')).toBe(speech.prepareFrenchForSpeech(TEXT));
-    expect(speech.SPEECH_MODES.repeat.pauseMs).toBeGreaterThan(speech.SPEECH_MODES.slow.pauseMs);
+    expect(Object.keys(speech.SPEECH_MODES)).toEqual(['slow', 'normal']);
+    expect(speech.SPEECH_MODES.slow.pauseMs).toBeGreaterThan(speech.SPEECH_MODES.normal.pauseMs);
   });
 
   it('les débits restent dans la plage naturelle des voix (0,8 à 1) : aucun étirement artificiel', async () => {
@@ -169,22 +180,26 @@ describe('stabilité', () => {
 });
 
 describe('préférence de mode', () => {
-  it('par défaut selon le niveau, puis le choix de l’élève est conservé', async () => {
+  it('lent par défaut à tous les niveaux, puis le choix de l’élève est conservé', async () => {
     const { speech } = await load();
     expect(speech.getSpeechMode('A1')).toBe('slow');
-    expect(speech.getSpeechMode('B2')).toBe('normal');
-    speech.setSpeechMode('repeat');
-    expect(speech.getSpeechMode('B2')).toBe('repeat');
-    expect(window.localStorage.getItem('fa-speech-mode')).toBe('repeat');
+    expect(speech.getSpeechMode('B2')).toBe('slow');
+    speech.setSpeechMode('normal');
+    expect(speech.getSpeechMode('A1')).toBe('normal');
+    expect(window.localStorage.getItem('fa-speech-mode')).toBe('normal');
     vi.resetModules();
     const again = await import('./speech');
-    expect(again.getSpeechMode('A1')).toBe('repeat');
+    expect(again.getSpeechMode('B1')).toBe('normal');
   });
 
-  it('niveau de la page : sert de défaut à tous les boutons', async () => {
-    const { speech } = await load();
-    speech.setSpeechContextLevel('B1');
-    expect(speech.getSpeechMode()).toBe('normal');
+  it('un ancien choix qui n’existe plus (« repeat ») est ignoré : retour au mode lent', async () => {
+    await load();
+    window.localStorage.setItem('fa-speech-mode', 'repeat');
+    vi.resetModules();
+    const again = await import('./speech');
+    expect(again.getSpeechMode('B1')).toBe('slow');
+    again.setSpeechMode('repeat');
+    expect(again.getSpeechMode('B1')).toBe('slow');
   });
 });
 
