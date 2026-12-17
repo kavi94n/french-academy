@@ -17,10 +17,12 @@
 // ou validée selon le test. Limites : voir le rapport (PostgreSQL 18 ici, 17 sur Supabase ;
 // pas de GoTrue ni de PostgREST réels).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { after, before, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
+import { restoreHistorySql } from './backup-test.mjs';
+import { assertReadOnly } from './query-test.mjs';
 import { openModules } from './vite-load.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -35,7 +37,13 @@ const GRANTS = process.env.TEST_GRANTS_FILE
   ? readFileSync(process.env.TEST_GRANTS_FILE, 'utf8')
   : migration('20261123000000_api_grants.sql');
 // Migrations suivantes, appliquées dans l'ordre après les droits (sauf withLater: false).
-const LATER_NAMES = ['20261124000000_delete_account.sql', '20261125000000_subscriptions.sql', '20261126000000_subscriptions_index.sql', '20261127000000_beta_invites.sql', '20261128000000_launch_offer.sql', '20261129000000_assessment_results.sql', '20261202000000_formules_lancement.sql', '20261203000000_minutes_ia.sql'];
+const LATER_NAMES = [
+  '20261124000000_delete_account.sql', '20261125000000_subscriptions.sql', '20261126000000_subscriptions_index.sql',
+  '20261127000000_beta_invites.sql', '20261128000000_launch_offer.sql', '20261129000000_assessment_results.sql',
+  '20261130000000_review_items.sql', '20261201000000_error_reports.sql', '20261202000000_formules_lancement.sql',
+  '20261203000000_minutes_ia.sql', '20261216000000_phrase_series.sql', '20261217000000_vocab_progress.sql',
+  '20261217010000_writing_submissions.sql'
+];
 const LATER = LATER_NAMES.map(migration);
 
 const A = '11111111-1111-4111-8111-111111111111';
@@ -134,6 +142,11 @@ describe('migrations exécutées dans PostgreSQL', () => {
     assert.match(version, /PostgreSQL/);
   });
 
+  test('toutes les migrations du dossier sont testées, dans l’ordre', () => {
+    assert.deepEqual(readdirSync(new URL('../supabase/migrations/', import.meta.url)).sort(),
+      ['20261119000000_init.sql', '20261122000000_hardening.sql', '20261123000000_api_grants.sql', ...LATER_NAMES]);
+  });
+
   test('tables créées, RLS active', async () => {
     const { rows } = await db.query(`
       select c.relname, c.relrowsecurity from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -142,11 +155,15 @@ describe('migrations exécutées dans PostgreSQL', () => {
       { relname: 'app_settings', relrowsecurity: true },
       { relname: 'assessment_results', relrowsecurity: true },
       { relname: 'beta_invites', relrowsecurity: true },
+      { relname: 'error_reports', relrowsecurity: true },
       { relname: 'lesson_progress', relrowsecurity: true },
       { relname: 'plans', relrowsecurity: true },
       { relname: 'profiles', relrowsecurity: true },
+      { relname: 'review_items', relrowsecurity: true },
       { relname: 'subscriptions', relrowsecurity: true },
-      { relname: 'tutor_usage', relrowsecurity: true }
+      { relname: 'tutor_usage', relrowsecurity: true },
+      { relname: 'vocab_progress', relrowsecurity: true },
+      { relname: 'writing_submissions', relrowsecurity: true }
     ]);
   });
 
@@ -156,12 +173,16 @@ describe('migrations exécutées dans PostgreSQL', () => {
       where schemaname = 'public' order by tablename, policyname`);
     assert.deepEqual(rows.map((r) => [r.tablename, r.policyname, r.cmd]), [
       ['assessment_results', 'assessment_results_select_own', 'SELECT'],
+      ['error_reports', 'error_reports_select_own', 'SELECT'],
       ['lesson_progress', 'progress_select_own', 'SELECT'],
       ['plans', 'plans_select_active', 'SELECT'],
       ['profiles', 'profiles_select_own', 'SELECT'],
       ['profiles', 'profiles_update_own', 'UPDATE'],
+      ['review_items', 'review_items_select_own', 'SELECT'],
       ['subscriptions', 'subscriptions_select_own', 'SELECT'],
-      ['tutor_usage', 'tutor_usage_select_own', 'SELECT']
+      ['tutor_usage', 'tutor_usage_select_own', 'SELECT'],
+      ['vocab_progress', 'vocab_progress_select_own', 'SELECT'],
+      ['writing_submissions', 'writing_submissions_select_own', 'SELECT']
     ]);
     const plans = rows.find((r) => r.policyname === 'plans_select_active');
     assert.equal(plans.roles, '{anon,authenticated}');
@@ -183,8 +204,13 @@ describe('migrations exécutées dans PostgreSQL', () => {
     const byName = Object.fromEntries(rows.map((r) => [r.proname, r]));
     assert.deepEqual(Object.keys(byName),
       ['assessment_skills_ok', 'consume_tutor_message', 'delete_my_account', 'effective_plan_id', 'enforce_beta_invite', 'handle_new_user',
-        'increment_tutor_usage', 'launch_offer', 'launch_offer_active', 'my_entitlements', 'save_assessment_result', 'save_lesson_result',
-        'setting_timestamp', 'start_trial', 'touch_updated_at']);
+        'increment_tutor_usage', 'launch_offer', 'launch_offer_active', 'my_entitlements', 'phrase_skills_ok', 'record_review_mistake',
+        'record_review_result', 'record_vocab_result', 'remove_review_item', 'save_assessment_result', 'save_lesson_result',
+        'save_writing_submission', 'setting_timestamp', 'start_trial', 'submit_error_report', 'touch_updated_at']);
+    for (const name of ['record_review_mistake', 'record_review_result', 'record_vocab_result', 'remove_review_item', 'save_writing_submission', 'submit_error_report']) {
+      assert.deepEqual([byName[name].anon, byName[name].authenticated, byName[name].prosecdef], [false, true, true], name);
+    }
+    assert.deepEqual([byName.phrase_skills_ok.anon, byName.phrase_skills_ok.authenticated, byName.phrase_skills_ok.prosecdef], [false, false, true], 'phrase_skills_ok');
     assert.deepEqual([byName.save_assessment_result.anon, byName.save_assessment_result.authenticated], [false, true], 'save_assessment_result');
     assert.deepEqual([byName.assessment_skills_ok.anon, byName.assessment_skills_ok.authenticated], [false, false], 'assessment_skills_ok');
     assert.equal(byName.save_assessment_result.prosecdef, true);
@@ -1355,6 +1381,309 @@ describe('script de vérification destiné à TEST (supabase/verification/tests-
     const db = await freshDatabase({ withLater: false });
     try {
       await assert.rejects(db.exec(SCRIPT), /assessment_results/);
+    } finally {
+      await db.close();
+    }
+  });
+});
+
+// =====================================================================================
+
+describe('save_assessment_result : version actuelle (phrase_series et vocab_session)', () => {
+  const saveResult = (q, kind, level, ref, score, total, skills = null) =>
+    q('select * from public.save_assessment_result($1, $2, $3, $4, $5, $6, null)', [kind, level, ref, score, total, skills && JSON.stringify(skills)]).then((r) => r.rows[0]);
+  let db;
+  before(async () => { db = await freshDatabase(); await signup(db, A, {}); });
+  after(async () => { await db.close(); });
+
+  test('la version testée est bien celle de la dernière migration', async () => {
+    const { rows } = await db.query("select prosrc from pg_proc where proname = 'save_assessment_result'");
+    assert.equal(rows.length, 1, 'une seule version');
+    assert.match(rows[0].prosrc, /vocab_session/);
+  });
+
+  test('séries de phrases et séances de vocabulaire : réussite à 70 %', async () => {
+    await as(db, student(A), async (q) => {
+      assert.equal((await saveResult(q, 'phrase_series', 'A1', 'phr-a1-01', 7, 10, { article: { score: 2, total: 3 } })).passed, true);
+      assert.equal((await saveResult(q, 'phrase_series', 'B2', 'phr-b2-10', 6, 10)).passed, false);
+      assert.equal((await saveResult(q, 'vocab_session', 'A1', 'voc-a1-famille', 14, 20)).passed, true);
+      assert.equal((await saveResult(q, 'vocab_session', 'A1', 'voc-a1-revision', 13, 20)).passed, false);
+    });
+  });
+
+  test('les anciens types gardent leurs règles', async () => {
+    const exam = (n) => Object.fromEntries(['co', 'ce', 'pe', 'po'].map((k) => [k, { score: n, total: 25 }]));
+    await as(db, student(A), async (q) => {
+      assert.equal((await saveResult(q, 'stage', 'A1', 'A1.1', 7, 10)).passed, true);
+      assert.equal((await saveResult(q, 'level_exam', 'A1', 'A1-blanc-1', 52, 100, exam(13))).passed, true);
+      assert.equal((await saveResult(q, 'level_exam', 'A1', 'A1-blanc-1', 60, 100, { ...exam(19), po: { score: 4, total: 25 } })).passed, false);
+      assert.equal((await saveResult(q, 'placement', 'A2', 'placement-1', 12, 20)).passed, null);
+    });
+  });
+
+  test('références, totaux et détails invalides refusés (22023), aucune ligne créée', async () => {
+    const eleven = Object.fromEntries(['article', 'preposition', 'connecteur', 'pronom', 'accord', 'conjugaison', 'temps', 'ordre',
+      'negation', 'question', 'adverbe'].map((k) => [k, { score: 1, total: 1 }]));
+    for (const args of [
+      ['phrase_series', 'A1', 'phr-c1-01', 5, 10], ['phrase_series', 'A1', 'A1.1', 5, 10], ['phrase_series', 'A1', 'phr-a1-01', 5, 21],
+      ['phrase_series', 'A1', 'phr-a1-01', 5, 10, { inconnu: { score: 1, total: 1 } }], ['phrase_series', 'A1', 'phr-a1-01', 5, 10, {}],
+      ['phrase_series', 'A1', 'phr-a1-01', 5, 10, { article: { score: 3, total: 2 } }], ['phrase_series', 'A1', 'phr-a1-01', 5, 10, eleven],
+      ['vocab_session', 'A1', 'voc-a1-Famille', 5, 10], ['vocab_session', 'A1', 'voc-a1-famille', 5, 51],
+      ['vocab_session', 'A1', 'voc-a1-famille', 5, 10, { article: { score: 1, total: 1 } }], ['quiz', 'A1', 'x', 1, 2]
+    ]) await expectError(as(db, student(A), (q) => saveResult(q, ...args)), '22023');
+    assert.equal((await db.query('select count(*)::int as n from public.assessment_results')).rows[0].n, 0);
+  });
+
+  test('limite de 100 par jour commune à tous les types', async () => {
+    let saved = 0;
+    await assert.rejects(as(db, student(A), async (q) => {
+      for (; saved < 100; saved += 1) {
+        await saveResult(q, saved % 2 ? 'vocab_session' : 'phrase_series', 'A1', saved % 2 ? 'voc-a1-famille' : 'phr-a1-01', 5, 10);
+      }
+      await saveResult(q, 'stage', 'A1', 'A1.1', 5, 10);
+    }), (error) => error.code === 'P0001' && /assessment_attempt_limit/.test(error.message));
+    assert.equal(saved, 100);
+  });
+});
+
+// Même protection pour les quatre tables : lecture de ses lignes, écriture par la fonction seulement.
+const STUDENT_TABLES = [
+  { table: 'review_items', call: "select public.record_review_mistake('A1-3:w1', 'word', 'A1', 'A1-3', 'le pain', 'ரொட்டி', 'la pain')" },
+  { table: 'error_reports', call: "select public.submit_error_report('/cours/a1/3', 'translation', 'Erreur ici', 'le pain')" },
+  { table: 'vocab_progress', call: "select * from public.record_vocab_result('a1:pain', true)" },
+  { table: 'writing_submissions', call: "select public.save_writing_submission('A1', 'ee-a1-1', 'Je m’appelle Priya.', '{\"ok\": true}', 18)" }
+];
+
+for (const { table, call } of STUDENT_TABLES) {
+  describe(`protection de ${table}`, () => {
+    let db;
+    before(async () => {
+      db = await freshDatabase();
+      for (const id of [A, B]) {
+        await signup(db, id, {});
+        await as(db, student(id), (q) => q(call), { commit: true });
+      }
+    });
+    after(async () => { await db.close(); });
+
+    test('chaque élève lit seulement ses lignes', async () => {
+      for (const id of [A, B]) {
+        const { rows } = await as(db, student(id), (q) => q(`select user_id from public.${table}`));
+        assert.deepEqual(rows, [{ user_id: id }]);
+      }
+    });
+
+    test('écriture directe refusée ; visiteur et appel sans identité refusés', async () => {
+      for (const sql of [`insert into public.${table} (user_id) values ('${A}')`, `update public.${table} set user_id = user_id`,
+        `delete from public.${table}`, `truncate public.${table}`]) {
+        await expectError(as(db, student(A), (q) => q(sql)), '42501');
+      }
+      await expectError(as(db, anon, (q) => q(`select * from public.${table}`)), '42501');
+      await expectError(as(db, anon, (q) => q(call)), '42501');
+      await expectError(as(db, { role: 'authenticated' }, (q) => q(call)), '28000');
+    });
+
+    test('droits exacts : SELECT pour authenticated, rien pour anon', async () => {
+      const { rows } = await db.query(`
+        select r.role, p.priv from (values ('anon'), ('authenticated')) r(role)
+        cross join (values ('SELECT'), ('INSERT'), ('UPDATE'), ('DELETE'), ('TRUNCATE'), ('REFERENCES'), ('TRIGGER'), ('MAINTAIN')) p(priv)
+        where has_table_privilege(r.role, 'public.${table}', p.priv)`);
+      assert.deepEqual(rows, [{ role: 'authenticated', priv: 'SELECT' }]);
+    });
+
+    test('suppression du compte : les lignes de A partent, celles de B restent', async () => {
+      await as(db, student(A), (q) => q('select public.delete_my_account()'), { commit: true });
+      assert.deepEqual((await db.query(`select user_id from public.${table}`)).rows, [{ user_id: B }]);
+    });
+  });
+}
+
+describe('règles et limites des migrations 20261130 à 20261217', () => {
+  let db;
+  before(async () => { db = await freshDatabase(); await signup(db, A, {}); await signup(db, B, {}); });
+  after(async () => { await db.close(); });
+  const limit = (name) => (error) => error.code === 'P0001' && error.message.includes(name);
+  // Remplit la table comme propriétaire puis joue l'appel de l'élève A, le tout annulé à la fin.
+  const atLimit = async (fill, call) => {
+    await db.exec('begin');
+    try {
+      await db.query(fill, [A]);
+      await db.exec('set local role authenticated');
+      await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: A, role: 'authenticated' })]);
+      return await db.query(call);
+    } finally {
+      await db.exec('rollback');
+    }
+  };
+
+  test('carnet : boîtes et dates décidées par le serveur, erreur → boîte 0 dans 10 minutes', async () => {
+    await as(db, student(A), async (q) => {
+      await q(STUDENT_TABLES[0].call);
+      const answer = (ok) => q(`select box, round(extract(epoch from due_at - now()) / 60)::int as minutes
+        from public.record_review_result('A1-3:w1', ${ok})`).then((r) => r.rows[0]);
+      for (const [box, days] of [[1, 1], [2, 3], [3, 7], [4, 14], [5, 30], [5, 30]]) {
+        assert.deepEqual(await answer(true), { box, minutes: days * 1440 });
+      }
+      assert.deepEqual(await answer(false), { box: 0, minutes: 10 });
+      assert.equal((await q("select public.remove_review_item('A1-3:w1') as ok")).rows[0].ok, true);
+      assert.equal((await q("select public.remove_review_item('A1-3:w1') as ok")).rows[0].ok, false);
+    });
+    await as(db, student(B), (q) => q(STUDENT_TABLES[0].call), { commit: true });
+    await assert.rejects(as(db, student(A), (q) => q("select * from public.record_review_result('A1-3:w1', true)")),
+      limit('review_item_not_found'), 'élément d’un autre élève');
+  });
+
+  test('carnet : 3 000 éléments au plus, mais un élément existant reste modifiable', async () => {
+    const fill = `insert into public.review_items (user_id, item_key, kind, level, source, fr)
+      select $1, 'k' || g, 'word', 'A1', 's', 'mot' from generate_series(1, 3000) g`;
+    await assert.rejects(atLimit(fill, STUDENT_TABLES[0].call), limit('review_item_limit'));
+    await atLimit(fill, "select public.record_review_mistake('k1', 'word', 'A1', 's', 'mot')");
+  });
+
+  test('signalements : 20 par 24 heures, les plus anciens ne comptent pas', async () => {
+    const fill = (age) => `insert into public.error_reports (user_id, page, category, comment, created_at)
+      select $1, '/', 'other', 'x', now() - interval '${age}' from generate_series(1, 20)`;
+    await assert.rejects(atLimit(fill('23 hours'), STUDENT_TABLES[1].call), limit('error_report_limit'));
+    await atLimit(fill('25 hours'), STUDENT_TABLES[1].call);
+  });
+
+  test('vocabulaire : 6 000 mots au plus, mais un mot existant reste modifiable', async () => {
+    const fill = "insert into public.vocab_progress (user_id, word_key, level) select $1, 'a1:m' || g, 'A1' from generate_series(1, 6000) g";
+    await assert.rejects(atLimit(fill, STUDENT_TABLES[2].call), limit('vocab_limit'));
+    assert.equal((await atLimit(fill, "select * from public.record_vocab_result('a1:m1', true)")).rows[0].box, 1);
+  });
+
+  test('textes écrits : 30 par jour et 1 000 en tout', async () => {
+    const fill = (n, age) => `insert into public.writing_submissions (user_id, level, unit_ref, body, created_at)
+      select $1, 'A1', 'ee-a1-1', 'x', now() - interval '${age}' from generate_series(1, ${n})`;
+    await assert.rejects(atLimit(fill(30, '1 hour'), STUDENT_TABLES[3].call), limit('writing_limit'));
+    await assert.rejects(atLimit(fill(1000, '9 days'), STUDENT_TABLES[3].call), limit('writing_limit'));
+    await atLimit(fill(999, '9 days'), STUDENT_TABLES[3].call);
+  });
+
+  test('entrées invalides refusées (22023)', async () => {
+    for (const call of [
+      "record_review_mistake('clé avec espace', 'word', 'A1', 's', 'mot')", "record_review_mistake('k', 'autre', 'A1', 's', 'mot')",
+      "record_review_mistake('k', 'word', 'C1', 's', 'mot')", "record_review_mistake('k', 'word', 'A1', 's', repeat('x', 301))",
+      "record_review_result('k', null)", 'remove_review_item(null)',
+      "submit_error_report('https://evil.example', 'other', 'x')", "submit_error_report('/', 'autre', 'x')",
+      "submit_error_report('/', 'other', '   ')", "submit_error_report('/', 'other', repeat('x', 1001))",
+      "record_vocab_result('c1:pain', true)", "record_vocab_result('a1:Pain', true)", "record_vocab_result('a1:pain', null)",
+      "save_writing_submission('A1', 'ee-a2-1', 'x')", "save_writing_submission('A1', 'ee-a1-1', ' ')",
+      "save_writing_submission('A1', 'ee-a1-1', repeat('x', 2501))", "save_writing_submission('A1', 'ee-a1-1', 'x', '[1]')",
+      "save_writing_submission('A1', 'ee-a1-1', 'x', null, 26)"
+    ]) await expectError(as(db, student(A), (q) => q(`select public.${call}`)), '22023');
+  });
+
+  test('formules après toutes les migrations : minutes réduites conservées', async () => {
+    const { rows } = await db.query("select id, tutor_daily_limit as d, tutor_weekly_minutes as w from public.plans where id in ('standard', 'premium') order by id");
+    assert.deepEqual(rows, [{ id: 'premium', d: 20, w: 140 }, { id: 'standard', d: 10, w: 70 }]);
+  });
+});
+
+describe('réparation de l’historique de TEST (docs/PLAN-REPARATION-MIGRATIONS.md), répétée en local', () => {
+  const WRITING = '20261217010000_writing_submissions.sql';
+  const sqlFile = (path) => readFileSync(new URL(`../supabase/${path}`, import.meta.url), 'utf8');
+  const versionOf = (name) => name.split('_')[0];
+  const titleOf = (name) => name.slice(15, -4);
+  // Numéros constatés sur TEST le 17/12/2026.
+  const RENAMED = {
+    20261130000000: '20261128232138', 20261201000000: '20261129092532', 20261202000000: '20261130215607',
+    20261203000000: '20261201202202', 20261216000000: '20261216220037', 20261217000000: '20261216222356'
+  };
+  const APPLIED = LATER_NAMES.filter((name) => name !== WRITING);
+
+  async function likeTest() {
+    const db = await freshDatabase({ withLater: false });
+    for (const name of APPLIED) await db.exec(migration(name));
+    await db.exec(`create schema supabase_migrations;
+      create table supabase_migrations.schema_migrations (version text primary key, statements text[], name text, created_by text, idempotency_key text unique, rollback text[]);`);
+    for (const name of APPLIED) {
+      await db.query('insert into supabase_migrations.schema_migrations (version, statements, name, created_by) values ($1, $2, $3, $4)',
+        [RENAMED[versionOf(name)] ?? versionOf(name), [migration(name), "select 'a''b', E'\\n', \"c\""], titleOf(name), 'x']);
+    }
+    await signup(db, A, {});
+    for (const { table, call } of STUDENT_TABLES) {
+      if (table !== 'writing_submissions') await as(db, student(A), (q) => q(call), { commit: true });
+    }
+    await as(db, student(A), (q) => q("select * from public.save_assessment_result('vocab_session', 'A1', 'voc-a1-famille', 8, 10)"), { commit: true });
+    return db;
+  }
+  const history = async (db) => (await db.query('select * from supabase_migrations.schema_migrations order by version')).rows;
+  const schema = async (db) => (await db.query(sqlFile('verification/empreinte-schema.sql'))).rows;
+  const data = async (db) => (await db.query(sqlFile('verification/sauvegarde-donnees.sql'))).rows[0].donnees;
+
+  test('les fichiers de sauvegarde et de comparaison sont en lecture seule', () => {
+    for (const name of ['empreinte-schema', 'sauvegarde-historique', 'sauvegarde-donnees']) assertReadOnly(sqlFile(`verification/${name}.sql`));
+    for (const sql of ['delete from t', 'select 1; drop table t', 'with x as (delete from t returning *) select * from x']) {
+      assert.throws(() => assertReadOnly(sql), /ARRÊT/);
+    }
+  });
+
+  test('réparation, writing_submissions, puis retours : aucune donnée modifiée, état de départ retrouvé', async () => {
+    const db = await likeTest();
+    const complete = await freshDatabase();
+    try {
+      const [historyBefore, schemaBefore, dataBefore] = [await history(db), await schema(db), await data(db)];
+      assert.equal(dataBefore.assessment_results.length, 1);
+      const restore = restoreHistorySql((await db.query(sqlFile('verification/sauvegarde-historique.sql'))).rows);
+
+      // Effet de « migration repair » : applied (numéros locaux), puis reverted (numéros de TEST).
+      for (const name of APPLIED.filter((n) => RENAMED[versionOf(n)])) {
+        await db.query('insert into supabase_migrations.schema_migrations (version, statements, name) values ($1, $2, $3)',
+          [versionOf(name), [migration(name)], titleOf(name)]);
+      }
+      await db.query('delete from supabase_migrations.schema_migrations where version = any($1)', [Object.values(RENAMED)]);
+      assert.deepEqual((await history(db)).map((r) => r.version), APPLIED.map(versionOf));
+      assert.deepEqual(await schema(db), schemaBefore);
+      assert.deepEqual(await data(db), dataBefore);
+
+      // Retour en arrière de l'historique, avec le fichier de sauvegarde.
+      await db.exec(restore);
+      assert.deepEqual(await history(db), historyBefore);
+
+      // Nouvelle migration, script de vérification, puis retour en arrière.
+      await db.exec(migration(WRITING));
+      assert.deepEqual(await schema(db), await schema(complete));
+      const results = await db.exec(sqlFile('verification/tests-textes-ecrits.sql'));
+      assert.ok(results.some((r) => r.rows?.[0]?.resultat === 'TOUS LES TESTS DES TEXTES ÉCRITS RÉUSSIS'));
+      assert.equal((await db.query('select count(*)::int as n from public.writing_submissions')).rows[0].n, 0, 'rien n’est conservé');
+      assert.deepEqual(await data(db), dataBefore);
+      await db.exec(sqlFile('retour/writing_submissions.sql'));
+      assert.deepEqual(await schema(db), schemaBefore);
+      assert.deepEqual(await data(db), dataBefore);
+    } finally {
+      await db.close();
+      await complete.close();
+    }
+  });
+
+  test('le retour de writing_submissions s’arrête si un texte d’élève existe', async () => {
+    const db = await freshDatabase();
+    try {
+      await signup(db, A, {});
+      await as(db, student(A), (q) => q(STUDENT_TABLES[3].call), { commit: true });
+      await assert.rejects(db.exec(sqlFile('retour/writing_submissions.sql')), /ARRÊT/);
+      await db.exec('rollback');
+      assert.equal((await db.query('select count(*)::int as n from public.writing_submissions')).rows[0].n, 1);
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('ne pas rejouer les anciens fichiers : phrase_series échoue dès qu’une séance de vocabulaire existe (23514)', async () => {
+    const db = await likeTest();
+    try {
+      await expectError(db.exec(migration('20261216000000_phrase_series.sql')), '23514');
+    } finally {
+      await db.close();
+    }
+  });
+
+  test('tests-textes-ecrits.sql échoue si la migration manque', async () => {
+    const db = await likeTest();
+    try {
+      await assert.rejects(db.exec(sqlFile('verification/tests-textes-ecrits.sql')), /writing_submissions/);
     } finally {
       await db.close();
     }

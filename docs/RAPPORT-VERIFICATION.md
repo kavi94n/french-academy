@@ -2,6 +2,30 @@
 
 Date : 17 décembre 2026. Vérification en lecture seule : aucun code modifié, aucun commit, aucun déploiement, aucun `db push`. Ce rapport est le seul fichier écrit dans le projet ; `npm run test:all` a aussi reconstruit `dist/`, qui est ignoré par Git.
 
+## Suivi des corrections (17 décembre 2026)
+
+Les sections suivantes décrivent l'état **au moment de la vérification**. Depuis :
+
+| Point | État |
+|---|---|
+| I7 — Git | Fait en local. Aucune copie hors de l'ordinateur. |
+| C1 — double abonnement | Corrigé dans le code (commit `4ee55cf`), avec M6 et le double clic de la section 6. **Pas déployé : TEST utilise encore l'ancien code.** |
+| I4 — tests de base | Fait : toutes les migrations sont testées, et un test échoue si l'une est oubliée. |
+| I2, I3 — migrations de TEST | Plan prêt, pas exécuté : `docs/PLAN-REPARATION-MIGRATIONS.md`. |
+| **C2 — suppression de compte** | **À faire, obligatoire avant tout vrai paiement** (voir ci-dessous). |
+
+### C2. Obligatoire avant tout vrai paiement : vérifier Stripe avant de supprimer un compte
+
+- **Problème** : `delete_my_account()` lit seulement la base, qui ne peut pas interroger Stripe. Un compte peut donc être supprimé alors que Stripe continue de facturer, dans deux cas :
+  1. l'élève paie, puis supprime son compte avant l'arrivée du webhook ;
+  2. l'abonnement est `unpaid`, `paused` ou `incomplete` : la base le note « expiré » et accepte la suppression.
+- **Déjà couvert** : deux abonnements connus, dont un seul est résilié. La suppression est refusée.
+- **Correction prévue** :
+  1. une fonction serveur vérifie tous les abonnements de l'élève chez Stripe, et refuse la suppression si l'un d'eux n'est pas terminé ou si Stripe ne répond pas ;
+  2. une migration retire aux élèves le droit d'appeler directement `delete_my_account()`.
+- **Ordre** : après la réparation des migrations, car elle ajoute une migration.
+- **Règle** : ne pas activer de clé Stripe réelle tant que C2 n'est pas corrigé, testé et déployé.
+
 ## 1. En bref
 
 - **Tests : tout passe.** `npm audit` ne trouve aucune vulnérabilité connue.
@@ -232,4 +256,4 @@ Non décrits dans `CLAUDE.md` : le carnet de révision, les signalements, les s�
 
 Avant toute ouverture au public, il faudra aussi compléter la page de confidentialité (I5). Elle demande vos informations et l'avis d'un juriste.
 
-Aucune de ces corrections n'est commencée. J'attends votre accord.
+L'avancement est noté au début du rapport (« Suivi des corrections »).

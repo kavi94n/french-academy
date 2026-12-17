@@ -31,7 +31,7 @@ Run these from `french-academy/`:
 - Never run a plain `vite build` for audits: it reads `.env.local` (production). Use `--mode test`.
 - `npm run lint`: ESLint (flat config: recommended rules, `react-hooks`, `react-refresh`). It only lints `*.js`/`*.jsx`, not the Deno function.
 - `npm run check:content`: validate the lesson data against the programme. Quality rules live in `scripts/content-rules.mjs`: no English words in lesson text (French and Tamil only), and for lessons in the full 18-section format (`data/enrichments/`) minimum counts per section, 4 exercises per difficulty, 3–4 options per choice exercise, ≥ 70 % Tamil letters in `details`, and a `draft` flag.
-- `npx supabase db push`: apply migrations to the linked project
+- **Applying migrations (mandatory rule):** only with `npm run db:dry-run`, then `npm run db:push:test`. NEVER with the Supabase MCP `apply_migration` tool (nor SQL run through another tool): it records the time of application instead of the file's version number, which shifts the migration history.
 - `npx supabase functions deploy ai-tutor`: deploy the tutor function
 
 `.env.local` needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`).
@@ -89,8 +89,9 @@ Run these from `french-academy/`:
 
 **Backend (`supabase/`)**
 - `migrations/` holds the schema, RLS policies, and triggers. `handle_new_user` copies signup metadata (`full_name`, `gender`, `date_of_birth`, `phone`) from `auth.users.raw_user_meta_data` into `profiles`. All tables use RLS that limits each user to their own rows. `tutor_usage` can only be written through the `increment_tutor_usage()` RPC, which is `security definer`.
-- **New Supabase projects grant nothing by default** (tables: only `Dxtm` to `anon`/`authenticated`; functions: no `EXECUTE`). Every new table or RPC needs explicit `grant`s in its migration, and `scripts/test-db.mjs` (which reproduces those defaults) must cover them; add each new migration to `LATER_NAMES` there.
-- `supabase/verification/*.sql` are single-transaction scripts ending in `ROLLBACK`, run on the TEST project with `npx supabase db query --linked -f <file>` and also locally by `test:db`.
+- **New Supabase projects grant nothing by default** (tables: only `Dxtm` to `anon`/`authenticated`; functions: no `EXECUTE`). Every new table or RPC needs explicit `grant`s in its migration, and `scripts/test-db.mjs` (which reproduces those defaults) must cover them; add each new migration to `LATER_NAMES` there (a test fails if one is missing).
+- `node scripts/compare-schema.mjs [--without=<version>]` compares the real TEST schema with the local migrations (read-only: one `SELECT`, through `scripts/query-test.mjs`). The TEST migration history has six shifted version numbers: until `docs/PLAN-REPARATION-MIGRATIONS.md` has been carried out, never run `db push`.
+- `supabase/verification/tests-*.sql` are single-transaction scripts ending in `ROLLBACK`, run on the TEST project with `npx supabase db query --linked -f <file>` and also locally by `test:db`.
 - `functions/ai-tutor/index.ts` is a Deno edge function that works like this:
   - It authenticates the caller's JWT and enforces the student's plan limit through `consume_tutor_message()`.
   - It calls Claude Haiku 5.5 by default (`claude-haiku-5-5`, owner's decision of 1 Dec 2026, to keep the AI cost below the subscription price; `TUTOR_MODEL=claude-opus-5-5` switches to Opus, the only model with server-side refusal fallbacks), `effort: low`.
