@@ -1,7 +1,8 @@
 import supabase from '../supabase';
 
-// Accès par défaut d'un visiteur, ou si les droits ne peuvent pas être lus : formule gratuite.
-// (Mêmes valeurs que la ligne « free » de public.plans, migration 20261125000000_subscriptions.sql.)
+// Accès par défaut d'un visiteur, ou après l'essai sans paiement : formule gratuite VIDE
+// (aucun niveau, pas de tuteur). Mêmes valeurs que la ligne « free » de public.plans,
+// migration 20261202000000_formules_lancement.sql : essai de 24 h, puis accès payant uniquement.
 export const FREE_ACCESS = Object.freeze({
   plan_id: 'free',
   status: 'expired',
@@ -9,8 +10,8 @@ export const FREE_ACCESS = Object.freeze({
   trial_ends_at: null,
   current_period_end: null,
   cancel_at_period_end: false,
-  levels: ['A1'],
-  tutor_daily_limit: 3,
+  levels: [],
+  tutor_daily_limit: 0,
   tutor_used_today: 0
 });
 
@@ -37,7 +38,7 @@ export async function fetchLaunchOffer() {
 export async function fetchPlans() {
   const { data, error } = await supabase
     .from('plans')
-    .select('id, name_ta, price_cents, currency, billing_interval, levels, tutor_daily_limit')
+    .select('id, name_ta, price_cents, currency, billing_interval, levels, tutor_daily_limit, tutor_weekly_minutes')
     .order('sort_order');
   return { plans: data ?? [], error };
 }
@@ -52,6 +53,20 @@ export function daysLeft(date, now = Date.now()) {
   if (!date) return 0;
   const ms = new Date(date).getTime() - now;
   return ms > 0 ? Math.ceil(ms / 86_400_000) : 0;
+}
+
+// Temps d'essai restant, en tamoul : en heures jusqu'à 48 h (essai de 24 h), sinon en jours
+// (essais plus longs ouverts avant le passage à l'essai de 24 h). Chaîne vide si l'essai est fini.
+export function trialTimeLeft(date, now = Date.now()) {
+  if (!date) return '';
+  const ms = new Date(date).getTime() - now;
+  if (ms <= 0) return '';
+  const hours = Math.ceil(ms / 3_600_000);
+  return hours <= 48 ? `${hours} மணிநேரம்` : `${daysLeft(date, now)} நாட்கள்`;
+}
+
+export function formatAmount(cents, currency = 'eur') {
+  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: currency.toUpperCase() }).format(cents / 100);
 }
 
 export function formatPrice(plan) {

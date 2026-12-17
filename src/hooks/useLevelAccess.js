@@ -1,3 +1,4 @@
+import { isBetaMode } from '../lib/beta';
 import { canAccessLevel } from '../lib/subscription';
 import { useAuth } from './useAuth';
 
@@ -7,6 +8,8 @@ import { useAuth } from './useAuth';
 // commerciale, la seule ressource coûteuse (le tuteur IA) est limitée côté serveur.
 export function useLevelAccess(level) {
   const { user, loading, entitlements, entitlementsLoading, launchOffer } = useAuth();
+  // Bêta publique : tous les niveaux ouverts à tous (le tuteur IA reste limité côté serveur).
+  if (isBetaMode()) return 'allowed';
   // Free launch period: every level is open (for signed-in students, the server grants premium too).
   if (launchOffer?.active) return 'allowed';
   if (loading || (user && entitlementsLoading)) return 'loading';

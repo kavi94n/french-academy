@@ -117,7 +117,7 @@ function DataExport({ user }) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'french-academy-mes-donnees.json';
+    link.download = 'frenchmaster-mes-donnees.json';
     link.click();
     URL.revokeObjectURL(url);
     setMessage('உங்கள் தரவு பதிவிறக்கம் செய்யப்பட்டது.');

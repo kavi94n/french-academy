@@ -127,6 +127,10 @@ export function checkoutParams(input: {
   params.set("success_url", `${input.siteUrl}/abonnement?paiement=ok`);
   params.set("cancel_url", `${input.siteUrl}/abonnement?paiement=annule`);
   params.set("allow_promotion_codes", "true");
+  // Moyens de paiement choisis par le propriétaire (12 déc. 2026) : carte bancaire seulement. Le type
+  // « card » affiche aussi Apple Pay et Google Pay quand l'appareil les propose. Sans ce réglage,
+  // Stripe proposait des moyens sans intérêt ici (Kakao Pay, Pix, Naver Pay…).
+  params.set("payment_method_types[0]", "card");
   if (input.customerId) params.set("customer", input.customerId);
   else if (input.email) params.set("customer_email", input.email);
   return params;
