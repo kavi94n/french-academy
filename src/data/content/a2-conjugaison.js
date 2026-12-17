@@ -9,7 +9,7 @@ export default [
     description: 'voir, savoir, connaître, dire, mettre, boire, écrire...',
     explanation: [
       'அடிக்கடி வரும் ஒழுங்கற்ற வினைகளை மனப்பாடம் செய்ய வேண்டும். பல வினைகளுக்கு nous/vous வடிவில் அடிப்பகுதி மாறும்: boire → nous buvons, ils boivent.',
-      'savoir vs connaître: savoir = ஒரு தகவல் / திறன் தெரிதல் (Je sais nager, Je sais où il habite); connaître = ஒரு நபர் / இடம் தெரிதல் (Je connais Paul, Je connais Paris).',
+      'savoir, connaître — வேறுபாடு: savoir = ஒரு தகவல் / திறன் தெரிதல் (Je sais nager, Je sais où il habite); connaître = ஒரு நபர் / இடம் தெரிதல் (Je connais Paul, Je connais Paris).',
       'ஒரே குழு வினைகள்: mettre → permettre, promettre; écrire → décrire; dire (vous dites!).'
     ],
     visuals: [
@@ -50,7 +50,7 @@ export default [
     explanation: [
       'சுமார் 16 இயக்க / நிலை மாற்ற வினைகள் "être" உடன்: aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, passer, devenir, revenir.',
       'நினைவில் வைக்க ஒரு "வீடு" படம்: ஒருவர் பிறக்கிறார் (naître), வீட்டுக்குள் நுழைகிறார் (entrer), மாடி ஏறுகிறார் (monter), விழுகிறார் (tomber), வெளியேறுகிறார் (sortir)...',
-      'participle எழுவாய்க்கு ஏற்ப மாறும்: "Elle est arrivée." "Nous sommes allés." எல்லாப் பிரதிபலிப்பு வினைகளும் être உடன்: "Je me suis levé(e)."'
+      'participe passé எழுவாய்க்கு (sujet) ஏற்ப மாறும்: "Elle est arrivée." "Nous sommes allés." எல்லாப் பிரதிபலிப்பு வினைகளும் être உடன்: "Je me suis levé(e)."'
     ],
     visuals: [
       {
@@ -78,7 +78,7 @@ export default [
     quiz: [
       { question: 'Nous ___ arrivés à midi.', options: ['avons', 'sommes', 'êtes'], answer: 1 },
       { question: 'Elle ___ tombée dans la rue.', options: ['a', 'est', 'était'], answer: 1 },
-      { question: 'mourir இன் participle —', options: ['mouru', 'mort', 'mouri'], answer: 1 }
+      { question: 'mourir இன் participe passé —', options: ['mouru', 'mort', 'mouri'], answer: 1 }
     ]
   },
   {
@@ -125,7 +125,7 @@ export default [
     cover: '🎬',
     title: 'Passé composé அல்லது Imparfait?',
     french: 'Passé composé et imparfait : première distinction',
-    description: 'நிகழ்வு vs பின்னணி.',
+    description: 'நிகழ்வு / பின்னணி.',
     explanation: [
       'Passé composé = ஒரு முடிந்த, குறிப்பிட்ட நிகழ்வு (என்ன நடந்தது?): "Hier, j’ai vu Paul."',
       'Imparfait = பின்னணி, விவரணை, பழக்கம் (எப்படி இருந்தது?): "Il pleuvait. J’étais fatigué."',
@@ -145,7 +145,9 @@ export default [
       { fr: 'Il faisait beau, alors nous sommes allés à la plage.', ta: 'வானிலை நன்றாக இருந்தது, அதனால் கடற்கரைக்குச் சென்றோம்.' },
       { fr: 'Je lisais quand tu as appelé.', ta: 'நீ அழைத்தபோது நான் படித்துக்கொண்டிருந்தேன்.' },
       { fr: 'Avant, je fumais. Un jour, j’ai arrêté.', ta: 'முன்பு புகைப்பேன். ஒரு நாள் நிறுத்தினேன்.' },
-      { fr: 'Elle était triste parce qu’elle avait perdu son chat.', ta: 'பூனையைத் தொலைத்ததால் அவள் சோகமாக இருந்தாள்.' }
+      { fr: 'Elle était triste parce qu’elle avait perdu son chat.', ta: 'பூனையைத் தொலைத்ததால் அவள் சோகமாக இருந்தாள்.' },
+      { fr: 'D’habitude, je prenais le bus, mais ce jour-là, j’ai pris un taxi.', ta: 'வழக்கமாகப் பேருந்தில் போவேன், ஆனால் அன்று டாக்ஸியில் போனேன்.' },
+      { fr: 'Il pleuvait quand nous sommes sortis.', ta: 'நாங்கள் வெளியே போனபோது மழை பெய்துகொண்டிருந்தது.' }
     ],
     quiz: [
       { question: 'Quand j’étais enfant, je ___ souvent au parc. (aller)', options: ['suis allé', 'allais'], answer: 1 },
@@ -167,7 +169,7 @@ export default [
     visuals: [
       {
         type: 'compare',
-        title: 'Futur proche vs Futur simple',
+        title: 'Futur proche அல்லது Futur simple?',
         columns: [
           { title: 'Futur proche', tone: 'blue', items: [{ emoji: '⏱️', fr: 'Je vais manger.', ta: 'சிறிது நேரத்தில்' }, { emoji: '🌧️', fr: 'Il va pleuvoir.', ta: 'உறுதியான அறிகுறி' }] },
           { title: 'Futur simple', tone: 'green', items: [{ emoji: '🔭', fr: 'Un jour, je visiterai Paris.', ta: 'தொலைவான எதிர்காலம்' }, { emoji: '🤞', fr: 'Je t’appellerai.', ta: 'வாக்குறுதி' }] }
@@ -190,21 +192,21 @@ export default [
   {
     id: 37,
     cover: '🛑',
-    title: 'கட்டளை — நேர்மறையும் எதிர்மறையும்',
+    title: 'கட்டளை — நேர்மறையும் எதிர்மறையும் (négation)',
     french: 'Impératif affirmatif et négatif',
-    description: 'Fais-le ! Ne le fais pas ! — சுட்டுப்பெயர்களுடன்.',
+    description: 'Fais-le ! Ne le fais pas ! — சுட்டுப்பெயர்களுடன் (pronom).',
     explanation: [
-      'நேர்மறைக் கட்டளையில் சுட்டுப்பெயர் வினைக்குப் பின் "-" உடன்: "Regarde-moi !" "Prends-le !" "Donne-lui le livre." me/te → moi/toi.',
-      'எதிர்மறைக் கட்டளையில் சுட்டுப்பெயர் வினைக்கு முன்: "Ne me regarde pas !" "Ne le prends pas !"',
+      'நேர்மறைக் கட்டளையில் சுட்டுப்பெயர் (pronom) வினைக்குப் பின் "-" உடன்: "Regarde-moi !" "Prends-le !" "Donne-lui le livre." me/te → moi/toi.',
+      'எதிர்மறைக் (négation) கட்டளையில் சுட்டுப்பெயர் (pronom) வினைக்கு முன்: "Ne me regarde pas !" "Ne le prends pas !"',
       'பிரதிபலிப்பு வினைகள்: "Lève-toi !" → "Ne te lève pas !" "Asseyez-vous." → "Ne vous asseyez pas."'
     ],
     visuals: [
       {
         type: 'compare',
-        title: 'சுட்டுப்பெயரின் இடம்',
+        title: 'சுட்டுப்பெயரின் (pronom) இடம்',
         columns: [
           { title: 'நேர்மறை ✅', tone: 'green', items: [{ fr: 'Écoute-moi !' }, { fr: 'Mange-le !' }, { fr: 'Lève-toi !' }] },
-          { title: 'எதிர்மறை ❌', tone: 'pink', items: [{ fr: 'Ne m’écoute pas !' }, { fr: 'Ne le mange pas !' }, { fr: 'Ne te lève pas !' }] }
+          { title: 'எதிர்மறை (négation) ❌', tone: 'pink', items: [{ fr: 'Ne m’écoute pas !' }, { fr: 'Ne le mange pas !' }, { fr: 'Ne te lève pas !' }] }
         ]
       }
     ],
@@ -216,9 +218,9 @@ export default [
       { emoji: '📲', fr: 'Appelle-moi demain.', ta: 'நாளை என்னை அழை.' }
     ],
     quiz: [
-      { question: '"Tu me regardes" → நேர்மறைக் கட்டளை', options: ['Regarde-me !', 'Regarde-moi !', 'Me regarde !'], answer: 1 },
+      { fr: '« Tu me regardes » → impératif affirmatif', question: '"Tu me regardes" → நேர்மறைக் கட்டளை', options: ['Regarde-me !', 'Regarde-moi !', 'Me regarde !'], answer: 1 },
       { question: '"Ne t’inquiète pas" —', options: ['கவலைப்படு!', 'கவலைப்படாதே', 'கவனி!'], answer: 1 },
-      { question: 'எதிர்மறை: "Assieds-toi !" →', options: ['Ne t’assieds pas !', 'Ne assieds-toi pas !', 'Assieds-toi pas !'], answer: 0 }
+      { fr: 'Forme négative : « Assieds-toi ! » →', question: 'எதிர்மறை (négation): "Assieds-toi !" →', options: ['Ne t’assieds pas !', 'Ne assieds-toi pas !', 'Assieds-toi pas !'], answer: 0 }
     ]
   },
   {
@@ -229,8 +231,8 @@ export default [
     description: 'Je me suis levé(e) — எப்போதும் être உடன்.',
     explanation: [
       'எல்லாப் பிரதிபலிப்பு வினைகளும் passé composé இல் "être" உடன்: se lever → je me suis levé(e).',
-      'அமைப்பு: எழுவாய் + me/te/se/nous/vous + être + participle: "Elle s’est réveillée tôt." "Nous nous sommes amusés."',
-      'எதிர்மறை: ne + சுட்டுப்பெயர் + être + pas + participle: "Je ne me suis pas couché tard."'
+      'அமைப்பு: எழுவாய் (sujet) + me/te/se/nous/vous + être + participe passé: "Elle s’est réveillée tôt." "Nous nous sommes amusés."',
+      'எதிர்மறை (négation): ne + சுட்டுப்பெயர் (pronom) + être + pas + participe passé: "Je ne me suis pas couché tard."'
     ],
     visuals: [
       {
@@ -289,9 +291,9 @@ export default [
       { emoji: '💡', fr: 'Vous devriez essayer.', ta: 'நீங்கள் முயற்சி செய்ய வேண்டும்.' }
     ],
     quiz: [
-      { question: 'கடையில் மரியாதையாக —', options: ['Je veux du pain.', 'Je voudrais du pain.', 'Donnez du pain.'], answer: 1 },
+      { fr: 'Au magasin, poliment —', question: 'கடையில் மரியாதையாக —', options: ['Je veux du pain.', 'Je voudrais du pain.', 'Donnez du pain.'], answer: 1 },
       { question: 'Nous ___ partir en vacances. (aimer — விருப்பம்)', options: ['aimons', 'aimerions', 'aimerons'], answer: 1 },
-      { question: '"Tu devrais" எதைக் காட்டுகிறது?', options: ['கட்டளை', 'அறிவுரை', 'கடந்த காலம்'], answer: 1 }
+      { fr: 'Qu’exprime « Tu devrais » ?', question: '"Tu devrais" எதைக் காட்டுகிறது?', options: ['கட்டளை', 'அறிவுரை', 'கடந்த காலம்'], answer: 1 }
     ]
   },
   {

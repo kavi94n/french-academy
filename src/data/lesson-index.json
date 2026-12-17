@@ -30,7 +30,7 @@
     },
     {
       "id": 5,
-      "title": "தனிப்பட்ட சுட்டுப்பெயர்கள்",
+      "title": "தனிப்பட்ட சுட்டுப்பெயர்கள் (pronom)",
       "french": "Les pronoms personnels",
       "description": "Je, Tu, Il, Elle, Nous, Vous, Ils, Elles.",
       "cover": "👥"
@@ -60,14 +60,14 @@
       "id": 9,
       "title": "குடும்பம்",
       "french": "La famille",
-      "description": "குடும்ப உறுப்பினர்கள் மற்றும் உடைமைச் சொற்கள் (mon, ma, mes).",
+      "description": "குடும்ப உறுப்பினர்கள் மற்றும் உடைமைச் (possession) சொற்கள் (mon, ma, mes).",
       "cover": "👨‍👩‍👧‍👦"
     },
     {
       "id": 10,
       "title": "நிறங்களும் உடைகளும்",
       "french": "Les couleurs et les vêtements",
-      "description": "நிறங்கள், உடைகள் மற்றும் பெயரடைகளின் இணக்கம்.",
+      "description": "நிறங்கள், உடைகள் மற்றும் பெயரடைகளின் (adjectif) இணக்கம் (accord).",
       "cover": "🎨"
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       "id": 13,
-      "title": "எதிர்மறை மற்றும் கேள்விகள்",
+      "title": "எதிர்மறை (négation) மற்றும் கேள்விகள்",
       "french": "La négation et les questions",
       "description": "ne ... pas, Est-ce que, மற்றும் கேள்விச் சொற்கள்.",
       "cover": "❓"
@@ -135,42 +135,42 @@
     },
     {
       "id": 20,
-      "title": "பண்புப் பெயரடைகள்",
+      "title": "பண்புப் பெயரடைகள் (adjectif)",
       "french": "Les adjectifs qualificatifs",
       "description": "விவரிக்கும் சொற்கள் — grand, petit, beau...",
       "cover": "🌟"
     },
     {
       "id": 21,
-      "title": "பெயரடை இணக்கம்",
+      "title": "பெயரடை (adjectif) இணக்கம் (accord)",
       "french": "L’accord des adjectifs",
-      "description": "பெயரடை பால் மற்றும் எண்ணுக்கு ஏற்ப மாறுதல்.",
+      "description": "பெயரடை (adjectif) பால் மற்றும் எண்ணுக்கு ஏற்ப மாறுதல்.",
       "cover": "🔀"
     },
     {
       "id": 22,
-      "title": "உடைமைப் பெயரடைகள்",
+      "title": "உடைமைப் பெயரடைகள் (adjectif possessif)",
       "french": "Les adjectifs possessifs : mon, ma, mes",
       "description": "என், உன், அவனுடைய, நம், உங்கள், அவர்களுடைய.",
       "cover": "🔑"
     },
     {
       "id": 23,
-      "title": "சுட்டுப் பெயரடைகள்",
+      "title": "சுட்டுப் பெயரடைகள் (adjectif)",
       "french": "Les adjectifs démonstratifs : ce, cet, cette, ces",
       "description": "\"இந்த / அந்த\" — ce livre, cette table.",
       "cover": "👉"
     },
     {
       "id": 24,
-      "title": "வலியுறுத்தும் சுட்டுப்பெயர்கள்",
+      "title": "வலியுறுத்தும் சுட்டுப்பெயர்கள் (pronom)",
       "french": "Les pronoms toniques : moi, toi, lui…",
       "description": "moi, toi, lui, elle, nous, vous, eux, elles.",
       "cover": "🙋"
     },
     {
       "id": 25,
-      "title": "எளிய கேள்விச் சுட்டுப்பெயர்கள்",
+      "title": "எளிய கேள்விச் சுட்டுப்பெயர்கள் (pronom)",
       "french": "Les pronoms interrogatifs simples",
       "description": "qui ? que ? quoi ? — நபர் அல்லது பொருள்.",
       "cover": "🕵️"
@@ -200,7 +200,7 @@
       "id": 29,
       "title": "\"à\" மற்றும் \"de\"",
       "french": "Les prépositions à et de",
-      "description": "செல்லுதல், வருதல், உடைமை மற்றும் பயன்.",
+      "description": "செல்லுதல், வருதல், உடைமை (possession) மற்றும் பயன்.",
       "cover": "↔️"
     },
     {
@@ -452,7 +452,7 @@
     },
     {
       "id": 9,
-      "title": "பொருள் சுட்டுப்பெயர்கள்",
+      "title": "பொருள் சுட்டுப்பெயர்கள் (pronom)",
       "french": "Les pronoms COD et COI",
       "description": "le, la, les, lui, leur — பெயர்ச்சொல்லை மீண்டும் சொல்லாமல் இருக்க.",
       "cover": "🎯"
@@ -494,14 +494,14 @@
     },
     {
       "id": 15,
-      "title": "எளிய தொடர்புச் சுட்டுப்பெயர்கள்",
+      "title": "எளிய தொடர்புச் சுட்டுப்பெயர்கள் (pronom)",
       "french": "Les pronoms relatifs simples : qui, que, où",
       "description": "இரண்டு வாக்கியங்களை ஒன்றாக இணைத்தல்.",
       "cover": "🔗"
     },
     {
       "id": 16,
-      "title": "உடைமைச் சொற்கள் — ஆழமாக",
+      "title": "உடைமைச் (possession) சொற்கள் — ஆழமாக",
       "french": "Les adjectifs possessifs approfondis",
       "description": "son/sa/ses, leur/leurs மற்றும் பொதுவான குழப்பங்கள்.",
       "cover": "🗝️"
@@ -550,14 +550,14 @@
     },
     {
       "id": 23,
-      "title": "பொதுச் சுட்டுப்பெயர்கள்",
+      "title": "பொதுச் சுட்டுப்பெயர்கள் (pronom)",
       "french": "Les pronoms indéfinis : quelqu’un, personne, rien",
       "description": "யாரோ, யாருமில்லை, ஏதோ, எதுவுமில்லை.",
       "cover": "👻"
     },
     {
       "id": 24,
-      "title": "எதிர்மறையின் பிற வடிவங்கள்",
+      "title": "எதிர்மறையின் (négation) பிற வடிவங்கள்",
       "french": "La négation : ne… jamais, plus, rien, personne",
       "description": "ஒருபோதும் இல்லை, இனி இல்லை, எதுவுமில்லை, யாருமில்லை.",
       "cover": "🚫"
@@ -571,14 +571,14 @@
     },
     {
       "id": 26,
-      "title": "être உடன் participe இணக்கம்",
+      "title": "être உடன் participe இணக்கம் (accord)",
       "french": "L’accord du participe passé avec être",
-      "description": "allé, allée, allés, allées — எழுவாய்க்கு ஏற்ப.",
+      "description": "allé, allée, allés, allées — எழுவாய்க்கு (sujet) ஏற்ப.",
       "cover": "👫"
     },
     {
       "id": 27,
-      "title": "avoir உடன் participe இணக்கம்",
+      "title": "avoir உடன் participe இணக்கம் (accord)",
       "french": "L’accord du participe passé : introduction avec avoir",
       "description": "பொதுவாக மாறாது — ஆனால் COD முன்னால் வந்தால்...",
       "cover": "🧩"
@@ -636,7 +636,7 @@
       "id": 35,
       "title": "Passé composé அல்லது Imparfait?",
       "french": "Passé composé et imparfait : première distinction",
-      "description": "நிகழ்வு vs பின்னணி.",
+      "description": "நிகழ்வு / பின்னணி.",
       "cover": "🎬"
     },
     {
@@ -648,9 +648,9 @@
     },
     {
       "id": 37,
-      "title": "கட்டளை — நேர்மறையும் எதிர்மறையும்",
+      "title": "கட்டளை — நேர்மறையும் எதிர்மறையும் (négation)",
       "french": "Impératif affirmatif et négatif",
-      "description": "Fais-le ! Ne le fais pas ! — சுட்டுப்பெயர்களுடன்.",
+      "description": "Fais-le ! Ne le fais pas ! — சுட்டுப்பெயர்களுடன் (pronom).",
       "cover": "🛑"
     },
     {
@@ -790,7 +790,7 @@
     },
     {
       "id": 4,
-      "title": "தொடர்புச் சுட்டுப்பெயர்கள்",
+      "title": "தொடர்புச் சுட்டுப்பெயர்கள் (pronom)",
       "french": "Les pronoms relatifs : qui, que, où, dont",
       "description": "வாக்கியங்களை இணைத்தல்.",
       "cover": "🔗"
@@ -820,7 +820,7 @@
       "id": 8,
       "title": "Y மற்றும் En",
       "french": "Les pronoms y et en",
-      "description": "இடம் மற்றும் அளவைக் குறிக்கும் சிறு சுட்டுப்பெயர்கள்.",
+      "description": "இடம் மற்றும் அளவைக் குறிக்கும் சிறு சுட்டுப்பெயர்கள் (pronom).",
       "cover": "📍"
     },
     {
@@ -841,14 +841,14 @@
       "id": 11,
       "title": "COD மற்றும் COI — ஆழமாக",
       "french": "Les pronoms COD et COI approfondis",
-      "description": "கடந்த காலம், கட்டளை, infinitif உடன் சுட்டுப்பெயர்களின் இடம்.",
+      "description": "கடந்த காலம், கட்டளை, infinitif உடன் சுட்டுப்பெயர்களின் (pronom) இடம்.",
       "cover": "🎯"
     },
     {
       "id": 12,
-      "title": "இரட்டைச் சுட்டுப்பெயர்கள்",
+      "title": "இரட்டைச் சுட்டுப்பெயர்கள் (pronom)",
       "french": "La double pronominalisation",
-      "description": "Je te le donne. Je le lui donne. — இரண்டு சுட்டுப்பெயர்கள் ஒன்றாக.",
+      "description": "Je te le donne. Je le lui donne. — இரண்டு சுட்டுப்பெயர்கள் (pronom) ஒன்றாக.",
       "cover": "👯"
     },
     {
@@ -860,21 +860,21 @@
     },
     {
       "id": 14,
-      "title": "உடைமைப் பெயர்ச்சொற்கள்",
+      "title": "உடைமைப் (possession) பெயர்ச்சொற்கள்",
       "french": "Les pronoms possessifs",
       "description": "le mien, la tienne, les nôtres — \"என்னுடையது\".",
       "cover": "🗝️"
     },
     {
       "id": 15,
-      "title": "பொதுச் சுட்டுப்பெயர்கள்",
+      "title": "பொதுச் சுட்டுப்பெயர்கள் (pronom)",
       "french": "Les pronoms indéfinis",
       "description": "chacun, plusieurs, certains, quelques-uns, aucun, n’importe qui.",
       "cover": "🌫️"
     },
     {
       "id": 16,
-      "title": "கேள்விப் பெயரடைகளும் சுட்டுப்பெயர்களும்",
+      "title": "கேள்விப் பெயரடைகளும் (adjectif) சுட்டுப்பெயர்களும் (pronom)",
       "french": "Les adjectifs et pronoms interrogatifs",
       "description": "quel / quelle ? lequel / laquelle ? — \"எந்த? எது?\"",
       "cover": "🤔"
@@ -944,7 +944,7 @@
     },
     {
       "id": 26,
-      "title": "அறிவிப்புப் பேச்சு மற்றும் கால இணக்கம்",
+      "title": "அறிவிப்புப் பேச்சு மற்றும் கால இணக்கம் (concordance des temps)",
       "french": "Le discours indirect",
       "description": "Il dit que... / Il a dit que... — காலங்கள் எப்படி மாறும்.",
       "cover": "🗨️"
@@ -1023,7 +1023,7 @@
       "id": 37,
       "title": "கட்டளை வடிவம் — ஆழமாக",
       "french": "Impératif approfondi",
-      "description": "சுட்டுப்பெயர்களுடன், y / en உடன், மரியாதை மாற்றுகள்.",
+      "description": "சுட்டுப்பெயர்களுடன் (pronom), y / en உடன், மரியாதை மாற்றுகள்.",
       "cover": "📣"
     },
     {
@@ -1200,7 +1200,7 @@
       "id": 8,
       "title": "மரபுத்தொடர்கள்",
       "french": "Les expressions idiomatiques",
-      "description": "நேரடிப் பொருள் இல்லாத பிரபலமான பிரெஞ்சு மரபுத்தொடர்கள்.",
+      "description": "நேரடிப் பொருள் (COD) இல்லாத பிரபலமான பிரெஞ்சு மரபுத்தொடர்கள்.",
       "cover": "🐰"
     },
     {
@@ -1228,12 +1228,12 @@
       "id": 12,
       "title": "Indicatif அல்லது Subjonctif?",
       "french": "Indicatif ou subjonctif",
-      "description": "உறுதி vs அகநிலை — நுணுக்கமான தேர்வுகள்.",
+      "description": "உறுதி / அகநிலை — நுணுக்கமான தேர்வுகள்.",
       "cover": "⚖️"
     },
     {
       "id": 13,
-      "title": "கால இணக்கம்",
+      "title": "கால இணக்கம் (concordance des temps)",
       "french": "Concordance des temps",
       "description": "முக்கிய வினையின் காலத்துக்கு ஏற்ப உட்பிரிவின் காலம்.",
       "cover": "🔗"
@@ -1268,30 +1268,30 @@
     },
     {
       "id": 18,
-      "title": "இரட்டைச் சுட்டுப்பெயர்கள் — ஆழமாக",
+      "title": "இரட்டைச் சுட்டுப்பெயர்கள் (pronom) — ஆழமாக",
       "french": "Double pronominalisation approfondie",
       "description": "கடந்த காலம், infinitif, கட்டளை, y + en.",
       "cover": "👯‍♀️"
     },
     {
       "id": 19,
-      "title": "கூட்டுத் தொடர்புச் சுட்டுப்பெயர்கள்",
+      "title": "கூட்டுத் தொடர்புச் சுட்டுப்பெயர்கள் (pronom)",
       "french": "Pronoms relatifs composés : lequel, auquel, duquel",
       "description": "முன்னிடைச் சொல் + lequel.",
       "cover": "🧬"
     },
     {
       "id": 20,
-      "title": "சிக்கலான தொடர்புச் சுட்டுப்பெயர்கள்",
+      "title": "சிக்கலான தொடர்புச் சுட்டுப்பெயர்கள் (pronom)",
       "french": "Pronoms relatifs complexes",
-      "description": "ce à quoi, ce dont, quoi, où (நேரம்), dont (உடைமை).",
+      "description": "ce à quoi, ce dont, quoi, où (நேரம்), dont (உடைமை — possession).",
       "cover": "🕸️"
     },
     {
       "id": 21,
-      "title": "Participe présent மற்றும் வினைப் பெயரடை",
+      "title": "Participe présent மற்றும் வினைப் பெயரடை (adjectif)",
       "french": "Participes présents et adjectifs verbaux",
-      "description": "fatiguant vs fatigant — நுணுக்கமான எழுத்து வேறுபாடுகள்.",
+      "description": "fatiguant / fatigant — நுணுக்கமான எழுத்து வேறுபாடுகள்.",
       "cover": "🏷️"
     },
     {
@@ -1305,7 +1305,7 @@
       "id": 23,
       "title": "பெயர்ச்சொல்லாக்கம்",
       "french": "Nominalisation",
-      "description": "வினை / பெயரடை → பெயர்ச்சொல் — தலைப்புகள், முறைசார் எழுத்து.",
+      "description": "வினை / பெயரடை (adjectif) → பெயர்ச்சொல் — தலைப்புகள், முறைசார் எழுத்து.",
       "cover": "🔤"
     },
     {

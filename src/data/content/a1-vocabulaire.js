@@ -8,7 +8,7 @@ export default [
     french: 'Nationalités et pays',
     description: 'நாடுகள், மக்கள் மற்றும் மொழிகள்.',
     explanation: [
-      'நாட்டினம் ஒரு பெயரடை — பாலுக்கு ஏற்ப மாறும்: indien → indienne, français → française, anglais → anglaise. மொழியின் பெயர் ஆண்பால் ஒருமை: le français, le tamoul.',
+      'நாட்டினம் ஒரு பெயரடை (adjectif) — பாலுக்கு ஏற்ப மாறும்: indien → indienne, français → française, anglais → anglaise. மொழியின் பெயர் ஆண்பால் ஒருமை: le français, le tamoul.',
       'நாடுகளுக்குக் கட்டுரை உண்டு: la France, l’Inde, le Sri Lanka, les États-Unis. "-e" இல் முடியும் நாடுகள் பெரும்பாலும் பெண்பால் (le Mexique விதிவிலக்கு).',
       'எங்கே என்று சொல்ல: en + பெண்பால் (en France), au + ஆண்பால் (au Canada), aux + பன்மை (aux États-Unis). எங்கிருந்து: de France, d’Inde, du Canada.'
     ],
@@ -62,8 +62,8 @@ export default [
       { emoji: '📆', fr: 'aujourd’hui / demain / hier', ta: 'இன்று / நாளை / நேற்று' }
     ],
     quiz: [
-      { question: '"jeudi" எந்த நாள்?', options: ['செவ்வாய்', 'வியாழன்', 'வெள்ளி', 'சனி'], answer: 1 },
-      { question: 'ஜனவரி 1 —', options: ['le un janvier', 'le premier janvier', 'premier le janvier'], answer: 1 },
+      { fr: '« jeudi », c’est quel jour ?', question: '"jeudi" எந்த நாள்?', options: ['செவ்வாய்', 'வியாழன்', 'வெள்ளி', 'சனி'], answer: 1 },
+      { fr: 'Le 1er janvier en français —', question: 'ஜனவரி 1 —', options: ['le un janvier', 'le premier janvier', 'premier le janvier'], answer: 1 },
       { question: '"Le samedi, je joue au tennis" —', options: ['இந்தச் சனிக்கிழமை மட்டும்', 'ஒவ்வொரு சனிக்கிழமையும்', 'கடந்த சனிக்கிழமை'], answer: 1 }
     ]
   },
@@ -92,7 +92,7 @@ export default [
     ],
     quiz: [
       { question: '"le nez" —', options: ['வாய்', 'மூக்கு', 'காது', 'கண்'], answer: 1 },
-      { question: '"un œil" இன் பன்மை —', options: ['des œils', 'des yeux', 'des œuils'], answer: 1 },
+      { fr: 'Le pluriel de « un œil » —', question: '"un œil" இன் பன்மை —', options: ['des œils', 'des yeux', 'des œuils'], answer: 1 },
       { question: 'Je me lave ___ mains.', options: ['mes', 'les', 'des', 'ma'], answer: 1 }
     ]
   },
@@ -148,7 +148,7 @@ export default [
     ],
     quiz: [
       { question: '"un canapé" —', options: ['கட்டில்', 'சோபா', 'அலமாரி', 'மேசை'], answer: 1 },
-      { question: 'தரைத்தளம் —', options: ['le premier étage', 'le rez-de-chaussée', 'le toit'], answer: 1 },
+      { fr: 'Le niveau de la rue dans un immeuble —', question: 'தரைத்தளம் —', options: ['le premier étage', 'le rez-de-chaussée', 'le toit'], answer: 1 },
       { question: 'Dans ma chambre, ___ un lit.', options: ['il y a', 'c’est', 'il est'], answer: 0 }
     ]
   },
@@ -171,11 +171,11 @@ export default [
       { emoji: '🧑‍🎓', fr: 'l’étudiant(e)', ta: 'மாணவர்' },
       { emoji: '📝', fr: 'un examen', ta: 'தேர்வு' },
       { emoji: '🏛️', fr: 'l’université', ta: 'பல்கலைக்கழகம்' },
-      { emoji: '❓', fr: 'Comment on dit « pen » en français ?', ta: '"pen" ஐ பிரெஞ்சில் எப்படிச் சொல்வது?' }
+      { emoji: '❓', fr: 'Comment on dit « பேனா » en français ?', ta: '"பேனா" என்பதைப் பிரெஞ்சில் எப்படிச் சொல்வது?' }
     ],
     quiz: [
       { question: '"un cahier" —', options: ['பேனா', 'நோட்டுப் புத்தகம்', 'பை', 'மேசை'], answer: 1 },
-      { question: 'பிரான்ஸில் உயர்நிலைப் பள்ளி —', options: ['le collège', 'le lycée', 'l’école'], answer: 1 },
+      { fr: 'L’école secondaire (15–18 ans) en France —', question: 'பிரான்ஸில் உயர்நிலைப் பள்ளி —', options: ['le collège', 'le lycée', 'l’école'], answer: 1 },
       { question: '"Vous pouvez répéter ?" —', options: ['மீண்டும் சொல்ல முடியுமா?', 'நீங்கள் எழுத முடியுமா?', 'நீங்கள் வருவீர்களா?'], answer: 0 }
     ]
   },
@@ -201,8 +201,8 @@ export default [
       { emoji: '🧑‍🌾', fr: 'agriculteur / agricultrice', ta: 'விவசாயி' }
     ],
     quiz: [
-      { question: 'சரியானது —', options: ['Je suis un médecin.', 'Je suis médecin.', 'Je médecin.'], answer: 1 },
-      { question: '"vendeur" இன் பெண்பால் —', options: ['vendeure', 'vendeuse', 'vendrice'], answer: 1 },
+      { fr: 'La forme correcte —', question: 'சரியானது —', options: ['Je suis un médecin.', 'Je suis médecin.', 'Je médecin.'], answer: 1 },
+      { fr: 'Le féminin de « vendeur » —', question: '"vendeur" இன் பெண்பால் —', options: ['vendeure', 'vendeuse', 'vendrice'], answer: 1 },
       { question: '"Quel est votre métier ?" —', options: ['உங்கள் பெயர் என்ன?', 'நீங்கள் என்ன வேலை செய்கிறீர்கள்?', 'நீங்கள் எங்கே வசிக்கிறீர்கள்?'], answer: 1 }
     ]
   },
@@ -258,7 +258,7 @@ export default [
     quiz: [
       { question: '"la bibliothèque" —', options: ['புத்தகக் கடை', 'நூலகம்', 'பள்ளி'], answer: 1 },
       { question: 'Je vais ___ musée.', options: ['à la', 'au', 'à l’'], answer: 1 },
-      { question: 'மருந்து வாங்க எங்கே போவீர்கள்?', options: ['à la poste', 'à la pharmacie', 'à la mairie'], answer: 1 }
+      { fr: 'Où allez-vous pour acheter des médicaments ?', question: 'மருந்து வாங்க எங்கே போவீர்கள்?', options: ['à la poste', 'à la pharmacie', 'à la mairie'], answer: 1 }
     ]
   },
   {
@@ -310,8 +310,8 @@ export default [
       { emoji: '⛈️', fr: 'un orage', ta: 'இடியுடன் கூடிய மழை' }
     ],
     quiz: [
-      { question: '"Quel temps fait-il ?" — "வெப்பமாக இருக்கிறது" —', options: ['Il est chaud.', 'Il fait chaud.', 'J’ai chaud.'], answer: 1 },
-      { question: '"மழை பெய்கிறது" —', options: ['Il fait pluie.', 'Il pleut.', 'Il y a pleut.'], answer: 1 },
+      { fr: '« Quel temps fait-il ? » — pour dire qu’il fait chaud —', question: '"Quel temps fait-il ?" — "வெப்பமாக இருக்கிறது" —', options: ['Il est chaud.', 'Il fait chaud.', 'J’ai chaud.'], answer: 1 },
+      { fr: '« Il pleut » — la bonne phrase —', question: '"மழை பெய்கிறது" —', options: ['Il fait pluie.', 'Il pleut.', 'Il y a pleut.'], answer: 1 },
       { question: '___ hiver, il fait froid.', options: ['Au', 'En', 'À'], answer: 1 }
     ]
   },
@@ -341,7 +341,7 @@ export default [
     quiz: [
       { question: '"un singe" —', options: ['பாம்பு', 'குரங்கு', 'புலி', 'யானை'], answer: 1 },
       { question: 'un cheval → des ___', options: ['chevals', 'chevaux', 'chevales'], answer: 1 },
-      { question: '"யானை" —', options: ['un tigre', 'un éléphant', 'une vache'], answer: 1 }
+      { fr: 'Le mot français pour l’éléphant —', question: '"யானை" —', options: ['un tigre', 'un éléphant', 'une vache'], answer: 1 }
     ]
   },
   {
@@ -366,7 +366,7 @@ export default [
       { emoji: '🧾', fr: 'le ticket de caisse', ta: 'ரசீது' }
     ],
     quiz: [
-      { question: 'ரொட்டி வாங்க எங்கே?', options: ['à la boucherie', 'à la boulangerie', 'à la librairie'], answer: 1 },
+      { fr: 'Où achète-t-on du pain ?', question: 'ரொட்டி வாங்க எங்கே?', options: ['à la boucherie', 'à la boulangerie', 'à la librairie'], answer: 1 },
       { question: '"la librairie" —', options: ['நூலகம்', 'புத்தகக் கடை', 'மருந்தகம்'], answer: 1 },
       { question: '"Ça fait 10 euros" —', options: ['மொத்தம் 10 யூரோ', '10 யூரோ வேண்டும்', '10 யூரோ இல்லை'], answer: 0 }
     ]

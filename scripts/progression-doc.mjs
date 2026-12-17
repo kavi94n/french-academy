@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 
-const server = await createServer({ mode: 'test', logLevel: 'silent', server: { middlewareMode: true }, appType: 'custom' });
+const server = await createServer({ mode: 'test', logLevel: 'silent', server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
 const { getStages } = await server.ssrLoadModule('/src/data/stages.js');
 const { getLessonSummary } = await server.ssrLoadModule('/src/data/lesson-catalog.js');
 const { findTopic } = await server.ssrLoadModule('/src/data/programme.js');

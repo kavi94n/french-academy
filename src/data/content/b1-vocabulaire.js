@@ -15,7 +15,7 @@ export default [
     vocabulary: [
       { emoji: '📋', fr: 'gérer un projet', ta: 'திட்டம் நிர்வகித்தல்' },
       { emoji: '⏰', fr: 'respecter les délais', ta: 'காலக்கெடுவைக் கடைப்பிடித்தல்' },
-      { emoji: '👥', fr: 'les ressources humaines', ta: 'மனிதவளம் (HR)' },
+      { emoji: '👥', fr: 'les ressources humaines', ta: 'மனிதவளத் துறை' },
       { emoji: '📈', fr: 'une promotion', ta: 'பதவி உயர்வு' },
       { emoji: '💶', fr: 'une augmentation de salaire', ta: 'சம்பள உயர்வு' },
       { emoji: '🚪', fr: 'démissionner', ta: 'ராஜினாமா செய்தல்' },
@@ -25,7 +25,7 @@ export default [
     quiz: [
       { question: '"démissionner" —', options: ['பதவி உயர்வு பெறுதல்', 'ராஜினாமா செய்தல்', 'வேலைக்குச் சேருதல்'], answer: 1 },
       { question: '"respecter les délais" —', options: ['காலக்கெடுவைக் கடைப்பிடித்தல்', 'சக ஊழியர்களை மதித்தல்', 'விடுமுறை எடுத்தல்'], answer: 0 },
-      { question: 'சம்பள உயர்வு —', options: ['une promotion', 'une augmentation', 'une formation'], answer: 1 }
+      { fr: 'Une hausse de salaire —', question: 'சம்பள உயர்வு —', options: ['une promotion', 'une augmentation', 'une formation'], answer: 1 }
     ]
   },
   {
@@ -52,7 +52,7 @@ export default [
     quiz: [
       { question: '"passer un examen" —', options: ['தேர்வில் தேர்ச்சி', 'தேர்வு எழுதுதல்', 'தேர்வைத் தவிர்த்தல்'], answer: 1 },
       { question: '"un stage" —', options: ['பயிற்சிப் பணி', 'மேடை', 'விடுமுறை'], answer: 0 },
-      { question: 'கல்வி உதவித்தொகை —', options: ['une bourse', 'un salaire', 'une note'], answer: 0 }
+      { fr: 'Une aide financière pour les études —', question: 'கல்வி உதவித்தொகை —', options: ['une bourse', 'un salaire', 'une note'], answer: 0 }
     ]
   },
   {
@@ -106,7 +106,7 @@ export default [
     quiz: [
       { question: '"la sécheresse" —', options: ['வெள்ளம்', 'வறட்சி', 'புயல்'], answer: 1 },
       { question: '"le covoiturage" —', options: ['வாகனப் பகிர்வு', 'கார் வாங்குதல்', 'பொதுப் போக்குவரத்து'], answer: 0 },
-      { question: 'புதுப்பிக்கத்தக்க ஆற்றல் —', options: ['les énergies fossiles', 'les énergies renouvelables', 'le nucléaire'], answer: 1 }
+      { fr: 'Une énergie qui se renouvelle —', question: 'புதுப்பிக்கத்தக்க ஆற்றல் —', options: ['les énergies fossiles', 'les énergies renouvelables', 'le nucléaire'], answer: 1 }
     ]
   },
   {
@@ -133,7 +133,7 @@ export default [
     quiz: [
       { question: '"un abonné" —', options: ['பின்தொடர்பவர்', 'எழுத்தாளர்', 'விளம்பரம்'], answer: 0 },
       { question: '"la vie privée" —', options: ['பொது வாழ்க்கை', 'தனியுரிமை', 'குடும்ப வாழ்க்கை'], answer: 1 },
-      { question: 'பகிர்தல் —', options: ['partager', 'supprimer', 'bloquer'], answer: 0 }
+      { fr: 'Le fait de partager —', question: 'பகிர்தல் —', options: ['partager', 'supprimer', 'bloquer'], answer: 0 }
     ]
   },
   {
@@ -149,7 +149,7 @@ export default [
     ],
     vocabulary: [
       { emoji: '🧠', fr: 'l’intelligence artificielle (IA)', ta: 'செயற்கை நுண்ணறிவு' },
-      { emoji: '🔢', fr: 'un algorithme', ta: 'வழிமுறை (algorithm)' },
+      { emoji: '🔢', fr: 'un algorithme', ta: 'படிமுறைத் தீர்வு (வழிமுறை)' },
       { emoji: '🗄️', fr: 'les données personnelles', ta: 'தனிப்பட்ட தரவு' },
       { emoji: '🤖', fr: 'un robot', ta: 'ரோபோ' },
       { emoji: '⚙️', fr: 'l’automatisation', ta: 'தானியக்கம்' },
@@ -185,7 +185,7 @@ export default [
       { emoji: '💃', fr: 'la danse traditionnelle', ta: 'பாரம்பரிய நடனம்' }
     ],
     quiz: [
-      { question: 'பிரெஞ்சு தேசிய தினம் —', options: ['le 1er mai', 'le 14 juillet', 'le 25 décembre'], answer: 1 },
+      { fr: 'La fête nationale française —', question: 'பிரெஞ்சு தேசிய தினம் —', options: ['le 1er mai', 'le 14 juillet', 'le 25 décembre'], answer: 1 },
       { question: '"une coutume" —', options: ['உடை', 'வழக்கம்', 'உணவு'], answer: 1 },
       { question: '"transmettre" —', options: ['அடுத்த தலைமுறைக்குக் கடத்துதல்', 'மறத்தல்', 'அனுப்புதல் (தபால்)'], answer: 0 }
     ]
@@ -322,7 +322,7 @@ export default [
     quiz: [
       { question: '"un déménagement" —', options: ['வீடு மாற்றம்', 'திருமணம்', 'பயணம்'], answer: 0 },
       { question: '"un souvenir" —', options: ['பரிசு அல்லது நினைவு', 'கனவு', 'பயம்'], answer: 0 },
-      { question: 'கதையில் பின்னணி விவரணை —', options: ['passé composé', 'imparfait', 'futur'], answer: 1 }
+      { fr: 'Dans un récit, la description du décor —', question: 'கதையில் பின்னணி விவரணை —', options: ['passé composé', 'imparfait', 'futur'], answer: 1 }
     ]
   },
   {
@@ -332,7 +332,7 @@ export default [
     french: 'Voyages et découvertes',
     description: 'சுற்றுலா, சாகசம், புதிய பண்பாடுகளைக் கண்டறிதல்.',
     explanation: [
-      'பயண வகைகள்: un voyage organisé (ஏற்பாடு செய்யப்பட்ட சுற்றுலா), partir à l’aventure, faire du sac à dos (backpacking), un séjour (தங்குதல்), une excursion.',
+      'பயண வகைகள்: un voyage organisé (ஏற்பாடு செய்யப்பட்ட சுற்றுலா), partir à l’aventure, faire du sac à dos (முதுகுப்பையுடன் பயணம்), un séjour (தங்குதல்), une excursion.',
       'கண்டுபிடிப்பு: découvrir une culture, goûter la cuisine locale, visiter des monuments, se perdre dans une ville, rencontrer les habitants.',
       'பயணத்தைப் பற்றிப் பேச: "Ce qui m’a le plus plu, c’est..." "Je te recommande vivement..." (நிச்சயம் பரிந்துரைக்கிறேன்)'
     ],
@@ -375,7 +375,7 @@ export default [
     ],
     quiz: [
       { question: '"une amende" —', options: ['அபராதம்', 'நண்பர்', 'வழக்கு'], answer: 0 },
-      { question: '"un avocat" (நீதிமன்றத்தில்) —', options: ['அவகேடோ பழம் மட்டும்', 'வழக்கறிஞர்', 'காவலர்'], answer: 1 },
+      { fr: '« un avocat » (au tribunal) —', question: '"un avocat" (நீதிமன்றத்தில்) —', options: ['அவகேடோ பழம் மட்டும்', 'வழக்கறிஞர்', 'காவலர்'], answer: 1 },
       { question: 'On n’a pas le ___ de fumer ici.', options: ['droit', 'devoir', 'loi'], answer: 0 }
     ]
   },

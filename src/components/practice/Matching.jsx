@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { buildMatching } from '../../lib/exercises';
+import { ExerciseProgress, PracticeDone } from './ExerciseFeedback';
+import { useReviewRecorder } from '../../hooks/useReviewRecorder';
 
 // Associer chaque mot français à son sens en tamoul.
 function Matching({ vocabulary, onRestart }) {
@@ -8,6 +10,7 @@ function Matching({ vocabulary, onRestart }) {
   const [matched, setMatched] = useState(() => new Set());
   const [wrong, setWrong] = useState(null); // id choisi à droite, faux
   const [mistakes, setMistakes] = useState(0);
+  const recordMistake = useReviewRecorder();
 
   function pickRight(id) {
     if (selected === null) return;
@@ -18,6 +21,9 @@ function Matching({ vocabulary, onRestart }) {
     } else {
       setWrong(id);
       setMistakes((m) => m + 1);
+      const pair = left.find((item) => item.id === selected);
+      const chosen = right.find((item) => item.id === id);
+      if (pair) recordMistake({ fr: pair.fr, ta: pair.ta, wrong: chosen?.ta });
     }
   }
 
@@ -25,7 +31,9 @@ function Matching({ vocabulary, onRestart }) {
 
   return (
     <div className="matching">
-      <p className="hint">பிரெஞ்சுச் சொல்லைத் தேர்ந்தெடுத்து, அதன் தமிழ்ப் பொருளைத் தொடுங்கள்.</p>
+      <ExerciseProgress value={matched.size} total={left.length} label={`பொருந்தியவை: ${matched.size} / ${left.length}`}>
+        பிரெஞ்சுச் சொல்லைத் தேர்ந்தெடுத்து, அதன் தமிழ்ப் பொருளைத் தொடுங்கள்.
+      </ExerciseProgress>
       <div className="matching-columns">
         <div className="matching-column" role="group" aria-label="பிரெஞ்சு">
           {left.map((pair) => (
@@ -49,12 +57,15 @@ function Matching({ vocabulary, onRestart }) {
           ))}
         </div>
       </div>
-      {wrong !== null && <p className="hint error" role="alert">தவறு — மீண்டும் முயலுங்கள்.</p>}
+      {wrong !== null && (
+        <p className="exercise-feedback wrong" role="alert">
+          <span className="exercise-feedback-icon" aria-hidden="true">🔁</span>
+          <span className="exercise-feedback-text">✗ தவறு — மீண்டும் முயலுங்கள்.</span>
+        </p>
+      )}
       {done && (
-        <div className="practice-done" role="status">
-          <p>🎉 எல்லாம் பொருந்தின! தவறுகள்: {mistakes}.</p>
-          <button type="button" className="secondary-button" onClick={onRestart}>புதிய சுற்று</button>
-        </div>
+        <PracticeDone score={Math.max(0, left.length - mistakes)} total={left.length} onRestart={onRestart}
+          summary={<>🎉 எல்லாம் பொருந்தின! தவறுகள்: {mistakes}.</>} />
       )}
     </div>
   );

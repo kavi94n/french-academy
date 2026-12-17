@@ -137,8 +137,8 @@ export default [
     description: 'se laver, s’appeler, se coucher — தன்னைத்தானே செய்யும் செயல்கள்.',
     explanation: [
       'பிரதிபலிப்பு வினைகள் "se" உடன் வரும்: se laver (தன்னைக் கழுவுதல் / குளித்தல்), s’appeler (பெயர் கொண்டிருத்தல்).',
-      'சுட்டுப்பெயர் எழுவாய்க்கு ஏற்ப மாறும்: je me, tu te, il/elle se, nous nous, vous vous, ils/elles se. உயிரெழுத்துக்கு முன்: m’, t’, s’.',
-      'எதிர்மறை: "ne" சுட்டுப்பெயருக்கு முன்: "Je ne me lève pas tôt." (நான் சீக்கிரம் எழுவதில்லை).'
+      'சுட்டுப்பெயர் (pronom) எழுவாய்க்கு (sujet) ஏற்ப மாறும்: je me, tu te, il/elle se, nous nous, vous vous, ils/elles se. உயிரெழுத்துக்கு முன்: m’, t’, s’.',
+      'எதிர்மறை (négation): "ne" சுட்டுப்பெயருக்கு (pronom) முன்: "Je ne me lève pas tôt." (நான் சீக்கிரம் எழுவதில்லை).'
     ],
     visuals: [
       {
@@ -165,7 +165,7 @@ export default [
     quiz: [
       { question: 'Elle ___ appelle Sita.', options: ['se', 's’', 'me', 'te'], answer: 1 },
       { question: 'Nous ___ levons tôt.', options: ['se', 'vous', 'nous', 'me'], answer: 2 },
-      { question: 'எதிர்மறை: "Je me couche tard" →', options: ['Je me ne couche pas tard.', 'Je ne me couche pas tard.', 'Je ne couche me pas tard.'], answer: 1 }
+      { fr: 'Forme négative : « Je me couche tard » →', question: 'எதிர்மறை (négation): "Je me couche tard" →', options: ['Je me ne couche pas tard.', 'Je ne me couche pas tard.', 'Je ne couche me pas tard.'], answer: 1 }
     ]
   },
   {
@@ -204,7 +204,7 @@ export default [
     ],
     quiz: [
       { question: 'Nous ___ à 18 heures. (finir)', options: ['finons', 'finissons', 'finirons', 'finissez'], answer: 1 },
-      { question: '"parler" எந்தக் குழு?', options: ['1வது (-er)', '2வது (-ir)', '3வது (ஒழுங்கற்றது)'], answer: 0 },
+      { fr: '« parler » appartient à quel groupe ?', question: '"parler" எந்தக் குழு?', options: ['1வது (-er)', '2வது (-ir)', '3வது (ஒழுங்கற்றது)'], answer: 0 },
       { question: 'Tu ___ la réponse ? (savoir)', options: ['sais', 'savez', 'sait', 'savons'], answer: 0 }
     ]
   },
@@ -215,9 +215,9 @@ export default [
     french: 'L’impératif simple',
     description: 'Viens ! Écoutez ! Allons-y ! — கட்டளை மற்றும் அறிவுரை.',
     explanation: [
-      'கட்டளை வடிவத்துக்கு மூன்று நபர்கள் மட்டும்: tu, nous, vous — எழுவாய் இல்லாமல்: "Écoute !" "Écoutons !" "Écoutez !"',
+      'கட்டளை வடிவத்துக்கு மூன்று நபர்கள் மட்டும்: tu, nous, vous — எழுவாய் (sujet) இல்லாமல்: "Écoute !" "Écoutons !" "Écoutez !"',
       '-er வினைகளுக்கு "tu" வடிவில் "s" இல்லை: tu parles → Parle ! tu manges → Mange ! (aller → Va !)',
-      'ஒழுங்கற்றவை: être → Sois / Soyons / Soyez ; avoir → Aie / Ayons / Ayez. எதிர்மறை: "Ne parle pas !" (பேசாதே!).'
+      'ஒழுங்கற்றவை: être → Sois / Soyons / Soyez ; avoir → Aie / Ayons / Ayez. எதிர்மறை (négation): "Ne parle pas !" (பேசாதே!).'
     ],
     visuals: [
       {
@@ -242,7 +242,7 @@ export default [
     quiz: [
       { question: '(tu) ___ ta soupe ! (manger)', options: ['Manges', 'Mange', 'Mangez', 'Mangeons'], answer: 1 },
       { question: '(vous) ___ patients ! (être)', options: ['Êtes', 'Soyez', 'Soyons', 'Sois'], answer: 1 },
-      { question: '"பேசாதே!" —', options: ['Ne parles pas !', 'Ne parle pas !', 'Parle ne pas !'], answer: 1 }
+      { fr: '« Ne parle pas ! » en français —', question: '"பேசாதே!" —', options: ['Ne parles pas !', 'Ne parle pas !', 'Parle ne pas !'], answer: 1 }
     ]
   },
   {
@@ -254,7 +254,7 @@ export default [
     explanation: [
       'விரைவில் நடக்கப்போவதைச் சொல்ல: aller (நிகழ்காலம்) + infinitif: "Je vais manger" (நான் சாப்பிடப் போகிறேன்).',
       'aller: je vais, tu vas, il va, nous allons, vous allez, ils vont — பின்னால் இரண்டாவது வினை மாறாது.',
-      'எதிர்மறை: "ne ... pas" aller ஐச் சுற்றி: "Je ne vais pas sortir." நேரச் சொற்கள்: ce soir, demain, bientôt, la semaine prochaine.'
+      'எதிர்மறை (négation): "ne ... pas" aller ஐச் சுற்றி: "Je ne vais pas sortir." நேரச் சொற்கள்: ce soir, demain, bientôt, la semaine prochaine.'
     ],
     visuals: [
       {
@@ -286,7 +286,7 @@ export default [
     quiz: [
       { question: 'Elles ___ danser. (aller)', options: ['va', 'vont', 'allez', 'allons'], answer: 1 },
       { question: 'Je vais ___ demain. (partir)', options: ['pars', 'partir', 'parti', 'partirai'], answer: 1 },
-      { question: 'எதிர்மறை: "Il va venir" →', options: ['Il ne va pas venir.', 'Il va ne pas venir.', 'Il ne va venir pas.'], answer: 0 }
+      { fr: 'Forme négative : « Il va venir » →', question: 'எதிர்மறை (négation): "Il va venir" →', options: ['Il ne va pas venir.', 'Il va ne pas venir.', 'Il ne va venir pas.'], answer: 0 }
     ]
   },
   {
@@ -297,8 +297,8 @@ export default [
     description: 'J’ai mangé, je suis allé — முடிந்த செயல்கள்.',
     explanation: [
       'Passé composé = avoir அல்லது être (நிகழ்காலம்) + participe passé. பெரும்பாலான வினைகள் avoir உடன்: "J’ai mangé", "Tu as fini", "Il a vu".',
-      'Participle: -er → -é (parler → parlé), -ir → -i (finir → fini). ஒழுங்கற்றவை: être → été, avoir → eu, faire → fait, voir → vu, prendre → pris.',
-      'இயக்க வினைகள் (aller, venir, partir, arriver, entrer, sortir, naître, mourir...) être உடன்; participle பால்/எண்ணுக்கு ஏற்ப மாறும்: "Elle est allée", "Ils sont partis".'
+      'Participe passé: -er → -é (parler → parlé), -ir → -i (finir → fini). ஒழுங்கற்றவை: être → été, avoir → eu, faire → fait, voir → vu, prendre → pris.',
+      'இயக்க வினைகள் (aller, venir, partir, arriver, entrer, sortir, naître, mourir...) être உடன்; participe passé பால்/எண்ணுக்கு ஏற்ப மாறும்: "Elle est allée", "Ils sont partis".'
     ],
     visuals: [
       {
@@ -320,7 +320,7 @@ export default [
     quiz: [
       { question: 'Nous ___ fini nos devoirs.', options: ['sommes', 'avons', 'ont', 'êtes'], answer: 1 },
       { question: 'Elle est ___ au marché. (aller)', options: ['allé', 'allée', 'aller', 'allés'], answer: 1 },
-      { question: '"faire" இன் participle —', options: ['faisé', 'fait', 'fais', 'faire'], answer: 1 }
+      { question: '"faire" இன் participe passé —', options: ['faisé', 'fait', 'fais', 'faire'], answer: 1 }
     ]
   }
 ];

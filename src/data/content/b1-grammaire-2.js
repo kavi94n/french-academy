@@ -15,7 +15,7 @@ export default [
     visuals: [
       {
         type: 'cards',
-        title: 'எதிர்மறைச் சொற்கள் — எளியதிலிருந்து முறைசார் வரை',
+        title: 'எதிர்மறைச் (négation) சொற்கள் — எளியதிலிருந்து முறைசார் வரை',
         items: [
           { emoji: '🗣️', fr: 'mais', ta: 'ஆனால்' },
           { emoji: '😮', fr: 'pourtant', ta: 'இருந்தபோதிலும்' },
@@ -30,11 +30,12 @@ export default [
       { fr: 'J’aime le thé, mais je préfère le café.', ta: 'எனக்குத் தேநீர் பிடிக்கும், ஆனால் காபி அதிகம் பிடிக்கும்.' },
       { fr: 'Il a étudié ; pourtant, il a échoué.', ta: 'அவன் படித்தான்; இருந்தபோதிலும் தோல்வியடைந்தான்.' },
       { fr: 'Le projet est intéressant ; cependant, il coûte cher.', ta: 'திட்டம் சுவாரஸ்யமானது; இருப்பினும் விலை அதிகம்.' },
-      { fr: 'Elle aime la mer, alors que lui préfère la montagne.', ta: 'அவளுக்குக் கடல் பிடிக்கும், அவனுக்கோ மலை.' }
+      { fr: 'Elle aime la mer, alors que lui préfère la montagne.', ta: 'அவளுக்குக் கடல் பிடிக்கும், அவனுக்கோ மலை.' },
+      { fr: 'Je travaille alors que tu dors !', ta: 'நீ தூங்கும்போது நான் வேலை செய்கிறேன்!' }
     ],
     quiz: [
       { question: 'Il est malade ; ___ , il va au travail. (எதிர்பார்ப்புக்கு மாறாக)', options: ['donc', 'pourtant', 'parce que'], answer: 1 },
-      { question: 'முறைசார் கடிதத்தில் "ஆனால்" —', options: ['mais bon', 'cependant', 'par contre'], answer: 1 },
+      { fr: '« Mais » dans une lettre formelle —', question: 'முறைசார் கடிதத்தில் "ஆனால்" —', options: ['mais bon', 'cependant', 'par contre'], answer: 1 },
       { question: 'Je cuisine ___ tu regardes la télé !', options: ['alors que', 'donc', 'puisque'], answer: 0 }
     ]
   },
@@ -64,7 +65,8 @@ export default [
       { emoji: '🌧️', fr: 'Malgré la pluie, le match a eu lieu.', ta: 'மழை பெய்தபோதிலும் போட்டி நடந்தது.' },
       { emoji: '💸', fr: 'Même si c’est cher, je l’achète.', ta: 'விலை அதிகமாக இருந்தாலும் வாங்குகிறேன்.' },
       { emoji: '😓', fr: 'Bien qu’elle soit malade, elle travaille.', ta: 'உடம்பு சரியில்லாவிட்டாலும் அவள் வேலை செய்கிறாள்.' },
-      { emoji: '🤷', fr: 'Je viens quand même.', ta: 'அப்படியிருந்தும் நான் வருகிறேன்.' }
+      { emoji: '🤷', fr: 'Je viens quand même.', ta: 'அப்படியிருந்தும் நான் வருகிறேன்.' },
+      { fr: 'Même s’il pleut, je sors.', ta: 'மழை பெய்தாலும் வெளியே போவேன்.' }
     ],
     quiz: [
       { question: 'Même s’il ___ froid, on sortira. (faire)', options: ['fait', 'fasse'], answer: 0 },
@@ -99,7 +101,8 @@ export default [
       { fr: 'Si j’ai le temps, je t’appellerai.', ta: 'நேரம் இருந்தால் உன்னை அழைப்பேன்.' },
       { fr: 'S’il pleut, on restera à la maison.', ta: 'மழை பெய்தால் வீட்டிலேயே இருப்போம்.' },
       { fr: 'Si tu as faim, mange quelque chose !', ta: 'பசித்தால் ஏதாவது சாப்பிடு!' },
-      { fr: 'Si on mélange bleu et jaune, on obtient du vert.', ta: 'நீலமும் மஞ்சளும் கலந்தால் பச்சை கிடைக்கும்.' }
+      { fr: 'Si on mélange bleu et jaune, on obtient du vert.', ta: 'நீலமும் மஞ்சளும் கலந்தால் பச்சை கிடைக்கும்.' },
+      { fr: 'Si vous avez des questions, n’hésitez pas.', ta: 'கேள்விகள் இருந்தால் தயங்க வேண்டாம்.' }
     ],
     quiz: [
       { question: 'Si tu ___ , on partira. (vouloir)', options: ['veux', 'voudras', 'voudrais'], answer: 0 },
@@ -121,7 +124,7 @@ export default [
     visuals: [
       {
         type: 'compare',
-        title: 'உண்மை vs கற்பனை',
+        title: 'உண்மை / கற்பனை',
         columns: [
           { title: 'உண்மை (சாத்தியம்)', tone: 'green', items: [{ fr: 'Si j’ai de l’argent, j’achèterai...' }] },
           { title: 'கற்பனை (சாத்தியம் குறைவு)', tone: 'blue', items: [{ fr: 'Si j’avais de l’argent, j’achèterais...' }] }
@@ -132,23 +135,24 @@ export default [
       { emoji: '💰', fr: 'Si j’étais riche, je voyagerais partout.', ta: 'நான் பணக்காரனாக இருந்தால் எங்கும் பயணம் செய்வேன்.' },
       { emoji: '🧑‍🏫', fr: 'Si j’étais toi, j’accepterais.', ta: 'நான் உன் இடத்தில் இருந்தால் ஏற்றுக்கொள்வேன்.' },
       { emoji: '🐦', fr: 'Si je pouvais voler, j’irais en Inde.', ta: 'என்னால் பறக்க முடிந்தால் இந்தியா செல்வேன்.' },
-      { emoji: '🏖️', fr: 'Si nous avions des vacances, nous irions à la mer.', ta: 'விடுமுறை இருந்தால் கடலுக்குச் செல்வோம்.' }
+      { emoji: '🏖️', fr: 'Si nous avions des vacances, nous irions à la mer.', ta: 'விடுமுறை இருந்தால் கடலுக்குச் செல்வோம்.' },
+      { fr: 'Qu’est-ce que tu ferais si tu gagnais au loto ?', ta: 'லாட்டரியில் வென்றால் நீ என்ன செய்வாய்?' }
     ],
     quiz: [
       { question: 'Si j’___ le temps, je lirais plus. (avoir)', options: ['ai', 'avais', 'aurais'], answer: 1 },
       { question: 'S’il faisait beau, nous ___ . (sortir)', options: ['sortirons', 'sortirions', 'sortons'], answer: 1 },
-      { question: 'அறிவுரை: "Si j’étais toi..." —', options: ['நான் நீயாக இருந்தேன்', 'நான் உன் இடத்தில் இருந்தால்', 'நான் உன்னுடன் இருந்தால்'], answer: 1 }
+      { fr: 'Un conseil : « Si j’étais toi… » —', question: 'அறிவுரை: "Si j’étais toi..." —', options: ['நான் நீயாக இருந்தேன்', 'நான் உன் இடத்தில் இருந்தால்', 'நான் உன்னுடன் இருந்தால்'], answer: 1 }
     ]
   },
   {
     id: 26,
     cover: '🗨️',
-    title: 'அறிவிப்புப் பேச்சு மற்றும் கால இணக்கம்',
+    title: 'அறிவிப்புப் பேச்சு மற்றும் கால இணக்கம் (concordance des temps)',
     french: 'Le discours indirect',
     description: 'Il dit que... / Il a dit que... — காலங்கள் எப்படி மாறும்.',
     explanation: [
       'நிகழ்கால அறிவிப்பு வினை (il dit) → காலம் மாறாது: « Je suis fatigué. » → Il dit qu’il est fatigué.',
-      'கடந்தகால அறிவிப்பு வினை (il a dit) → கால இணக்கம்: présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel.',
+      'கடந்தகால அறிவிப்பு வினை (il a dit) → கால இணக்கம் (concordance des temps): présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel.',
       'மற்ற மாற்றங்கள்: je → il, mon → son; aujourd’hui → ce jour-là, demain → le lendemain, hier → la veille. கேள்விகள்: si / ce que / où...; கட்டளை: de + infinitif ("Il m’a dit de partir").'
     ],
     visuals: [
@@ -175,7 +179,7 @@ export default [
     quiz: [
       { question: '« Je suis prêt. » → Il a dit qu’il ___ prêt.', options: ['est', 'était', 'sera'], answer: 1 },
       { question: '« Ferme la porte ! » → Il m’a dit ___ fermer la porte.', options: ['que', 'de', 'si'], answer: 1 },
-      { question: '"demain" → கடந்தகால அறிவிப்பில்', options: ['hier', 'le lendemain', 'la veille'], answer: 1 }
+      { fr: '« demain » → au discours rapporté passé', question: '"demain" → கடந்தகால அறிவிப்பில்', options: ['hier', 'le lendemain', 'la veille'], answer: 1 }
     ]
   },
   {
@@ -187,7 +191,7 @@ export default [
     explanation: [
       'செயப்பாட்டு வினை = être + participe passé (+ par + செய்பவர்): "Ma mère prépare le gâteau." → "Le gâteau est préparé par ma mère."',
       'être இன் காலம் வாக்கியத்தின் காலத்தைக் காட்டும்: est préparé (நிகழ்), a été préparé (கடந்த), sera préparé (எதிர்).',
-      'participle எழுவாய்க்கு ஏற்ப மாறும்: "La lettre est écrite." "Les maisons ont été construites." செய்பவர் தெரியாவிட்டால் "on" பயன்படுத்தலாம்: "On a volé ma voiture."'
+      'participe passé எழுவாய்க்கு (sujet) ஏற்ப மாறும்: "La lettre est écrite." "Les maisons ont été construites." செய்பவர் தெரியாவிட்டால் "on" பயன்படுத்தலாம்: "On a volé ma voiture."'
     ],
     visuals: [
       {
@@ -210,7 +214,7 @@ export default [
     quiz: [
       { question: 'La lettre ___ écrite par Paul.', options: ['a', 'est', 'avait'], answer: 1 },
       { question: 'Les résultats ont été ___ . (publier)', options: ['publié', 'publiés', 'publiées'], answer: 1 },
-      { question: 'செயப்பாட்டு வினையில் செய்பவர் —', options: ['pour', 'par', 'avec'], answer: 1 }
+      { fr: 'À la voix passive, celui qui fait l’action —', question: 'செயப்பாட்டு வினையில் செய்பவர் —', options: ['pour', 'par', 'avec'], answer: 1 }
     ]
   },
   {
@@ -221,7 +225,7 @@ export default [
     description: 'en + -ant — ஒரே நேரத்தில், வழிமுறை, நிபந்தனை.',
     explanation: [
       'உருவாக்கம்: nous வடிவம் - "ons" + "ant", முன்னால் "en": nous chantons → en chantant. ஒழுங்கற்றவை: en étant, en ayant, en sachant.',
-      'இரண்டு செயல்களுக்கும் ஒரே எழுவாய் இருக்க வேண்டும்: "Il chante en se douchant." (அவனே குளிக்கிறான், அவனே பாடுகிறான்).',
+      'இரண்டு செயல்களுக்கும் ஒரே எழுவாய் (sujet) இருக்க வேண்டும்: "Il chante en se douchant." (அவனே குளிக்கிறான், அவனே பாடுகிறான்).',
       'பொருள்கள்: ஒரே நேரம் (en marchant), வழிமுறை (C’est en lisant qu’on apprend), நிபந்தனை (En partant tôt, tu arriveras à l’heure), "tout en" = எதிர்மறை (Tout en étant riche, il est simple).'
     ],
     visuals: [
@@ -239,12 +243,13 @@ export default [
       { fr: 'Je fais la cuisine en écoutant la radio.', ta: 'வானொலி கேட்டுக்கொண்டே சமைக்கிறேன்.' },
       { fr: 'C’est en pratiquant qu’on progresse.', ta: 'பயிற்சியால்தான் முன்னேற முடியும்.' },
       { fr: 'En prenant le métro, tu gagneras du temps.', ta: 'மெட்ரோவில் சென்றால் நேரம் மிச்சமாகும்.' },
-      { fr: 'Il est tombé en courant.', ta: 'ஓடும்போது அவன் விழுந்தான்.' }
+      { fr: 'Il est tombé en courant.', ta: 'ஓடும்போது அவன் விழுந்தான்.' },
+      { fr: 'Ne téléphone pas en conduisant !', ta: 'கார் ஓட்டும்போது தொலைபேசாதே!' }
     ],
     quiz: [
       { question: 'boire → en ___', options: ['boivant', 'buvant', 'boirant'], answer: 1 },
       { question: 'avoir → en ___', options: ['avant', 'ayant', 'aiant'], answer: 1 },
-      { question: '"En travaillant, tu réussiras" — gérondif இங்கே எதைக் காட்டுகிறது?', options: ['நிபந்தனை / வழிமுறை', 'கடந்த காலம்', 'எதிர்மறை'], answer: 0 }
+      { question: '"En travaillant, tu réussiras" — gérondif இங்கே எதைக் காட்டுகிறது?', options: ['நிபந்தனை / வழிமுறை', 'கடந்த காலம்', 'எதிர்மறை (négation)'], answer: 0 }
     ]
   },
   {
@@ -256,12 +261,12 @@ export default [
     explanation: [
       'participe présent (-ant, "en" இல்லாமல்) எழுத்து மொழியில் "qui + வினை" க்குப் பதில்: "les étudiants parlant français" = "les étudiants qui parlent français".',
       'காரணத்தைக் காட்ட: "Étant malade, il n’est pas venu." (உடம்பு சரியில்லாததால் வரவில்லை). "Ayant faim, j’ai mangé."',
-      'இது மாறாது (பால்/எண் இணக்கம் இல்லை): "une femme parlant trois langues". Gérondif உடன் வேறுபாடு: gérondif = வினையுடன் தொடர்பு; participe = பெயர்ச்சொல்லுடன் தொடர்பு.'
+      'இது மாறாது (பால்/எண் இணக்கம் (accord) இல்லை): "une femme parlant trois langues". Gérondif உடன் வேறுபாடு: gérondif = வினையுடன் தொடர்பு; participe = பெயர்ச்சொல்லுடன் தொடர்பு.'
     ],
     visuals: [
       {
         type: 'compare',
-        title: 'Gérondif vs Participe présent',
+        title: 'Gérondif அல்லது Participe présent?',
         columns: [
           { title: 'Gérondif (en + -ant)', tone: 'blue', items: [{ fr: 'J’ai vu Marie en sortant.', ta: 'நான் வெளியே வரும்போது' }] },
           { title: 'Participe présent', tone: 'green', items: [{ fr: 'J’ai vu Marie sortant du cinéma.', ta: 'மேரி வெளியே வரும்போது' }] }
@@ -272,11 +277,12 @@ export default [
       { fr: 'Les personnes ayant un billet peuvent entrer.', ta: 'டிக்கெட் உள்ளவர்கள் உள்ளே வரலாம்.' },
       { fr: 'Étant fatigué, je me suis couché tôt.', ta: 'சோர்வாக இருந்ததால் சீக்கிரம் படுத்தேன்.' },
       { fr: 'Ne sachant pas quoi dire, il est parti.', ta: 'என்ன சொல்வதென்று தெரியாமல் அவன் கிளம்பினான்.' },
-      { fr: 'une maison donnant sur la mer', ta: 'கடலைப் பார்த்த வீடு' }
+      { fr: 'une maison donnant sur la mer', ta: 'கடலைப் பார்த்த வீடு' },
+      { fr: 'Nous cherchons un vendeur parlant tamoul.', ta: 'தமிழ் பேசும் ஒரு விற்பனையாளரைத் தேடுகிறோம்.' }
     ],
     quiz: [
       { question: '"les étudiants parlant tamoul" =', options: ['les étudiants qui parlent tamoul', 'les étudiants en parlant tamoul'], answer: 0 },
-      { question: '"Étant malade, ..." எதைக் காட்டுகிறது?', options: ['காரணம்', 'நோக்கம்', 'எதிர்காலம்'], answer: 0 },
+      { fr: 'Qu’exprime « Étant malade, … » ?', question: '"Étant malade, ..." எதைக் காட்டுகிறது?', options: ['காரணம்', 'நோக்கம்', 'எதிர்காலம்'], answer: 0 },
       { question: 'une fille ___ trois langues', options: ['parlante', 'parlant', 'parlantes'], answer: 1 }
     ]
   },
@@ -313,7 +319,7 @@ export default [
     quiz: [
       { question: '"notamment" —', options: ['குறிப்பாக', 'இருப்பினும்', 'இறுதியாக'], answer: 0 },
       { question: '"c’est-à-dire" —', options: ['அதாவது', 'ஏனென்றால்', 'மாறாக'], answer: 0 },
-      { question: 'ஒரு கதையை முடிக்க —', options: ['D’abord', 'Enfin', 'Ensuite'], answer: 1 }
+      { fr: 'Pour terminer une histoire —', question: 'ஒரு கதையை முடிக்க —', options: ['D’abord', 'Enfin', 'Ensuite'], answer: 1 }
     ]
   },
   {
@@ -323,9 +329,9 @@ export default [
     french: 'La mise en relief : c’est… qui / que',
     description: 'ஒரு பகுதியை முன்னிலைப்படுத்துதல்.',
     explanation: [
-      'எழுவாயை வலியுறுத்த: c’est ... qui: "Paul a cassé le vase." → "C’est Paul qui a cassé le vase." (பால்தான் உடைத்தான்).',
+      'எழுவாயை (sujet) வலியுறுத்த: c’est ... qui: "Paul a cassé le vase." → "C’est Paul qui a cassé le vase." (பால்தான் உடைத்தான்).',
       'மற்ற பகுதிகளை வலியுறுத்த: c’est ... que: "C’est le vase que Paul a cassé." "C’est hier que je l’ai vu."',
-      'சுட்டுப்பெயர்கள் tonique வடிவில்: "C’est moi qui ai raison." (வினை moi க்கு ஏற்ப — "ai"). பன்மை: "Ce sont eux qui..."'
+      'சுட்டுப்பெயர்கள் (pronom) tonique வடிவில்: "C’est moi qui ai raison." (வினை moi க்கு ஏற்ப — "ai"). பன்மை: "Ce sont eux qui..."'
     ],
     visuals: [
       {
@@ -334,7 +340,7 @@ export default [
         parts: [
           { text: 'C’est', ta: '' },
           { text: '[Priya]', ta: 'வலியுறுத்தும் பகுதி' },
-          { text: 'qui', ta: 'எழுவாய் என்றால்' },
+          { text: 'qui', ta: 'எழுவாய் (sujet) என்றால்' },
           { text: 'a gagné.', ta: '' }
         ],
         example: { fr: 'C’est Priya qui a gagné.', ta: 'பிரியாதான் வென்றாள்.' }
@@ -344,7 +350,8 @@ export default [
       { fr: 'C’est moi qui paie.', ta: 'நான்தான் பணம் செலுத்துகிறேன்.' },
       { fr: 'C’est à Paris que je l’ai rencontrée.', ta: 'பாரிஸில்தான் அவளைச் சந்தித்தேன்.' },
       { fr: 'C’est pour toi que je fais ça.', ta: 'உனக்காகத்தான் இதைச் செய்கிறேன்.' },
-      { fr: 'Ce sont mes parents qui m’ont aidé.', ta: 'என் பெற்றோர்தான் எனக்கு உதவினார்கள்.' }
+      { fr: 'Ce sont mes parents qui m’ont aidé.', ta: 'என் பெற்றோர்தான் எனக்கு உதவினார்கள்.' },
+      { fr: 'C’est grâce à toi que j’ai réussi.', ta: 'உன்னால்தான் வெற்றி பெற்றேன்.' }
     ],
     quiz: [
       { question: 'C’est Marie ___ a appelé.', options: ['que', 'qui', 'dont'], answer: 1 },
@@ -360,7 +367,7 @@ export default [
     description: 'au cas où, à condition que, en cas de, supposons que.',
     explanation: [
       '"si" தவிர பிற வழிகள்: au cas où + conditionnel (ஒருவேளை ... என்றால்): "Prends un parapluie au cas où il pleuvrait."',
-      'à condition que / pourvu que + subjonctif (... என்ற நிபந்தனையில்): "Je viens à condition que tu viennes aussi." à condition de + infinitif (அதே எழுவாய்).',
+      'à condition que / pourvu que + subjonctif (... என்ற நிபந்தனையில்): "Je viens à condition que tu viennes aussi." à condition de + infinitif (அதே எழுவாய் (sujet)).',
       'en cas de + பெயர்ச்சொல்: "En cas d’urgence, appelez le 15." supposons que / imaginons que + subjonctif: "Supposons que tu gagnes..."'
     ],
     visuals: [

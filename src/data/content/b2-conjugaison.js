@@ -10,7 +10,7 @@ export default [
     explanation: [
       'Passé composé — முடிந்த நிகழ்வு, இன்றுடன் தொடர்பு (பேச்சு). Passé simple — அதே பொருள், இலக்கியம் / வரலாறு (எழுத்து).',
       'Imparfait — பின்னணி, பழக்கம், விவரணை, நீண்ட செயல்; மேலும் மரியாதை ("Je voulais vous demander...") மற்றும் பரிந்துரை ("Et si on allait au cinéma ?").',
-      'Plus-que-parfait — வேறொரு கடந்த செயலுக்கு முந்தையது. பொருள் மாற்றம்: "Je savais" (தெரிந்திருந்தது) vs "J’ai su" (தெரிந்துகொண்டேன்); "Il devait venir" (வர வேண்டியிருந்தது) vs "Il a dû venir" (வர வேண்டியதாயிற்று / வந்திருக்க வேண்டும்).'
+      'Plus-que-parfait — வேறொரு கடந்த செயலுக்கு முந்தையது. பொருள் மாற்றம்: "Je savais" (தெரிந்திருந்தது), ஆனால் "J’ai su" (தெரிந்துகொண்டேன்); "Il devait venir" (வர வேண்டியிருந்தது), ஆனால் "Il a dû venir" (வர வேண்டியதாயிற்று / வந்திருக்க வேண்டும்).'
     ],
     visuals: [
       {
@@ -33,7 +33,7 @@ export default [
     quiz: [
       { question: '"Et si on allait au restaurant ?" — imparfait இங்கே:', options: ['கடந்த பழக்கம்', 'பரிந்துரை', 'பின்னணி'], answer: 1 },
       { question: '"J’ai connu ma femme en 2010" — connaître + PC =', options: ['தெரிந்திருந்தது', 'சந்தித்தேன் (அறிமுகமானேன்)', 'அறிவேன்'], answer: 1 },
-      { question: 'இலக்கியத்தில் "la voiture dérapa" —', options: ['passé simple', 'imparfait', 'plus-que-parfait'], answer: 0 }
+      { fr: 'En littérature, « la voiture dérapa » —', question: 'இலக்கியத்தில் "la voiture dérapa" —', options: ['passé simple', 'imparfait', 'plus-que-parfait'], answer: 0 }
     ]
   }
 ];

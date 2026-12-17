@@ -1,24 +1,23 @@
 // Validates lesson content against the programme.
 // Run: npm run check:content
 // Loads the data through Vite so `import.meta.glob` in src/data/lessons.js works.
-import { createServer } from 'vite';
+import { openModules } from './vite-load.mjs';
+import { englishIn, fullFormatProblems } from './content-rules.mjs';
 
-const server = await createServer({ mode: 'test',
-  logLevel: 'error',
-  server: { middlewareMode: true },
-  appType: 'custom'
-});
+const vite = await openModules();
+const load = (path) => vite.load(path);
 
 const problems = [];
 const warn = (message) => problems.push(message);
 
 try {
-  const { lessonsByLevel } = await server.ssrLoadModule('/src/data/lessons.js');
-  const { programme, referencedLessonIds } = await server.ssrLoadModule('/src/data/programme.js');
-  const { getLessonVisuals } = await server.ssrLoadModule('/src/data/visuals.js');
+  const { lessonsByLevel } = await load('/src/data/lessons.js');
+  const { programme, referencedLessonIds } = await load('/src/data/programme.js');
+  const { getLessonVisuals } = await load('/src/data/visuals.js');
 
   const VISUAL_TYPES = ['cards', 'table', 'formula', 'timeline', 'compare', 'clocks', 'positions', 'letter'];
   let missingTopics = 0;
+  let twoOptionQuizzes = 0;
 
   for (const [level, lessons] of Object.entries(lessonsByLevel)) {
     const ids = lessons.map((lesson) => lesson.id);
@@ -58,6 +57,12 @@ try {
         for (const e of notes.examples ?? []) if (!e.fr || !e.ta) warn(`${key}: invalid tamilNotes example`);
       }
 
+      // Règle du projet : aucun mot anglais dans les textes (français et tamoul uniquement).
+      for (const message of englishIn(lesson)) warn(`${key}: ${message}`);
+      // Format complet en 18 rubriques : minimums par rubrique, part de tamoul, options, mention brouillon.
+      for (const message of fullFormatProblems(lesson)) warn(`${key}: ${message}`);
+      if ((lesson.quiz ?? []).some((q) => q.options.length < 3)) twoOptionQuizzes += 1;
+
       const vocabKeys = (lesson.vocabulary ?? []).map((item) => item.fr);
       if (new Set(vocabKeys).size !== vocabKeys.length) warn(`${key}: duplicate vocabulary entries`);
 
@@ -88,17 +93,19 @@ try {
     console.log(`${level}: ${lessons.length} lessons, ${topicCount} programme topics`);
   }
 
+  // Information (pas une erreur) : quiz à 2 options, à enrichir lors de la refonte des leçons.
+  if (twoOptionQuizzes) console.log(`${twoOptionQuizzes} lesson(s) have a quiz question with only 2 options (to enrich).`);
   if (missingTopics) console.log(`Programme references ${missingTopics} lesson ids that have no content yet (shown as "coming soon").`);
 
   // The light index used by the app (src/data/lesson-index.json) must match the content.
   const { renderLessonIndex } = await import('./build-lesson-index.mjs');
   const { readFileSync } = await import('node:fs');
   const indexFile = new URL('../src/data/lesson-index.json', import.meta.url);
-  if (readFileSync(indexFile, 'utf8') !== (await renderLessonIndex(server))) {
+  if (readFileSync(indexFile, 'utf8') !== (await renderLessonIndex(vite.server()))) {
     warn('src/data/lesson-index.json is out of date: run "npm run build:index"');
   }
 } finally {
-  await server.close();
+  await vite.close();
 }
 
 if (problems.length) {

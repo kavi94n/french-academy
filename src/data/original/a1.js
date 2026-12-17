@@ -22,17 +22,17 @@ const A1 = [
     ],
     quiz: [
       {
-        question: '"ç" எந்த ஒலியைக் குறிக்கிறது?',
+        fr: 'Quel son représente « ç » ?', question: '"ç" எந்த ஒலியைக் குறிக்கிறது?',
         options: ['க', 'ஸ', 'ச', 'ஷ'],
         answer: 1
       },
       {
-        question: '"petit" என்ற சொல்லில் எந்த எழுத்து உச்சரிக்கப்படுவதில்லை?',
+        fr: 'Dans « petit », quelle lettre ne se prononce pas ?', question: '"petit" என்ற சொல்லில் எந்த எழுத்து உச்சரிக்கப்படுவதில்லை?',
         options: ['p', 'e', 'கடைசி t', 'i'],
         answer: 2
       },
       {
-        question: 'பிரெஞ்சு எழுத்துக்களில் எத்தனை எழுத்துக்கள் உள்ளன?',
+        fr: 'Combien de lettres y a-t-il dans l’alphabet français ?', question: 'பிரெஞ்சு எழுத்துக்களில் எத்தனை எழுத்துக்கள் உள்ளன?',
         options: ['24', '26', '28', '30'],
         answer: 1
       }
@@ -45,13 +45,13 @@ const A1 = [
     description: 'Bonjour, Bonsoir, Salut, Au revoir...',
     explanation: [
       '"Bonjour" (வணக்கம்) பகலில் எல்லோருக்கும் பயன்படுத்தலாம். மாலையில் "Bonsoir" சொல்லுங்கள்.',
-      '"Salut" நண்பர்களுக்கு மட்டும் — இது முறைசாரா (informal) வாழ்த்து.',
+      '"Salut" நண்பர்களுக்கு மட்டும் — இது முறைசாரா வாழ்த்து.',
       'விடைபெறும்போது "Au revoir" அல்லது "À bientôt" (விரைவில் சந்திப்போம்) சொல்லுங்கள்.'
     ],
     vocabulary: [
       { fr: 'Bonjour', ta: 'வணக்கம் (காலை/பகல்)' },
       { fr: 'Bonsoir', ta: 'மாலை வணக்கம்' },
-      { fr: 'Salut', ta: 'ஹாய் (நண்பர்களுக்கு)' },
+      { fr: 'Salut', ta: 'வணக்கம் (நண்பர்களுக்கு, எளிய நடை)' },
       { fr: 'Au revoir', ta: 'போய் வருகிறேன்' },
       { fr: 'Merci', ta: 'நன்றி' },
       { fr: 'Comment allez-vous ?', ta: 'நீங்கள் எப்படி இருக்கிறீர்கள்? (மரியாதை)' },
@@ -59,17 +59,17 @@ const A1 = [
     ],
     quiz: [
       {
-        question: 'மாலையில் ஒருவரைச் சந்திக்கும்போது என்ன சொல்வீர்கள்?',
+        fr: 'Que dites-vous quand vous rencontrez quelqu’un le soir ?', question: 'மாலையில் ஒருவரைச் சந்திக்கும்போது என்ன சொல்வீர்கள்?',
         options: ['Bonjour', 'Bonsoir', 'Bonne nuit', 'Merci'],
         answer: 1
       },
       {
-        question: 'நண்பருக்கு மட்டும் பயன்படுத்தும் வாழ்த்து எது?',
+        fr: 'Quelle salutation utilise-t-on seulement avec un ami ?', question: 'நண்பருக்கு மட்டும் பயன்படுத்தும் வாழ்த்து எது?',
         options: ['Salut', 'Bonsoir', 'Au revoir', 'Comment allez-vous ?'],
         answer: 0
       },
       {
-        question: '"நன்றி" என்பதற்கான பிரெஞ்சுச் சொல் எது?',
+        fr: 'Quel mot dit-on pour remercier quelqu’un ?', question: '"நன்றி" என்பதற்கான பிரெஞ்சுச் சொல் எது?',
         options: ['Pardon', 'Merci', 'Salut', 'Bienvenue'],
         answer: 1
       }
@@ -95,17 +95,17 @@ const A1 = [
     ],
     quiz: [
       {
-        question: '"எனக்கு 30 வயது" என்பதன் சரியான பிரெஞ்சு வடிவம் எது?',
+        fr: 'Comment dit-on correctement « J’ai 30 ans » ?', question: '"எனக்கு 30 வயது" என்பதன் சரியான பிரெஞ்சு வடிவம் எது?',
         options: ['Je suis 30 ans.', 'J’ai 30 ans.', 'Je 30 ans.', 'J’ai 30 années.'],
         answer: 1
       },
       {
-        question: '"Je m’appelle Kumar" என்பதன் பொருள் என்ன?',
+        fr: 'Que veut dire « Je m’appelle Kumar » ?', question: '"Je m’appelle Kumar" என்பதன் பொருள் என்ன?',
         options: ['நான் குமாரை அழைக்கிறேன்', 'என் பெயர் குமார்', 'குமார் என் நண்பர்', 'நான் குமாருடன் இருக்கிறேன்'],
         answer: 1
       },
       {
-        question: '"நான் சென்னையில் வசிக்கிறேன்" — சரியான வாக்கியம்?',
+        fr: '« J’habite à Chennai » — quelle est la bonne phrase ?', question: '"நான் சென்னையில் வசிக்கிறேன்" — சரியான வாக்கியம்?',
         options: ['J’habite à Chennai.', 'Je suis Chennai.', 'J’ai Chennai.', 'Je viens Chennai.'],
         answer: 0
       }
@@ -132,17 +132,17 @@ const A1 = [
     ],
     quiz: [
       {
-        question: '"quatre-vingts" எந்த எண்?',
+        fr: '« quatre-vingts », c’est quel nombre ?', question: '"quatre-vingts" எந்த எண்?',
         options: ['40', '24', '80', '90'],
         answer: 2
       },
       {
-        question: '"mardi" எந்த நாள்?',
+        fr: '« mardi », c’est quel jour ?', question: '"mardi" எந்த நாள்?',
         options: ['திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்'],
         answer: 1
       },
       {
-        question: 'மே 1 ஐ பிரெஞ்சில் எப்படிச் சொல்வது?',
+        fr: 'Comment dit-on « le 1er mai » en français ?', question: 'மே 1 ஐ பிரெஞ்சில் எப்படிச் சொல்வது?',
         options: ['le un mai', 'le premier mai', 'le première mai', 'mai un'],
         answer: 1
       }
@@ -150,7 +150,7 @@ const A1 = [
   },
   {
     id: 5,
-    title: 'தனிப்பட்ட சுட்டுப்பெயர்கள்',
+    title: 'தனிப்பட்ட சுட்டுப்பெயர்கள் (pronom)',
     french: 'Les pronoms personnels',
     description: 'Je, Tu, Il, Elle, Nous, Vous, Ils, Elles.',
     explanation: [
@@ -168,17 +168,17 @@ const A1 = [
     ],
     quiz: [
       {
-        question: 'ஆசிரியரிடம் பேசும்போது எந்தச் சுட்டுப்பெயர் பொருத்தமானது?',
+        fr: 'Quel pronom utilise-t-on pour parler à un professeur ?', question: 'ஆசிரியரிடம் பேசும்போது எந்தச் சுட்டுப்பெயர் (pronom) பொருத்தமானது?',
         options: ['tu', 'vous', 'il', 'nous'],
         answer: 1
       },
       {
-        question: 'இரண்டு பெண்களையும் ஒரு ஆணையும் குறிக்க எது?',
+        fr: 'Quel pronom pour deux femmes et un homme ?', question: 'இரண்டு பெண்களையும் ஒரு ஆணையும் குறிக்க எது?',
         options: ['elles', 'ils', 'nous', 'elle'],
         answer: 1
       },
       {
-        question: '"Nous" என்பதன் பொருள்?',
+        fr: 'Que veut dire « Nous » ?', question: '"Nous" என்பதன் பொருள்?',
         options: ['நீங்கள்', 'அவர்கள்', 'நாங்கள்', 'நான்'],
         answer: 2
       }
@@ -214,7 +214,7 @@ const A1 = [
         answer: 1
       },
       {
-        question: '"எனக்குத் தாகமாக இருக்கிறது" —',
+        fr: '« J’ai soif » — la bonne phrase —', question: '"எனக்குத் தாகமாக இருக்கிறது" —',
         options: ['Je suis soif.', 'J’ai soif.', 'Je soif.', 'J’ai faim.'],
         answer: 1
       },
@@ -250,12 +250,12 @@ const A1 = [
         answer: 1
       },
       {
-        question: '"école" முன் வரும் சரியான வடிவம்?',
+        fr: 'Quelle est la bonne forme devant « école » ?', question: '"école" முன் வரும் சரியான வடிவம்?',
         options: ['le école', 'la école', 'l’école', 'les école'],
         answer: 2
       },
       {
-        question: '"ஒரு புத்தகம்" —',
+        fr: '« Un livre » — la bonne forme —', question: '"ஒரு புத்தகம்" —',
         options: ['une livre', 'un livre', 'le livres', 'des livre'],
         answer: 1
       }
@@ -300,7 +300,7 @@ const A1 = [
     id: 9,
     title: 'குடும்பம்',
     french: 'La famille',
-    description: 'குடும்ப உறுப்பினர்கள் மற்றும் உடைமைச் சொற்கள் (mon, ma, mes).',
+    description: 'குடும்ப உறுப்பினர்கள் மற்றும் உடைமைச் (possession) சொற்கள் (mon, ma, mes).',
     explanation: [
       'குடும்பச் சொற்கள்: le père (அப்பா), la mère (அம்மா), le frère (சகோதரன்), la sœur (சகோதரி).',
       'உடைமைச் சொற்கள் (adjectifs possessifs) உடைமையாளரின் பாலுக்கு அல்ல, பொருளின் பாலுக்கு ஏற்ப மாறும்: mon père, ma mère, mes parents.',
@@ -316,17 +316,17 @@ const A1 = [
     ],
     quiz: [
       {
-        question: '"என் அம்மா" —',
+        fr: '« Ma mère » — la bonne forme —', question: '"என் அம்மா" —',
         options: ['mon mère', 'ma mère', 'mes mère', 'me mère'],
         answer: 1
       },
       {
-        question: '"என் பெற்றோர்" —',
+        fr: '« Mes parents » — la bonne forme —', question: '"என் பெற்றோர்" —',
         options: ['mon parents', 'ma parents', 'mes parents', 'mon parent'],
         answer: 2
       },
       {
-        question: 'பிரியா சொல்கிறாள்: "C’est son frère." இதன் பொருள்?',
+        fr: 'Priya dit : « C’est son frère. » Que veut dire cette phrase ?', question: 'பிரியா சொல்கிறாள்: "C’est son frère." இதன் பொருள்?',
         options: ['அது அவளுடைய சகோதரி', 'அது அவனுடைய/அவளுடைய சகோதரன்', 'அது என் சகோதரன்', 'அது உன் சகோதரன்'],
         answer: 1
       }
@@ -336,10 +336,10 @@ const A1 = [
     id: 10,
     title: 'நிறங்களும் உடைகளும்',
     french: 'Les couleurs et les vêtements',
-    description: 'நிறங்கள், உடைகள் மற்றும் பெயரடைகளின் இணக்கம்.',
+    description: 'நிறங்கள், உடைகள் மற்றும் பெயரடைகளின் (adjectif) இணக்கம் (accord).',
     explanation: [
       'பிரெஞ்சில் நிறம் பெரும்பாலும் பெயர்ச்சொல்லுக்குப் பின்னால் வரும்: "une robe rouge" (ஒரு சிவப்பு உடை).',
-      'பெயரடை பெயர்ச்சொல்லின் பால், எண்ணுக்கு ஏற்ப மாறும்: பெண்பாலுக்கு "-e", பன்மைக்கு "-s" சேர்க்கவும்: un pantalon vert → une chemise verte → des chaussures vertes.',
+      'பெயரடை (adjectif) பெயர்ச்சொல்லின் பால், எண்ணுக்கு ஏற்ப மாறும்: பெண்பாலுக்கு "-e", பன்மைக்கு "-s" சேர்க்கவும்: un pantalon vert → une chemise verte → des chaussures vertes.',
       '"-e" இல் முடியும் நிறங்கள் (rouge, jaune, rose) பெண்பாலில் மாறாது. "blanc" → "blanche" என்பது ஒழுங்கற்றது. "marron", "orange" ஒருபோதும் மாறாது.'
     ],
     vocabulary: [
@@ -363,7 +363,7 @@ const A1 = [
         answer: 3
       },
       {
-        question: 'சரியான வாக்கியம் எது?',
+        fr: 'Quelle est la phrase correcte ?', question: 'சரியான வாக்கியம் எது?',
         options: ['un bleu pantalon', 'un pantalon bleu', 'une pantalon bleue', 'un pantalon bleus'],
         answer: 1
       }
@@ -376,7 +376,7 @@ const A1 = [
     description: 'உணவுச் சொற்கள், விருப்பங்கள் மற்றும் "pas de".',
     explanation: [
       'பொதுவான விருப்பு வெறுப்புகளுக்கு aimer / adorer / détester + le, la, les: "J’aime le thé", "Je déteste les oignons".',
-      'எதிர்மறையில் du, de la, des எல்லாம் "de" ஆக மாறும்: "Je mange du poulet" → "Je ne mange pas de poulet".',
+      'எதிர்மறையில் (négation) du, de la, des எல்லாம் "de" ஆக மாறும்: "Je mange du poulet" → "Je ne mange pas de poulet".',
       'பசி, தாகம்: "J’ai faim" (எனக்குப் பசிக்கிறது), "J’ai soif" (எனக்குத் தாகம்).'
     ],
     vocabulary: [
@@ -400,7 +400,7 @@ const A1 = [
         answer: 2
       },
       {
-        question: '"les légumes" என்றால்?',
+        fr: 'Que sont « les légumes » ?', question: '"les légumes" என்றால்?',
         options: ['பழங்கள்', 'காய்கறிகள்', 'இனிப்புகள்', 'பானங்கள்'],
         answer: 1
       }
@@ -431,12 +431,12 @@ const A1 = [
         answer: 1
       },
       {
-        question: '"Il est quatre heures moins le quart" — மணி என்ன?',
+        fr: '« Il est quatre heures moins le quart » — quelle heure est-il ?', question: '"Il est quatre heures moins le quart" — மணி என்ன?',
         options: ['4:15', '4:45', '3:45', '3:15'],
         answer: 2
       },
       {
-        question: 'நண்பகல் 12 மணி —',
+        fr: 'Douze heures en milieu de journée —', question: 'நண்பகல் 12 மணி —',
         options: ['minuit', 'midi', 'douze', 'le soir'],
         answer: 1
       }
@@ -444,11 +444,11 @@ const A1 = [
   },
   {
     id: 13,
-    title: 'எதிர்மறை மற்றும் கேள்விகள்',
+    title: 'எதிர்மறை (négation) மற்றும் கேள்விகள்',
     french: 'La négation et les questions',
     description: 'ne ... pas, Est-ce que, மற்றும் கேள்விச் சொற்கள்.',
     explanation: [
-      'எதிர்மறை: வினைச்சொல்லை "ne ... pas" இரண்டு பக்கமும் சூழ்ந்து வரும்: "Je parle" → "Je ne parle pas". உயிரெழுத்துக்கு முன் "ne" → "n’": "Je n’aime pas".',
+      'எதிர்மறை (négation): வினைச்சொல்லை "ne ... pas" இரண்டு பக்கமும் சூழ்ந்து வரும்: "Je parle" → "Je ne parle pas". உயிரெழுத்துக்கு முன் "ne" → "n’": "Je n’aime pas".',
       'கேள்வி கேட்க மூன்று வழிகள்: குரல் உயர்த்தி (Tu parles français ?), "Est-ce que" (Est-ce que tu parles français ?), அல்லது இடம் மாற்றி (Parles-tu français ?).',
       'கேள்விச் சொற்கள்: qui (யார்), quoi / que (என்ன), où (எங்கே), quand (எப்போது), comment (எப்படி), pourquoi (ஏன்), combien (எவ்வளவு).'
     ],
@@ -462,7 +462,7 @@ const A1 = [
     ],
     quiz: [
       {
-        question: '"எனக்குப் புரியவில்லை" —',
+        fr: '« Je ne comprends pas » — la bonne phrase —', question: '"எனக்குப் புரியவில்லை" —',
         options: ['Je comprends pas ne.', 'Je ne comprends pas.', 'Je pas comprends.', 'Ne je comprends pas.'],
         answer: 1
       },
@@ -472,12 +472,12 @@ const A1 = [
         answer: 1
       },
       {
-        question: '"où" என்பதன் பொருள்?',
+        fr: 'Que veut dire « où » ?', question: '"où" என்பதன் பொருள்?',
         options: ['எப்போது', 'யார்', 'எங்கே', 'ஏன்'],
         answer: 2
       },
       {
-        question: '"ஏன்?" என்று கேட்க —',
+        fr: 'Pour demander « pourquoi ? » —', question: '"ஏன்?" என்று கேட்க —',
         options: ['Comment ?', 'Pourquoi ?', 'Combien ?', 'Quand ?'],
         answer: 1
       }

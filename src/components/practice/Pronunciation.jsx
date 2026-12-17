@@ -3,10 +3,12 @@ import SpeakButton from '../SpeakButton';
 import { bestPronunciationScore, buildPronunciation } from '../../lib/exercises';
 import { canListen, listenFrench, speechErrorMessage } from '../../lib/speech';
 
+// Ce que dit la comparaison : seulement si la reconnaissance du navigateur a compris le mot. Ce n'est
+// pas une note de prononciation (aucun système d'évaluation validé de l'accent), donc pas de pourcentage.
 function verdict(score) {
-  if (score >= 85) return { text: 'மிகச் சிறப்பு! 🌟', kind: 'success' };
-  if (score >= 60) return { text: 'நல்லது! இன்னும் ஒருமுறை முயலுங்கள்.', kind: 'success' };
-  return { text: 'மீண்டும் கேட்டு, மெதுவாகச் சொல்லுங்கள்.', kind: 'error' };
+  if (score >= 85) return { text: '✓ உலாவி சரியாகப் புரிந்துகொண்டது! 🌟', kind: 'success' };
+  if (score >= 60) return { text: 'உலாவி ஏறக்குறையப் புரிந்துகொண்டது. இன்னும் ஒருமுறை முயலுங்கள்.', kind: 'success' };
+  return { text: 'உலாவி வேறு சொல்லைக் கேட்டது. மீண்டும் கேட்டு, மெதுவாகச் சொல்லுங்கள்.', kind: 'error' };
 }
 
 // Prononcer : la reconnaissance vocale du navigateur (fr-FR) compare ce qu'elle entend à la cible.
@@ -75,8 +77,9 @@ function Pronunciation({ vocabulary, onRestart }) {
       {error && <p className="hint error" role="alert">{error}</p>}
       {heard && (
         <div role="status">
-          <p>கேட்டது: <strong lang="fr">«{heard.text}»</strong> · {heard.score}%</p>
+          <p>உலாவி புரிந்துகொண்டது: <strong lang="fr">«{heard.text}»</strong></p>
           <p className={`hint ${result.kind}`}>{result.text}</p>
+          <p className="hint small">இது உச்சரிப்புக்கான மதிப்பெண் அல்ல: உலாவியின் குரல் அடையாளம் புரிந்துகொண்டதை மட்டும் காட்டுகிறது.</p>
         </div>
       )}
       <button type="button" className="secondary-button" onClick={() => { setIndex((i) => i + 1); setHeard(null); setError(''); }}>

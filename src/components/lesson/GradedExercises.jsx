@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import SpeakButton from '../SpeakButton';
 import { gradeTyped } from '../../lib/exercises';
+import { ExerciseFeedback } from '../practice/ExerciseFeedback';
+import { outcomeOf } from '../../lib/exercise-outcome';
+import { useReviewRecorder } from '../../hooks/useReviewRecorder';
 
 const LEVELS = [
   { key: 'easy', label: '🟢 எளிது' },
@@ -18,9 +21,14 @@ const TYPE_HINT = {
 function Exercise({ exercise, index }) {
   const [value, setValue] = useState('');
   const [result, setResult] = useState(null); // 'correct' | 'accents' | 'wrong'
+  const recordMistake = useReviewRecorder();
 
-  function check(outcome) {
+  // given : ce que l'élève a répondu (texte écrit, ou option choisie).
+  function check(outcome, given) {
     setResult(outcome);
+    if (outcome !== 'wrong') return;
+    const answer = exercise.type === 'choice' ? exercise.options[exercise.answer] : exercise.answer;
+    recordMistake({ fr: answer, ta: exercise.prompt, wrong: given });
   }
 
   return (
@@ -37,7 +45,7 @@ function Exercise({ exercise, index }) {
               className={`quiz-option ${result && optionIndex === exercise.answer ? 'correct' : ''} ${result === 'wrong' && optionIndex === value ? 'wrong' : ''}`}
               onClick={() => {
                 setValue(optionIndex);
-                check(optionIndex === exercise.answer ? 'correct' : 'wrong');
+                check(optionIndex === exercise.answer ? 'correct' : 'wrong', option);
               }}>
               {option}
             </button>
@@ -46,16 +54,16 @@ function Exercise({ exercise, index }) {
       ) : (
         <form className="graded-form" onSubmit={(event) => {
           event.preventDefault();
-          if (value.trim()) check(gradeTyped(value, exercise));
+          if (value.trim()) check(gradeTyped(value, exercise), value);
         }}>
           <input className="auth-input" lang="fr" autoComplete="off" autoCapitalize="off" spellCheck={false}
             aria-label={`விடை ${index + 1}`} value={value} readOnly={Boolean(result)}
             onChange={(event) => setValue(event.target.value)} />
-          {!result && <button type="submit" className="secondary-button" disabled={!value.trim()}>சரிபார்</button>}
+          {!result && <button type="submit" className="primary-button" disabled={!value.trim()}>சரிபார்</button>}
         </form>
       )}
       {result && (
-        <div className={`graded-correction ${result === 'wrong' ? 'error' : 'success'}`} role="status">
+        <ExerciseFeedback outcome={outcomeOf(result)} className="graded-correction">
           <p>
             {result === 'correct' ? '✓ சரி!' : result === 'accents' ? '≈ கிட்டத்தட்ட சரி — உச்சரிப்புக் குறிகளைக் கவனியுங்கள்.' : '✗ தவறு.'}{' '}
             {exercise.type !== 'choice' && (
@@ -63,8 +71,8 @@ function Exercise({ exercise, index }) {
             )}
           </p>
           <p className="correction-detail">💡 {exercise.explanation}</p>
-          <button type="button" className="link-button" onClick={() => { setResult(null); setValue(''); }}>மீண்டும் முயல்</button>
-        </div>
+          <button type="button" className="link-button" onClick={() => { setResult(null); setValue(''); }}>🔁 மீண்டும் முயல்</button>
+        </ExerciseFeedback>
       )}
     </li>
   );

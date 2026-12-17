@@ -10,16 +10,16 @@ export default [
     explanation: [
       'எண்ண முடியாத பொருளின் ஒரு பகுதியைக் குறிக்க: du (ஆண்பால்), de la (பெண்பால்), de l’ (உயிரெழுத்து), des (பன்மை): "Je bois du thé", "Je mange de la soupe", "de l’eau".',
       'பொதுவான விருப்பம் → le/la/les ("J’aime le thé"); சாப்பிடும், குடிக்கும் அளவு → du/de la ("Je bois du thé").',
-      'எதிர்மறையிலும் அளவுச் சொற்களுக்குப் பின்னும் → de: "Je ne bois pas de thé", "beaucoup de thé".'
+      'எதிர்மறையிலும் (négation) அளவுச் சொற்களுக்குப் பின்னும் → de: "Je ne bois pas de thé", "beaucoup de thé".'
     ],
     visuals: [
       {
         type: 'compare',
-        title: 'பொது விருப்பம் vs ஒரு பகுதி',
+        title: 'பொது விருப்பம் / ஒரு பகுதி',
         columns: [
           { title: 'le / la / les (பொது)', tone: 'blue', items: [{ emoji: '❤️', fr: 'J’aime le fromage.' }, { emoji: '❤️', fr: 'J’adore la musique.' }] },
           { title: 'du / de la (பகுதி)', tone: 'green', items: [{ emoji: '🧀', fr: 'Je mange du fromage.' }, { emoji: '🎶', fr: 'J’écoute de la musique.' }] },
-          { title: 'pas de (எதிர்மறை)', tone: 'pink', items: [{ emoji: '🚫', fr: 'Je ne mange pas de fromage.' }] }
+          { title: 'pas de (எதிர்மறை — négation)', tone: 'pink', items: [{ emoji: '🚫', fr: 'Je ne mange pas de fromage.' }] }
         ]
       }
     ],
@@ -45,7 +45,7 @@ export default [
     description: 'நிறைய, கொஞ்சம், போதுமான, அதிகம்.',
     explanation: [
       'அளவுச் சொல் + de + பெயர்ச்சொல் (கட்டுரை இல்லாமல்): beaucoup de (நிறைய), peu de (குறைவான), un peu de (கொஞ்சம்), assez de (போதுமான), trop de (அளவுக்கு அதிகம்), plus de (இன்னும் அதிகம்).',
-      '"peu de" (போதாத — எதிர்மறைத் தொனி) vs "un peu de" (கொஞ்சம் — நேர்மறை): "J’ai peu de temps" (நேரம் இல்லை), "J’ai un peu de temps" (கொஞ்சம் நேரம் இருக்கிறது).',
+      '"peu de" (போதாத — எதிர்மறைத் தொனி), ஆனால் "un peu de" (கொஞ்சம் — நேர்மறை): "J’ai peu de temps" (நேரம் இல்லை), "J’ai un peu de temps" (கொஞ்சம் நேரம் இருக்கிறது).',
       'வினையுடன் கூட: "Il travaille beaucoup." "Tu manges trop !" "Je dors assez."'
     ],
     visuals: [
@@ -112,12 +112,12 @@ export default [
   {
     id: 15,
     cover: '🔗',
-    title: 'எளிய தொடர்புச் சுட்டுப்பெயர்கள்',
+    title: 'எளிய தொடர்புச் சுட்டுப்பெயர்கள் (pronom)',
     french: 'Les pronoms relatifs simples : qui, que, où',
     description: 'இரண்டு வாக்கியங்களை ஒன்றாக இணைத்தல்.',
     explanation: [
-      '"qui" — பின்னால் வினைச்சொல் வரும் (எழுவாய்க்குப் பதில்): "J’ai un ami. Il parle russe." → "J’ai un ami qui parle russe."',
-      '"que / qu’" — பின்னால் எழுவாய் + வினை வரும் (செயப்படுபொருளுக்குப் பதில்): "Le gâteau que tu as fait est délicieux."',
+      '"qui" — பின்னால் வினைச்சொல் வரும் (எழுவாய்க்குப் (sujet) பதில்): "J’ai un ami. Il parle russe." → "J’ai un ami qui parle russe."',
+      '"que / qu’" — பின்னால் எழுவாய் (sujet) + வினை வரும் (செயப்படுபொருளுக்குப் (complément) பதில்): "Le gâteau que tu as fait est délicieux."',
       '"où" — இடம் அல்லது நேரம்: "La ville où je suis né." "Le jour où on s’est rencontrés."'
     ],
     visuals: [
@@ -149,12 +149,12 @@ export default [
   {
     id: 16,
     cover: '🗝️',
-    title: 'உடைமைச் சொற்கள் — ஆழமாக',
+    title: 'உடைமைச் (possession) சொற்கள் — ஆழமாக',
     french: 'Les adjectifs possessifs approfondis',
     description: 'son/sa/ses, leur/leurs மற்றும் பொதுவான குழப்பங்கள்.',
     explanation: [
-      'பிரெஞ்சில் உடைமையாளரின் பால் தெரியாது: "son vélo" = அவனுடைய அல்லது அவளுடைய சைக்கிள். தெளிவுக்கு: "son vélo à lui / à elle".',
-      '"leur" (ஒரு பொருள், பல உடைமையாளர்) vs "leurs" (பல பொருள்கள்): "leur maison" (அவர்களுடைய வீடு — ஒன்று), "leurs enfants".',
+      'பிரெஞ்சில் உடைமையாளரின் (possession) பால் தெரியாது: "son vélo" = அவனுடைய அல்லது அவளுடைய சைக்கிள். தெளிவுக்கு: "son vélo à lui / à elle".',
+      '"leur" (ஒரு பொருள், பல உடைமையாளர்), ஆனால் "leurs" (பல பொருள்கள்): "leur maison" (அவர்களுடைய வீடு — ஒன்று), "leurs enfants".',
       'உடல் உறுப்புகளுக்கு பிரதிபலிப்பு வினையுடன் கட்டுரை: "Je me brosse les dents" ("mes dents" அல்ல). "chacun son tour" (ஒவ்வொருவருக்கும் அவர் முறை).'
     ],
     visuals: [
@@ -238,7 +238,7 @@ export default [
     ],
     quiz: [
       { question: '"souvent" —', options: ['எப்போதும்', 'அடிக்கடி', 'அரிதாக'], answer: 1 },
-      { question: 'சரியான வரிசை —', options: ['Je souvent lis.', 'Je lis souvent.', 'Souvent je lis jamais.'], answer: 1 },
+      { fr: 'Le bon ordre —', question: 'சரியான வரிசை —', options: ['Je souvent lis.', 'Je lis souvent.', 'Souvent je lis jamais.'], answer: 1 },
       { question: '"de temps en temps" —', options: ['அவ்வப்போது', 'தினமும்', 'ஒருபோதும் இல்லை'], answer: 0 }
     ]
   },
@@ -249,15 +249,15 @@ export default [
     french: 'Les adverbes de manière en -ment',
     description: 'lent → lentement — "எப்படி" என்பதைக் காட்டுதல்.',
     explanation: [
-      'உருவாக்கம்: பெண்பால் பெயரடை + -ment: lent → lente → lentement (மெதுவாக), heureux → heureuse → heureusement.',
-      'உயிரெழுத்தில் முடியும் பெயரடை: ஆண்பால் + -ment: vrai → vraiment, poli → poliment.',
+      'உருவாக்கம்: பெண்பால் பெயரடை (adjectif) + -ment: lent → lente → lentement (மெதுவாக), heureux → heureuse → heureusement.',
+      'உயிரெழுத்தில் முடியும் பெயரடை (adjectif): ஆண்பால் + -ment: vrai → vraiment, poli → poliment.',
       '-ant / -ent முடிவுகள்: -amment / -emment: courant → couramment (சரளமாக), évident → évidemment. ஒழுங்கற்றவை: bon → bien, mauvais → mal.'
     ],
     visuals: [
       {
         type: 'table',
-        title: 'பெயரடை → வினையடை',
-        headers: ['பெயரடை', 'பெண்பால்', 'வினையடை'],
+        title: 'பெயரடை (adjectif) → வினையடை',
+        headers: ['பெயரடை (adjectif)', 'பெண்பால்', 'வினையடை'],
         rows: [
           ['lent', 'lente', 'lente|ment|'],
           ['doux', 'douce', 'douce|ment|'],
@@ -329,7 +329,7 @@ export default [
     visuals: [
       {
         type: 'compare',
-        title: 'நோக்கி vs இருந்து',
+        title: 'நோக்கி / இருந்து',
         columns: [
           { title: '→ நோக்கி', tone: 'blue', items: [{ fr: 'à Lyon' }, { fr: 'en Italie' }, { fr: 'au Japon' }, { fr: 'chez Paul' }] },
           { title: '← இருந்து', tone: 'green', items: [{ fr: 'de Lyon' }, { fr: 'd’Italie' }, { fr: 'du Japon' }, { fr: 'de chez Paul' }] }
@@ -388,21 +388,21 @@ export default [
   {
     id: 23,
     cover: '👻',
-    title: 'பொதுச் சுட்டுப்பெயர்கள்',
+    title: 'பொதுச் சுட்டுப்பெயர்கள் (pronom)',
     french: 'Les pronoms indéfinis : quelqu’un, personne, rien',
     description: 'யாரோ, யாருமில்லை, ஏதோ, எதுவுமில்லை.',
     explanation: [
       'நேர்மறை: quelqu’un (யாரோ), quelque chose (ஏதோ), tout le monde (எல்லோரும்), tout (எல்லாம்).',
       'எதிர்மறை (ne உடன்): ne ... personne (யாருமில்லை), ne ... rien (எதுவுமில்லை): "Je ne vois personne." "Il ne mange rien."',
-      'எழுவாயாக வந்தால் முன்னால்: "Personne n’est venu." "Rien n’est impossible." பெயரடையுடன் "de": "quelque chose de bon", "rien de spécial".'
+      'எழுவாயாக (sujet) வந்தால் முன்னால்: "Personne n’est venu." "Rien n’est impossible." பெயரடையுடன் (adjectif) "de": "quelque chose de bon", "rien de spécial".'
     ],
     visuals: [
       {
         type: 'compare',
-        title: 'நேர்மறை ↔ எதிர்மறை',
+        title: 'நேர்மறை ↔ எதிர்மறை (négation)',
         columns: [
           { title: 'நேர்மறை', tone: 'green', items: [{ emoji: '🙋', fr: 'quelqu’un' }, { emoji: '🎁', fr: 'quelque chose' }] },
-          { title: 'எதிர்மறை', tone: 'pink', items: [{ emoji: '🚷', fr: 'ne ... personne' }, { emoji: '🫙', fr: 'ne ... rien' }] }
+          { title: 'எதிர்மறை (négation)', tone: 'pink', items: [{ emoji: '🚷', fr: 'ne ... personne' }, { emoji: '🫙', fr: 'ne ... rien' }] }
         ]
       }
     ],
@@ -423,7 +423,7 @@ export default [
   {
     id: 24,
     cover: '🚫',
-    title: 'எதிர்மறையின் பிற வடிவங்கள்',
+    title: 'எதிர்மறையின் (négation) பிற வடிவங்கள்',
     french: 'La négation : ne… jamais, plus, rien, personne',
     description: 'ஒருபோதும் இல்லை, இனி இல்லை, எதுவுமில்லை, யாருமில்லை.',
     explanation: [
@@ -434,8 +434,8 @@ export default [
     visuals: [
       {
         type: 'table',
-        title: 'நேர்மறை → எதிர்மறை',
-        headers: ['நேர்மறை', 'எதிர்மறை'],
+        title: 'நேர்மறை → எதிர்மறை (négation)',
+        headers: ['நேர்மறை', 'எதிர்மறை (négation)'],
         rows: [
           ['toujours / souvent', 'ne ... |jamais|'],
           ['encore (இன்னும்)', 'ne ... |plus|'],
@@ -455,7 +455,7 @@ export default [
     quiz: [
       { question: 'Tu fumes encore ? — Non, je ne fume ___ .', options: ['jamais', 'plus', 'rien'], answer: 1 },
       { question: 'Je n’ai ___ vu Paris. (ஒருபோதும்)', options: ['jamais', 'personne', 'plus'], answer: 0 },
-      { question: 'சரியான வரிசை —', options: ['Je n’ai personne vu.', 'Je n’ai vu personne.', 'Je personne n’ai vu.'], answer: 1 }
+      { fr: 'Le bon ordre —', question: 'சரியான வரிசை —', options: ['Je n’ai personne vu.', 'Je n’ai vu personne.', 'Je personne n’ai vu.'], answer: 1 }
     ]
   },
   {
@@ -465,9 +465,9 @@ export default [
     french: 'L’interrogation avec inversion',
     description: 'Parlez-vous français ? — முறைசார் கேள்வி.',
     explanation: [
-      'வினைச்சொல் + "-" + எழுவாய்ச் சுட்டுப்பெயர்: "Vous parlez" → "Parlez-vous ?" "Tu viens" → "Viens-tu ?" இது முறைசார் / எழுத்து மொழி.',
+      'வினைச்சொல் + "-" + எழுவாய்ச் (sujet) சுட்டுப்பெயர் (pronom): "Vous parlez" → "Parlez-vous ?" "Tu viens" → "Viens-tu ?" இது முறைசார் / எழுத்து மொழி.',
       'வினை உயிரெழுத்தில் முடிந்து il/elle/on வந்தால் "-t-" சேர்க்கவும்: "Parle-t-il ?", "A-t-elle ?", "Va-t-on ?"',
-      'எழுவாய் பெயர்ச்சொல்லாக இருந்தால்: பெயர் + வினை + சுட்டுப்பெயர்: "Marie vient-elle ?" கேள்விச் சொல்லுடன்: "Où habitez-vous ?" "Quand pars-tu ?"'
+      'எழுவாய் (sujet) பெயர்ச்சொல்லாக இருந்தால்: பெயர் + வினை + சுட்டுப்பெயர் (pronom): "Marie vient-elle ?" கேள்விச் சொல்லுடன்: "Où habitez-vous ?" "Quand pars-tu ?"'
     ],
     visuals: [
       {
@@ -488,20 +488,20 @@ export default [
       { fr: 'Votre fils travaille-t-il ici ?', ta: 'உங்கள் மகன் இங்கே வேலை செய்கிறாரா?' }
     ],
     quiz: [
-      { question: '"Tu aimes le cricket ?" → இடமாற்றம்', options: ['Aimes-tu le cricket ?', 'Tu-aimes le cricket ?', 'Aime-t-tu le cricket ?'], answer: 0 },
+      { fr: '« Tu aimes le cricket ? » → avec inversion', question: '"Tu aimes le cricket ?" → இடமாற்றம்', options: ['Aimes-tu le cricket ?', 'Tu-aimes le cricket ?', 'Aime-t-tu le cricket ?'], answer: 0 },
       { question: 'Parle-___-elle tamoul ?', options: ['t', 's', 'il'], answer: 0 },
-      { question: '"Paul vient ?" → முறைசார்', options: ['Vient Paul ?', 'Paul vient-il ?', 'Vient-il Paul ?'], answer: 1 }
+      { fr: '« Paul vient ? » → forme soutenue', question: '"Paul vient ?" → முறைசார்', options: ['Vient Paul ?', 'Paul vient-il ?', 'Vient-il Paul ?'], answer: 1 }
     ]
   },
   {
     id: 26,
     cover: '👫',
-    title: 'être உடன் participe இணக்கம்',
+    title: 'être உடன் participe இணக்கம் (accord)',
     french: 'L’accord du participe passé avec être',
-    description: 'allé, allée, allés, allées — எழுவாய்க்கு ஏற்ப.',
+    description: 'allé, allée, allés, allées — எழுவாய்க்கு (sujet) ஏற்ப.',
     explanation: [
-      'Passé composé இல் "être" உடன் வரும்போது participle எழுவாயின் பால், எண்ணுக்கு ஏற்ப மாறும்: பெண்பால் +e, பன்மை +s.',
-      '"être" உடன் வரும் வினைகள் (DR MRS VANDERTRAMP): devenir, revenir, monter, rester, sortir, venir, aller, naître, descendre, entrer, rentrer, tomber, retourner, arriver, mourir, partir + எல்லாப் பிரதிபலிப்பு வினைகளும்.',
+      'Passé composé இல் "être" உடன் வரும்போது participe passé எழுவாயின் (sujet) பால், எண்ணுக்கு ஏற்ப மாறும்: பெண்பால் +e, பன்மை +s.',
+      '"être" உடன் வரும் வினைகள் (இயக்கம், நிலை மாற்றம் — ஜோடிகளாக நினைவில் வைக்கலாம்): devenir, revenir, monter, rester, sortir, venir, aller, naître, descendre, entrer, rentrer, tomber, retourner, arriver, mourir, partir + எல்லாப் பிரதிபலிப்பு வினைகளும்.',
       'உதாரணம்: il est parti, elle est partie, ils sont partis, elles sont parties. "Nous sommes arrivé(e)s."'
     ],
     visuals: [
@@ -529,18 +529,18 @@ export default [
     quiz: [
       { question: 'Marie est ___ à Paris. (aller)', options: ['allé', 'allée', 'allés'], answer: 1 },
       { question: 'Les garçons sont ___ . (sortir)', options: ['sorti', 'sorties', 'sortis'], answer: 2 },
-      { question: 'எந்த வினை "être" உடன் வரும்?', options: ['manger', 'arriver', 'regarder'], answer: 1 }
+      { fr: 'Quel verbe se conjugue avec « être » ?', question: 'எந்த வினை "être" உடன் வரும்?', options: ['manger', 'arriver', 'regarder'], answer: 1 }
     ]
   },
   {
     id: 27,
     cover: '🧩',
-    title: 'avoir உடன் participe இணக்கம்',
+    title: 'avoir உடன் participe இணக்கம் (accord)',
     french: 'L’accord du participe passé : introduction avec avoir',
     description: 'பொதுவாக மாறாது — ஆனால் COD முன்னால் வந்தால்...',
     explanation: [
-      '"avoir" உடன் participle பொதுவாக மாறாது: "Elle a mangé", "Ils ont mangé" — எழுவாய்க்கு ஏற்ப மாறாது!',
-      'விதிவிலக்கு: நேரடிச் செயப்படுபொருள் (COD) வினைக்கு முன்னால் வந்தால், participle அதற்கு ஏற்ப மாறும்: "J’ai acheté la robe" → "Je l’ai achetée."',
+      '"avoir" உடன் participe passé பொதுவாக மாறாது: "Elle a mangé", "Ils ont mangé" — எழுவாய்க்கு (sujet) ஏற்ப மாறாது!',
+      'விதிவிலக்கு: நேரடிச் செயப்படுபொருள் (COD) வினைக்கு முன்னால் வந்தால், participe passé அதற்கு ஏற்ப மாறும்: "J’ai acheté la robe" → "Je l’ai achetée."',
       'que உடனும்: "La robe que j’ai achetée." "Les fleurs que tu as offertes." (பொருள் முன்னால் உள்ளது).'
     ],
     visuals: [
@@ -549,7 +549,7 @@ export default [
         title: 'COD எங்கே?',
         columns: [
           { title: 'COD பின்னால் → மாற்றமில்லை', tone: 'blue', items: [{ fr: 'J’ai vu la tour Eiffel.' }, { fr: 'Elle a pris les clés.' }] },
-          { title: 'COD முன்னால் → இணக்கம்', tone: 'pink', items: [{ fr: 'Je l’ai vue.' }, { fr: 'Elle les a prises.' }] }
+          { title: 'COD முன்னால் → இணக்கம் (accord)', tone: 'pink', items: [{ fr: 'Je l’ai vue.' }, { fr: 'Elle les a prises.' }] }
         ]
       }
     ],
@@ -557,7 +557,8 @@ export default [
       { fr: 'Elles ont fini.', ta: 'அவர்கள் முடித்துவிட்டனர் (மாற்றமில்லை).' },
       { fr: 'Ta lettre ? Je l’ai lue.', ta: 'உன் கடிதமா? அதைப் படித்துவிட்டேன்.' },
       { fr: 'Les photos que j’ai prises', ta: 'நான் எடுத்த புகைப்படங்கள்' },
-      { fr: 'Tes clés ? Je les ai trouvées.', ta: 'உன் சாவிகளா? அவற்றைக் கண்டுபிடித்தேன்.' }
+      { fr: 'Tes clés ? Je les ai trouvées.', ta: 'உன் சாவிகளா? அவற்றைக் கண்டுபிடித்தேன்.' },
+      { fr: 'Ma mère ? Je lui ai téléphoné.', ta: 'என் அம்மாவா? அவருக்குத் தொலைபேசினேன் (lui → மாற்றமில்லை).' }
     ],
     quiz: [
       { question: 'Mes sœurs ont ___ un film. (regarder)', options: ['regardé', 'regardées', 'regardés'], answer: 0 },
@@ -574,7 +575,7 @@ export default [
     explanation: [
       'சில வினைகளுக்குப் பின் நேரடியாக infinitif வரும் (முன்னிடைச் சொல் இல்லாமல்): aimer, adorer, détester, préférer, vouloir, pouvoir, devoir, savoir, aller, espérer.',
       '"J’aime lire." "Je sais conduire." (எனக்கு ஓட்டத் தெரியும்). "J’espère venir."',
-      'எதிர்மறை: ne ... pas முதல் வினையைச் சுற்றி: "Je ne veux pas partir." சுட்டுப்பெயர் infinitif க்கு முன்: "Je veux le voir."'
+      'எதிர்மறை (négation): ne ... pas முதல் வினையைச் சுற்றி: "Je ne veux pas partir." சுட்டுப்பெயர் (pronom) infinitif க்கு முன்: "Je veux le voir."'
     ],
     visuals: [
       {
@@ -597,8 +598,8 @@ export default [
     ],
     quiz: [
       { question: 'Elle sait ___ . (cuisiner)', options: ['cuisine', 'cuisiner', 'cuisiné'], answer: 1 },
-      { question: 'சரியானது —', options: ['J’aime de lire.', 'J’aime lire.', 'J’aime à lire.'], answer: 1 },
-      { question: 'எதிர்மறை: "Je veux partir" →', options: ['Je veux ne pas partir.', 'Je ne veux pas partir.', 'Je ne veux partir pas.'], answer: 1 }
+      { fr: 'La forme correcte —', question: 'சரியானது —', options: ['J’aime de lire.', 'J’aime lire.', 'J’aime à lire.'], answer: 1 },
+      { fr: 'Forme négative : « Je veux partir » →', question: 'எதிர்மறை (négation): "Je veux partir" →', options: ['Je veux ne pas partir.', 'Je ne veux pas partir.', 'Je ne veux partir pas.'], answer: 1 }
     ]
   },
   {
@@ -644,7 +645,7 @@ export default [
     explanation: [
       '"parce que" + வாக்கியம் — "Pourquoi ?" க்குப் பதில்: "Je reste à la maison parce que je suis malade."',
       '"car" — parce que போலவே, எழுத்தில் அதிகம்; வாக்கியத்தின் தொடக்கத்தில் வராது.',
-      '"à cause de" + பெயர்ச்சொல் (எதிர்மறைக் காரணம்): "à cause de la pluie". "grâce à" + பெயர்ச்சொல் (நேர்மறைக் காரணம்): "grâce à toi".'
+      '"à cause de" + பெயர்ச்சொல் (எதிர்மறைக் (négation) காரணம்): "à cause de la pluie". "grâce à" + பெயர்ச்சொல் (நேர்மறைக் காரணம்): "grâce à toi".'
     ],
     visuals: [
       {
@@ -661,7 +662,8 @@ export default [
       { fr: 'Pourquoi tu es en retard ? — Parce que j’ai raté le bus.', ta: 'ஏன் தாமதம்? — பேருந்தைத் தவறவிட்டேன்.' },
       { fr: 'Je prends un parapluie car il va pleuvoir.', ta: 'மழை வரும் என்பதால் குடை எடுக்கிறேன்.' },
       { fr: 'Le match est annulé à cause de la neige.', ta: 'பனியால் போட்டி ரத்து செய்யப்பட்டது.' },
-      { fr: 'J’ai réussi grâce à mon professeur.', ta: 'என் ஆசிரியரால் நான் வெற்றி பெற்றேன்.' }
+      { fr: 'J’ai réussi grâce à mon professeur.', ta: 'என் ஆசிரியரால் நான் வெற்றி பெற்றேன்.' },
+      { fr: 'Comme il pleut, je reste à la maison.', ta: 'மழை பெய்வதால் வீட்டில் இருக்கிறேன்.' }
     ],
     quiz: [
       { question: 'Je suis fatigué ___ j’ai mal dormi.', options: ['parce que', 'à cause de', 'grâce à'], answer: 0 },
@@ -676,7 +678,7 @@ export default [
     french: 'Les expressions de but simples',
     description: 'pour, afin de — "... க்காக".',
     explanation: [
-      '"pour" + infinitif (அதே எழுவாய்): "J’apprends le français pour travailler en France."',
+      '"pour" + infinitif (அதே எழுவாய் (sujet)): "J’apprends le français pour travailler en France."',
       '"pour" + பெயர்ச்சொல்: "C’est pour toi." "Je vais à la pharmacie pour des médicaments."',
       '"afin de" + infinitif — pour போலவே, முறைசார் மொழியில்: "Je vous écris afin de réserver une chambre."'
     ],
@@ -697,7 +699,8 @@ export default [
       { emoji: '🇫🇷', fr: 'J’apprends le français pour étudier à Paris.', ta: 'பாரிஸில் படிக்கப் பிரெஞ்சு கற்கிறேன்.' },
       { emoji: '🏃', fr: 'Je cours pour rester en forme.', ta: 'உடல் நலத்துடன் இருக்க ஓடுகிறேன்.' },
       { emoji: '💰', fr: 'Il travaille pour gagner de l’argent.', ta: 'பணம் சம்பாதிக்க அவன் வேலை செய்கிறான்.' },
-      { emoji: '✉️', fr: 'Je vous contacte afin de prendre rendez-vous.', ta: 'சந்திப்பு நேரம் பெற உங்களைத் தொடர்பு கொள்கிறேன்.' }
+      { emoji: '✉️', fr: 'Je vous contacte afin de prendre rendez-vous.', ta: 'சந்திப்பு நேரம் பெற உங்களைத் தொடர்பு கொள்கிறேன்.' },
+      { fr: 'Je pars tôt pour ne pas être en retard.', ta: 'தாமதம் ஆகாமல் இருக்கச் சீக்கிரம் கிளம்புகிறேன்.' }
     ],
     quiz: [
       { question: 'Je mange des légumes ___ être en bonne santé.', options: ['parce que', 'pour', 'à cause de'], answer: 1 },

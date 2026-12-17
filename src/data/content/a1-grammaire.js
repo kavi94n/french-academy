@@ -33,9 +33,9 @@ export default [
       { emoji: '🎄', fr: 'Noël', ta: 'கிறிஸ்துமஸ் (ë)' }
     ],
     quiz: [
-      { question: '"ç" எந்த எழுத்தின் கீழ் வரும்?', options: ['s', 'c', 'g', 'z'], answer: 1 },
-      { question: '"Où est la gare ?" — "où" என்பதன் பொருள்?', options: ['அல்லது', 'எங்கே', 'இல்', 'யார்'], answer: 1 },
-      { question: '"ஏ" போன்ற மூடிய ஒலி தரும் குறி எது?', options: ['è', 'ê', 'é', 'ë'], answer: 2 }
+      { fr: 'Sous quelle lettre se met la cédille (ç) ?', question: '"ç" எந்த எழுத்தின் கீழ் வரும்?', options: ['s', 'c', 'g', 'z'], answer: 1 },
+      { fr: '« Où est la gare ? » — que veut dire « où » ?', question: '"Où est la gare ?" — "où" என்பதன் பொருள்?', options: ['அல்லது', 'எங்கே', 'இல்', 'யார்'], answer: 1 },
+      { fr: 'Quel accent donne le son fermé « é » ?', question: '"ஏ" போன்ற மூடிய ஒலி தரும் குறி எது?', options: ['è', 'ê', 'é', 'ë'], answer: 2 }
     ]
   },
   {
@@ -47,7 +47,7 @@ export default [
     explanation: [
       'புதிதாக, முதல் முறையாக ஒன்றைக் குறிப்பிடும்போது: un (ஆண்பால்), une (பெண்பால்): un stylo, une gomme.',
       'பன்மையில் இரண்டுக்கும் "des" (சில): des stylos, des gommes. ஆங்கிலத்தில் இது இல்லை, ஆனால் பிரெஞ்சில் அவசியம்!',
-      'எதிர்மறையில் un / une / des → de (d’): "J’ai un frère" → "Je n’ai pas de frère".'
+      'எதிர்மறையில் (négation) un / une / des → de (d’): "J’ai un frère" → "Je n’ai pas de frère".'
     ],
     visuals: [
       {
@@ -140,9 +140,9 @@ export default [
       { emoji: '🧀', fr: 'le fromage', ta: 'பாலாடைக்கட்டி (ஆண்பால்)' }
     ],
     quiz: [
-      { question: '"nation" எந்தப் பால்?', options: ['ஆண்பால்', 'பெண்பால்'], answer: 1 },
-      { question: '"un acteur" இன் பெண்பால்?', options: ['une acteure', 'une actrice', 'une acteuse', 'une acteur'], answer: 1 },
-      { question: '"___ voyage" — சரியான கட்டுரை?', options: ['la', 'le', 'une', 'des'], answer: 1 }
+      { fr: '« nation » est masculin ou féminin ?', question: '"nation" எந்தப் பால்?', options: ['ஆண்பால்', 'பெண்பால்'], answer: 1 },
+      { fr: 'Le féminin de « un acteur » ?', question: '"un acteur" இன் பெண்பால்?', options: ['une acteure', 'une actrice', 'une acteuse', 'une acteur'], answer: 1 },
+      { fr: '« ___ voyage » — quel est le bon article ?', question: '"___ voyage" — சரியான கட்டுரை?', options: ['la', 'le', 'une', 'des'], answer: 1 }
     ]
   },
   {
@@ -193,7 +193,7 @@ export default [
     explanation: [
       'பொதுப்பெயர் (nom commun) — ஒரு பொருளின் வகை: une ville, un pays, un garçon. சிறிய எழுத்தில் தொடங்கும்.',
       'இயற்பெயர் (nom propre) — குறிப்பிட்ட நபர், இடம்: Paris, la France, Marie. பெரிய எழுத்தில் தொடங்கும். நாடுகளுக்குக் கட்டுரை உண்டு: la France, l’Inde, le Japon.',
-      'கவனம்: மக்களுக்குப் பெரிய எழுத்து, மொழிக்கும் பெயரடைக்கும் சிறிய எழுத்து: "Les Français parlent français." "un film français".'
+      'கவனம்: மக்களுக்குப் பெரிய எழுத்து, மொழிக்கும் பெயரடைக்கும் (adjectif) சிறிய எழுத்து: "Les Français parlent français." "un film français".'
     ],
     visuals: [
       {
@@ -201,7 +201,7 @@ export default [
         title: 'பெரிய எழுத்தா, சிறிய எழுத்தா?',
         columns: [
           { title: 'பெரிய எழுத்து', tone: 'blue', items: [{ fr: 'Paris' }, { fr: 'la France' }, { fr: 'les Français', ta: 'மக்கள்' }] },
-          { title: 'சிறிய எழுத்து', tone: 'green', items: [{ fr: 'une ville' }, { fr: 'le français', ta: 'மொழி' }, { fr: 'un film français', ta: 'பெயரடை' }] }
+          { title: 'சிறிய எழுத்து', tone: 'green', items: [{ fr: 'une ville' }, { fr: 'le français', ta: 'மொழி' }, { fr: 'un film français', ta: 'பெயரடை (adjectif)' }] }
         ]
       }
     ],
@@ -213,34 +213,34 @@ export default [
       { emoji: '👥', fr: 'les Indiens', ta: 'இந்தியர்கள் (மக்கள் — பெரிய எழுத்து)' }
     ],
     quiz: [
-      { question: 'சரியானது எது?', options: ['Je parle Français.', 'Je parle français.', 'je parle français.', 'Je Parle français.'], answer: 1 },
-      { question: '"Paris" என்பது —', options: ['பொதுப்பெயர்', 'இயற்பெயர்'], answer: 1 },
-      { question: '"இந்தியர்கள் அன்பானவர்கள்" —', options: ['Les indiens sont gentils.', 'Les Indiens sont gentils.', 'les Indiens sont Gentils.'], answer: 1 }
+      { fr: 'Quelle phrase est correcte ?', question: 'சரியானது எது?', options: ['Je parle Français.', 'Je parle français.', 'je parle français.', 'Je Parle français.'], answer: 1 },
+      { fr: '« Paris » est —', question: '"Paris" என்பது —', options: ['பொதுப்பெயர்', 'இயற்பெயர்'], answer: 1 },
+      { fr: '« Les Indiens sont gentils » en français —', question: '"இந்தியர்கள் அன்பானவர்கள்" —', options: ['Les indiens sont gentils.', 'Les Indiens sont gentils.', 'les Indiens sont Gentils.'], answer: 1 }
     ]
   },
   {
     id: 20,
     cover: '🌟',
-    title: 'பண்புப் பெயரடைகள்',
+    title: 'பண்புப் பெயரடைகள் (adjectif)',
     french: 'Les adjectifs qualificatifs',
     description: 'விவரிக்கும் சொற்கள் — grand, petit, beau...',
     explanation: [
-      'பெயரடைகள் ஒருவரை அல்லது ஒன்றை விவரிக்கின்றன: "une maison blanche", "un homme gentil".',
-      'பெரும்பாலான பெயரடைகள் பெயர்ச்சொல்லுக்குப் பின்னால் வரும்: nationalité, couleur, forme (un livre intéressant, une voiture rouge).',
-      'சில குறுகிய பெயரடைகள் முன்னால் வரும் — "BAGS" விதி: Beauté (beau, joli), Âge (jeune, vieux, nouveau), Goodness (bon, mauvais), Size (grand, petit): "un petit chat", "une jolie fille".'
+      'பெயரடைகள் (adjectif) ஒருவரை அல்லது ஒன்றை விவரிக்கின்றன: "une maison blanche", "un homme gentil".',
+      'பெரும்பாலான பெயரடைகள் (adjectif) பெயர்ச்சொல்லுக்குப் பின்னால் வரும்: nationalité, couleur, forme (un livre intéressant, une voiture rouge).',
+      'சில குறுகிய, அடிக்கடி பயன்படும் பெயரடைகள் (adjectif) முன்னால் வரும்; அவற்றை நான்கு குழுக்களாக நினைவில் வைக்கலாம்: அழகு (beau, joli), வயது (jeune, vieux, nouveau), நன்மை (bon, mauvais), அளவு (grand, petit): "un petit chat", "une jolie fille".'
     ],
     visuals: [
       {
         type: 'formula',
-        title: 'BAGS — பெயர்ச்சொல்லுக்கு முன் வருபவை',
+        title: 'பெயர்ச்சொல்லுக்கு முன் வருபவை — நான்கு குழுக்கள்',
         parts: [
-          { text: 'Beauté', ta: 'beau, joli' },
+          { text: 'அழகு', ta: 'beau, joli' },
           { text: '+', op: true },
-          { text: 'Âge', ta: 'jeune, vieux' },
+          { text: 'வயது', ta: 'jeune, vieux' },
           { text: '+', op: true },
-          { text: 'Goodness', ta: 'bon, mauvais' },
+          { text: 'நன்மை', ta: 'bon, mauvais' },
           { text: '+', op: true },
-          { text: 'Size', ta: 'grand, petit' }
+          { text: 'அளவு', ta: 'grand, petit' }
         ],
         example: { fr: 'un petit chat noir', ta: 'ஒரு சின்னக் கறுப்புப் பூனை' }
       }
@@ -254,17 +254,17 @@ export default [
       { emoji: '📖', fr: 'intéressant', ta: 'சுவாரஸ்யமான' }
     ],
     quiz: [
-      { question: 'சரியான வரிசை எது?', options: ['un chat petit', 'un petit chat', 'petit un chat'], answer: 1 },
-      { question: '"ஒரு சிவப்புக் கார்" — சரியான வரிசை?', options: ['une rouge voiture', 'une voiture rouge', 'rouge une voiture'], answer: 1 },
-      { question: '"gentil" என்பதன் பொருள்?', options: ['கோபமான', 'அன்பான', 'உயரமான', 'சோம்பலான'], answer: 1 }
+      { fr: 'Quel est le bon ordre ?', question: 'சரியான வரிசை எது?', options: ['un chat petit', 'un petit chat', 'petit un chat'], answer: 1 },
+      { fr: '« Une voiture rouge » — quel est le bon ordre ?', question: '"ஒரு சிவப்புக் கார்" — சரியான வரிசை?', options: ['une rouge voiture', 'une voiture rouge', 'rouge une voiture'], answer: 1 },
+      { fr: 'Que veut dire « gentil » ?', question: '"gentil" என்பதன் பொருள்?', options: ['கோபமான', 'அன்பான', 'உயரமான', 'சோம்பலான'], answer: 1 }
     ]
   },
   {
     id: 21,
     cover: '🔀',
-    title: 'பெயரடை இணக்கம்',
+    title: 'பெயரடை (adjectif) இணக்கம் (accord)',
     french: 'L’accord des adjectifs',
-    description: 'பெயரடை பால் மற்றும் எண்ணுக்கு ஏற்ப மாறுதல்.',
+    description: 'பெயரடை (adjectif) பால் மற்றும் எண்ணுக்கு ஏற்ப மாறுதல்.',
     explanation: [
       'பெண்பால்: "-e" சேர்க்கவும்: grand → grande. ஏற்கனவே "-e" இருந்தால் மாற்றம் இல்லை: rapide → rapide.',
       'சிறப்பு முடிவுகள்: -eux → -euse (heureux → heureuse), -if → -ive (sportif → sportive), -on → -onne (bon → bonne), -er → -ère (cher → chère).',
@@ -299,18 +299,18 @@ export default [
   {
     id: 22,
     cover: '🔑',
-    title: 'உடைமைப் பெயரடைகள்',
+    title: 'உடைமைப் பெயரடைகள் (adjectif possessif)',
     french: 'Les adjectifs possessifs : mon, ma, mes',
     description: 'என், உன், அவனுடைய, நம், உங்கள், அவர்களுடைய.',
     explanation: [
-      'உடைமைச் சொல் உடைமையாளருக்கு அல்ல, பொருளுக்கு ஏற்ப மாறும்: "sa voiture" = அவனுடைய கார் அல்லது அவளுடைய கார் (voiture பெண்பால் என்பதால் "sa").',
+      'உடைமைச் சொல் (possessif) உடைமையாளருக்கு அல்ல, பொருளுக்கு ஏற்ப மாறும்: "sa voiture" = அவனுடைய கார் அல்லது அவளுடைய கார் (voiture பெண்பால் என்பதால் "sa").',
       'பல உடைமையாளர்கள்: notre / nos (நம்), votre / vos (உங்கள்), leur / leurs (அவர்களுடைய).',
       'உயிரெழுத்தில் தொடங்கும் பெண்பால் சொல்லுக்கு ma/ta/sa → mon/ton/son: mon école, ton amie, son adresse.'
     ],
     visuals: [
       {
         type: 'table',
-        title: 'எல்லா உடைமைச் சொற்களும்',
+        title: 'எல்லா உடைமைச் (possession) சொற்களும்',
         headers: ['உடைமையாளர்', 'ஆண்பால்', 'பெண்பால்', 'பன்மை'],
         rows: [
           ['je (என்)', 'mon', 'ma', 'mes'],
@@ -338,7 +338,7 @@ export default [
   {
     id: 23,
     cover: '👉',
-    title: 'சுட்டுப் பெயரடைகள்',
+    title: 'சுட்டுப் பெயரடைகள் (adjectif)',
     french: 'Les adjectifs démonstratifs : ce, cet, cette, ces',
     description: '"இந்த / அந்த" — ce livre, cette table.',
     explanation: [
@@ -374,7 +374,7 @@ export default [
   {
     id: 24,
     cover: '🙋',
-    title: 'வலியுறுத்தும் சுட்டுப்பெயர்கள்',
+    title: 'வலியுறுத்தும் சுட்டுப்பெயர்கள் (pronom)',
     french: 'Les pronoms toniques : moi, toi, lui…',
     description: 'moi, toi, lui, elle, nous, vous, eux, elles.',
     explanation: [
@@ -385,8 +385,8 @@ export default [
     visuals: [
       {
         type: 'table',
-        title: 'எழுவாய் → வலியுறுத்தும் வடிவம்',
-        headers: ['எழுவாய்', 'pronom tonique', 'உதாரணம்'],
+        title: 'எழுவாய் (sujet) → வலியுறுத்தும் வடிவம்',
+        headers: ['எழுவாய் (sujet)', 'pronom tonique', 'உதாரணம்'],
         rows: [
           ['je', '|moi|', 'avec moi'],
           ['tu', '|toi|', 'pour toi'],
@@ -415,7 +415,7 @@ export default [
   {
     id: 25,
     cover: '🕵️',
-    title: 'எளிய கேள்விச் சுட்டுப்பெயர்கள்',
+    title: 'எளிய கேள்விச் சுட்டுப்பெயர்கள் (pronom)',
     french: 'Les pronoms interrogatifs simples',
     description: 'qui ? que ? quoi ? — நபர் அல்லது பொருள்.',
     explanation: [
@@ -455,7 +455,7 @@ export default [
     explanation: [
       'வாக்கியத்தின் முன்னால் "Est-ce que" சேர்த்தால் போதும், சொல் வரிசை மாறாது: "Tu parles français." → "Est-ce que tu parles français ?"',
       'உயிரெழுத்துக்கு முன் "Est-ce qu’": "Est-ce qu’il vient ?" "Est-ce qu’elle travaille ?"',
-      'கேள்விச் சொல்லுடன் சேர்த்தும்: "Où est-ce que tu habites ?" "Quand est-ce que le film commence ?" பதில்: Oui / Non / Si (எதிர்மறைக் கேள்விக்கு "ஆம்").'
+      'கேள்விச் சொல்லுடன் சேர்த்தும்: "Où est-ce que tu habites ?" "Quand est-ce que le film commence ?" பதில்: Oui / Non / Si (எதிர்மறைக் (négation) கேள்விக்கு "ஆம்").'
     ],
     visuals: [
       {
@@ -481,8 +481,8 @@ export default [
     ],
     quiz: [
       { question: '___ elle est française ?', options: ['Est-ce que', 'Est-ce qu’', 'Qu’est-ce', 'Est-ce'], answer: 1 },
-      { question: 'சரியான கேள்வி எது?', options: ['Est-ce que tu viens ?', 'Est-ce que viens-tu ?', 'Tu est-ce que viens ?'], answer: 0 },
-      { question: '"Tu ne viens pas ?" — ஆம், வருகிறேன் என்று சொல்ல —', options: ['Oui', 'Non', 'Si', 'Ça'], answer: 2 }
+      { fr: 'Quelle est la bonne question ?', question: 'சரியான கேள்வி எது?', options: ['Est-ce que tu viens ?', 'Est-ce que viens-tu ?', 'Tu est-ce que viens ?'], answer: 0 },
+      { fr: '« Tu ne viens pas ? » — pour répondre « oui, je viens » —', question: '"Tu ne viens pas ?" — ஆம், வருகிறேன் என்று சொல்ல —', options: ['Oui', 'Non', 'Si', 'Ça'], answer: 2 }
     ]
   },
   {
@@ -507,7 +507,7 @@ export default [
     quiz: [
       { question: '___ heure est-il ?', options: ['Quel', 'Quelle', 'Quels', 'Quelles'], answer: 1 },
       { question: '___ tu pleures ? — Parce que je suis triste.', options: ['Comment', 'Pourquoi', 'Quand', 'Où'], answer: 1 },
-      { question: '"Combien de frères as-tu ?" — எதைக் கேட்கிறது?', options: ['பெயர்', 'எண்ணிக்கை', 'இடம்', 'நேரம்'], answer: 1 }
+      { fr: '« Combien de frères as-tu ? » — que demande cette question ?', question: '"Combien de frères as-tu ?" — எதைக் கேட்கிறது?', options: ['பெயர்', 'எண்ணிக்கை', 'இடம்', 'நேரம்'], answer: 1 }
     ]
   },
   {
@@ -545,7 +545,7 @@ export default [
     quiz: [
       { question: 'Le chien est ___ la voiture. (பின்னால்)', options: ['devant', 'derrière', 'sur', 'dans'], answer: 1 },
       { question: 'La pharmacie est à côté ___ hôpital.', options: ['de', 'du', 'de l’', 'des'], answer: 2 },
-      { question: '"entre" என்பதன் பொருள்?', options: ['உள்ளே', 'இடையில்', 'மேலே', 'தொலைவில்'], answer: 1 }
+      { fr: 'Que veut dire « entre » ?', question: '"entre" என்பதன் பொருள்?', options: ['உள்ளே', 'இடையில்', 'மேலே', 'தொலைவில்'], answer: 1 }
     ]
   },
   {
@@ -553,11 +553,11 @@ export default [
     cover: '↔️',
     title: '"à" மற்றும் "de"',
     french: 'Les prépositions à et de',
-    description: 'செல்லுதல், வருதல், உடைமை மற்றும் பயன்.',
+    description: 'செல்லுதல், வருதல், உடைமை (possession) மற்றும் பயன்.',
     explanation: [
       '"à" — செல்லும் இடம் / இருக்கும் இடம் (Je vais à Paris, Je suis à la maison), நேரம் (à 8 heures), வழி (à pied).',
       '"de" — தொடக்க இடம் (Je viens de Chennai), உடைமை (le livre de Paul = பாலின் புத்தகம்), உள்ளடக்கம் (une tasse de thé).',
-      'பொருளின் நோக்கம் / வகை: "une tasse à café" (காபிக் கோப்பை — காலியாக) vs "une tasse de café" (ஒரு கோப்பை காபி — நிரம்பியது).'
+      'பொருளின் நோக்கம் / வகை: "une tasse à café" (காபிக் கோப்பை — காலியாக), ஆனால் "une tasse de café" (ஒரு கோப்பை காபி — நிரம்பியது).'
     ],
     visuals: [
       {
@@ -604,7 +604,7 @@ export default [
     quiz: [
       { question: 'Il y a beaucoup ___ monde.', options: ['du', 'de', 'des', 'le'], answer: 1 },
       { question: 'Je voudrais un kilo ___ oranges.', options: ['des', 'de', 'd’', 'les'], answer: 2 },
-      { question: '"trop de" என்பதன் பொருள்?', options: ['கொஞ்சம்', 'போதுமான', 'அளவுக்கு அதிகம்', 'எதுவுமில்லை'], answer: 2 }
+      { fr: 'Que veut dire « trop de » ?', question: '"trop de" என்பதன் பொருள்?', options: ['கொஞ்சம்', 'போதுமான', 'அளவுக்கு அதிகம்', 'எதுவுமில்லை'], answer: 2 }
     ]
   },
   {
@@ -615,8 +615,8 @@ export default [
     description: 'அறிமுகப்படுத்துதலும் விவரித்தலும்.',
     explanation: [
       '"C’est" + கட்டுரை / பெயர்ச்சொல் / இயற்பெயர் / pronom tonique: "C’est un médecin." "C’est Marie." "C’est moi."',
-      '"Il est / Elle est" + பெயரடை அல்லது கட்டுரை இல்லாத தொழில், நாட்டினம்: "Il est médecin." "Elle est française." "Il est grand."',
-      'பொதுவான கருத்துக்கு "C’est" + ஆண்பால் பெயரடை: "C’est beau !" "C’est difficile."'
+      '"Il est / Elle est" + பெயரடை (adjectif) அல்லது கட்டுரை இல்லாத தொழில், நாட்டினம்: "Il est médecin." "Elle est française." "Il est grand."',
+      'பொதுவான கருத்துக்கு "C’est" + ஆண்பால் பெயரடை (adjectif): "C’est beau !" "C’est difficile."'
     ],
     visuals: [
       {
@@ -624,7 +624,7 @@ export default [
         title: 'எதைத் தொடர்ந்து என்ன?',
         columns: [
           { title: 'C’est + un/une/le...', tone: 'blue', items: [{ fr: 'C’est un professeur.' }, { fr: 'C’est Paul.' }, { fr: 'C’est super !' }] },
-          { title: 'Il/Elle est + பெயரடை / தொழில்', tone: 'green', items: [{ fr: 'Il est professeur.' }, { fr: 'Elle est gentille.' }, { fr: 'Il est indien.' }] }
+          { title: 'Il/Elle est + பெயரடை (adjectif) / தொழில்', tone: 'green', items: [{ fr: 'Il est professeur.' }, { fr: 'Elle est gentille.' }, { fr: 'Il est indien.' }] }
         ]
       }
     ],
@@ -649,7 +649,7 @@ export default [
     description: 'இருப்பதைச் சொல்லுதல்: Il y a un parc.',
     explanation: [
       '"Il y a" = "... உள்ளது / இருக்கின்றன" — ஒருமைக்கும் பன்மைக்கும் ஒரே வடிவம்: "Il y a un chat." "Il y a trois chats."',
-      'எதிர்மறை: "Il n’y a pas de ..." (... இல்லை): "Il n’y a pas de lait." கேள்வி: "Est-ce qu’il y a ... ?" / "Qu’est-ce qu’il y a ?" (என்ன ஆச்சு?).',
+      'எதிர்மறை (négation): "Il n’y a pas de ..." (... இல்லை): "Il n’y a pas de lait." கேள்வி: "Est-ce qu’il y a ... ?" / "Qu’est-ce qu’il y a ?" (என்ன ஆச்சு?).',
       'நேரத்துடன் "முன்பு" என்ற பொருள்: "Je suis arrivé il y a deux jours." (இரண்டு நாட்களுக்கு முன்பு வந்தேன்).'
     ],
     vocabulary: [
@@ -660,7 +660,7 @@ export default [
       { emoji: '⏳', fr: 'il y a deux ans', ta: 'இரண்டு ஆண்டுகளுக்கு முன்பு' }
     ],
     quiz: [
-      { question: '"Il y a dix étudiants" — சரியா?', options: ['சரி', 'தவறு — "Il y ont"'], answer: 0 },
+      { fr: '« Il y a dix étudiants » — est-ce correct ?', question: '"Il y a dix étudiants" — சரியா?', options: ['சரி', 'தவறு — "Il y ont"'], answer: 0 },
       { question: 'Il n’y a pas ___ pain.', options: ['du', 'de', 'le', 'un'], answer: 1 },
       { question: '"Je suis venu il y a trois jours" —', options: ['மூன்று நாட்களில் வருவேன்', 'மூன்று நாட்களுக்கு முன்பு வந்தேன்', 'மூன்று நாட்களாக இருக்கிறேன்'], answer: 1 }
     ]
@@ -683,7 +683,7 @@ export default [
         parts: [
           { text: 'Il parle anglais.', ta: 'உறுதி ✅' },
           { text: '→', op: true },
-          { text: 'Il ne parle pas anglais.', ta: 'எதிர்மறை ❌' },
+          { text: 'Il ne parle pas anglais.', ta: 'எதிர்மறை (négation) ❌' },
           { text: '→', op: true },
           { text: 'Est-ce qu’il parle anglais ?', ta: 'கேள்வி ❓' }
         ]
@@ -697,9 +697,9 @@ export default [
       { emoji: '❗', fr: 'Quelle belle journée !', ta: 'என்ன அழகான நாள்!' }
     ],
     quiz: [
-      { question: '"Nous mangeons." இன் எதிர்மறை —', options: ['Nous mangeons pas.', 'Nous ne mangeons pas.', 'Ne nous mangeons pas.'], answer: 1 },
-      { question: 'எது கேள்வி?', options: ['Vous êtes prêts.', 'Vous n’êtes pas prêts.', 'Êtes-vous prêts ?'], answer: 2 },
-      { question: '"Parle-t-il" இல் "-t-" ஏன்?', options: ['பிழை', 'இரண்டு உயிரெழுத்துகளுக்கு இடையே ஒலி இணைப்பு', 'கடந்த காலம்'], answer: 1 }
+      { fr: 'La forme négative de « Nous mangeons. » —', question: '"Nous mangeons." இன் எதிர்மறை (négation) —', options: ['Nous mangeons pas.', 'Nous ne mangeons pas.', 'Ne nous mangeons pas.'], answer: 1 },
+      { fr: 'Laquelle est une question ?', question: 'எது கேள்வி?', options: ['Vous êtes prêts.', 'Vous n’êtes pas prêts.', 'Êtes-vous prêts ?'], answer: 2 },
+      { fr: 'Pourquoi « -t- » dans « Parle-t-il » ?', question: '"Parle-t-il" இல் "-t-" ஏன்?', options: ['பிழை', 'இரண்டு உயிரெழுத்துகளுக்கு இடையே ஒலி இணைப்பு', 'கடந்த காலம்'], answer: 1 }
     ]
   },
   {
@@ -709,9 +709,9 @@ export default [
     french: 'La phrase simple : sujet + verbe + complément',
     description: 'பிரெஞ்சு சொல் வரிசை தமிழிலிருந்து வேறுபட்டது!',
     explanation: [
-      'தமிழ்: எழுவாய் + செயப்படுபொருள் + வினை (நான் ஆப்பிள் சாப்பிடுகிறேன்). பிரெஞ்சு: எழுவாய் + வினை + செயப்படுபொருள் (Je mange une pomme).',
+      'தமிழ்: எழுவாய் (sujet) + செயப்படுபொருள் (complément) + வினை (நான் ஆப்பிள் சாப்பிடுகிறேன்). பிரெஞ்சு: எழுவாய் + வினை + செயப்படுபொருள் (Je mange une pomme).',
       'நேரம், இடம் போன்ற கூடுதல் தகவல்கள் பெரும்பாலும் இறுதியில் அல்லது தொடக்கத்தில்: "Je mange une pomme le matin." / "Le matin, je mange une pomme."',
-      'எழுவாய் எப்போதும் தேவை! தமிழில் "சாப்பிடுகிறேன்" என்று மட்டும் சொல்லலாம்; பிரெஞ்சில் "Je mange" — "je" கட்டாயம்.'
+      'எழுவாய் (sujet) எப்போதும் தேவை! தமிழில் "சாப்பிடுகிறேன்" என்று மட்டும் சொல்லலாம்; பிரெஞ்சில் "Je mange" — "je" கட்டாயம்.'
     ],
     visuals: [
       {
@@ -737,9 +737,9 @@ export default [
       { emoji: '✉️', fr: 'Elle écrit une lettre à sa mère.', ta: 'அவள் தன் அம்மாவுக்கு ஒரு கடிதம் எழுதுகிறாள்.' }
     ],
     quiz: [
-      { question: 'சரியான சொல் வரிசை —', options: ['Je une pomme mange.', 'Je mange une pomme.', 'Mange je une pomme.'], answer: 1 },
-      { question: '"சாப்பிடுகிறேன்" — பிரெஞ்சில்?', options: ['Mange.', 'Je mange.', 'Mangeons.'], answer: 1 },
-      { question: '"Paul aime le chocolat" — வினை எது?', options: ['Paul', 'aime', 'le chocolat'], answer: 1 }
+      { fr: 'Le bon ordre des mots —', question: 'சரியான சொல் வரிசை —', options: ['Je une pomme mange.', 'Je mange une pomme.', 'Mange je une pomme.'], answer: 1 },
+      { fr: '« Je mange » — comment le dire en français ?', question: '"சாப்பிடுகிறேன்" — பிரெஞ்சில்?', options: ['Mange.', 'Je mange.', 'Mangeons.'], answer: 1 },
+      { fr: '« Paul aime le chocolat » — quel est le verbe ?', question: '"Paul aime le chocolat" — வினை எது?', options: ['Paul', 'aime', 'le chocolat'], answer: 1 }
     ]
   }
 ];

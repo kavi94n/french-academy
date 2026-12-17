@@ -52,17 +52,26 @@ describe('exercices variés', () => {
     expect(screen.getByRole('tab', { name: /அட்டைகள்/ })).toHaveAttribute('aria-selected', 'true');
   });
 
-  it('cartes : retourner, « je savais », « à revoir » (la carte revient), fin du paquet', async () => {
+  it('choisir un exercice (même celui déjà ouvert) fait défiler jusqu’à lui', async () => {
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    renderWithProviders(<Practice vocabulary={VOCAB} />);
+    await userEvent.setup().click(screen.getByRole('tab', { name: /அட்டைகள்/ }));
+    await act(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+    expect(scroll).toHaveBeenCalled();
+    expect(document.activeElement).toBe(screen.getByRole('tabpanel'));
+    scroll.mockRestore();
+  });
+
+  it('cartes : retourner pour voir le sens, un seul bouton « அடுத்து », fin du paquet', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Practice vocabulary={VOCAB.slice(0, 2)} />);
-    await user.click(screen.getByRole('button', { name: 'பொருளைக் காட்டு' }));
-    await user.click(screen.getByRole('button', { name: '↻ மீண்டும் பார்க்க' }));
     expect(screen.getByText(/மீதம்: 2/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '✓ தெரியும்' })).not.toBeInTheDocument();
     for (let i = 0; i < 2; i += 1) {
       await user.click(screen.getByRole('button', { name: 'பொருளைக் காட்டு' }));
-      await user.click(screen.getByRole('button', { name: '✓ தெரியும்' }));
+      await user.click(screen.getByRole('button', { name: 'அடுத்து →' }));
     }
-    expect(screen.getByRole('status')).toHaveTextContent('1 / 2'); // une seule connue du premier coup
+    expect(screen.getByRole('status')).toHaveTextContent('எல்லா அட்டைகளும் முடிந்தன');
   });
 
   it('associer : une mauvaise paire est signalée, les bonnes paires terminent l’exercice', async () => {
@@ -135,7 +144,7 @@ describe('exercices variés', () => {
     expect(screen.getByRole('button', { name: 'சரிபார்' })).toBeDisabled();
   });
 
-  it('prononcer : score selon ce que la reconnaissance a entendu', async () => {
+  it('prononcer : ce que la reconnaissance a compris, sans note en pourcentage', async () => {
     const user = userEvent.setup();
     await open(/உச்சரிக்க/);
     const target = document.querySelector('.pronunciation .typing-prompt strong').textContent;
@@ -143,8 +152,9 @@ describe('exercices variés', () => {
     await act(async () => {
       await user.click(screen.getByRole('button', { name: '🎙️ சொல்லுங்கள்' }));
     });
-    expect(screen.getByRole('status')).toHaveTextContent('100%');
-    expect(screen.getByRole('status')).toHaveTextContent('மிகச் சிறப்பு');
+    // Ce que la reconnaissance a compris, sans pourcentage : ce n'est pas une note d'accent.
+    expect(screen.getByRole('status')).toHaveTextContent('உலாவி சரியாகப் புரிந்துகொண்டது');
+    expect(screen.getByRole('status')).not.toHaveTextContent('%');
   });
 
   it('prononcer : fin de la reconnaissance sans résultat ni erreur -> message « rien entendu »', async () => {

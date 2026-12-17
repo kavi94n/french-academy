@@ -3,9 +3,9 @@
 export default {
   9: {
     contrast:
-      'தமிழில் "அவனைப் பார்த்தேன்", "அவனுக்குக் கொடுத்தேன்" என்று வேற்றுமை உருபு (-ஐ, -க்கு) சேர்க்கிறோம். பிரெஞ்சில் COD (le, la, les ≈ -ஐ) மற்றும் COI (lui, leur ≈ -க்கு) பிரதிப்பெயர்கள் வினைக்கு முன் வரும்: Je le vois (நான் அவனைப் பார்க்கிறேன்), Je lui parle (நான் அவனிடம் பேசுகிறேன்).',
+      'தமிழில் "அவனைப் பார்த்தேன்", "அவனுக்குக் கொடுத்தேன்" என்று வேற்றுமை உருபு (-ஐ, -க்கு) சேர்க்கிறோம். பிரெஞ்சில் COD (le, la, les ≈ -ஐ) மற்றும் COI (lui, leur ≈ -க்கு) பிரதிப்பெயர்கள் (pronom) வினைக்கு முன் வரும்: Je le vois (நான் அவனைப் பார்க்கிறேன்), Je lui parle (நான் அவனிடம் பேசுகிறேன்).',
     mistakes: [
-      { wrong: 'Je vois le.', right: 'Je le vois.', why: 'பிரதிப்பெயர் வினைக்கு முன்.' },
+      { wrong: 'Je vois le.', right: 'Je le vois.', why: 'பிரதிப்பெயர் (pronom) வினைக்கு முன்.' },
       { wrong: 'Je la téléphone.', right: 'Je lui téléphone.', why: 'téléphoner à quelqu’un → COI (lui).' }
     ],
     examples: [
@@ -29,9 +29,9 @@ export default {
   },
   15: {
     contrast:
-      'தமிழில் "நான் படித்த புத்தகம்" என்று வினையெச்சத்தைப் பெயர்ச்சொல்லுக்கு முன் வைக்கிறோம். பிரெஞ்சில் பெயர்ச்சொல் முதலில், பிறகு qui / que / où கொண்ட வாக்கியம்: le livre que j’ai lu. qui = எழுவாய் (செய்பவர்), que = செயப்படுபொருள், où = இடம் அல்லது காலம்.',
+      'தமிழில் "நான் படித்த புத்தகம்" என்று வினையெச்சத்தைப் பெயர்ச்சொல்லுக்கு முன் வைக்கிறோம். பிரெஞ்சில் பெயர்ச்சொல் முதலில், பிறகு qui / que / où கொண்ட வாக்கியம்: le livre que j’ai lu. qui = எழுவாய் (செய்பவர்), que = செயப்படுபொருள் (complément), où = இடம் அல்லது காலம்.',
     mistakes: [
-      { wrong: 'l’homme que parle', right: 'l’homme qui parle', why: 'பேசுபவர் எழுவாய் → qui.' },
+      { wrong: 'l’homme que parle', right: 'l’homme qui parle', why: 'பேசுபவர் எழுவாய் (sujet) → qui.' },
       { wrong: 'la ville que j’habite', right: 'la ville où j’habite', why: 'இடம் → où.' }
     ],
     examples: [

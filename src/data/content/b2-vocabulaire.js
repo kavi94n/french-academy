@@ -24,8 +24,8 @@ export default [
     ],
     quiz: [
       { question: '"la laïcité" —', options: ['மதச்சார்பின்மை', 'சட்டம்', 'வரி'], answer: 0 },
-      { question: '"s’abstenir" (தேர்தலில்) —', options: ['வாக்களித்தல்', 'வாக்களிக்காமல் இருத்தல்', 'போட்டியிடுதல்'], answer: 1 },
-      { question: 'பிரெஞ்சு ஜனாதிபதி பதவிக்காலம் —', options: ['4 ஆண்டுகள்', '5 ஆண்டுகள்', '7 ஆண்டுகள்'], answer: 1 }
+      { fr: '« s’abstenir » (à une élection) —', question: '"s’abstenir" (தேர்தலில்) —', options: ['வாக்களித்தல்', 'வாக்களிக்காமல் இருத்தல்', 'போட்டியிடுதல்'], answer: 1 },
+      { fr: 'La durée du mandat du président français —', question: 'பிரெஞ்சு ஜனாதிபதி பதவிக்காலம் —', options: ['4 ஆண்டுகள்', '5 ஆண்டுகள்', '7 ஆண்டுகள்'], answer: 1 }
     ]
   },
   {
@@ -36,7 +36,7 @@ export default [
     description: 'உலக வர்த்தகம், பன்னாட்டு நிறுவனங்கள், நன்மை தீமைகள்.',
     explanation: [
       'சொற்கள்: la mondialisation, le commerce international, une multinationale, les échanges, l’exportation / l’importation, la délocalisation (உற்பத்தியை வெளிநாட்டுக்கு மாற்றுதல்).',
-      'பொருளாதாரக் குறியீடுகள்: le PIB (GDP), la croissance, la récession, le taux de chômage, la dette publique (பொதுக் கடன்).',
+      'பொருளாதாரக் குறியீடுகள்: le PIB (மொத்த உள்நாட்டு உற்பத்தி), la croissance, la récession, le taux de chômage, la dette publique (பொதுக் கடன்).',
       'விவாதம்: "D’un côté, la mondialisation favorise les échanges ; de l’autre, elle accroît les inégalités." (accroître = அதிகரித்தல்)'
     ],
     vocabulary: [
@@ -44,14 +44,14 @@ export default [
       { emoji: '🏢', fr: 'une multinationale', ta: 'பன்னாட்டு நிறுவனம்' },
       { emoji: '🚢', fr: 'l’exportation', ta: 'ஏற்றுமதி' },
       { emoji: '🏭', fr: 'la délocalisation', ta: 'உற்பத்தி இடமாற்றம்' },
-      { emoji: '📊', fr: 'le PIB', ta: 'மொத்த உள்நாட்டு உற்பத்தி (GDP)' },
+      { emoji: '📊', fr: 'le PIB', ta: 'மொத்த உள்நாட்டு உற்பத்தி' },
       { emoji: '📉', fr: 'la récession', ta: 'பொருளாதார மந்தநிலை' },
       { emoji: '💳', fr: 'la dette publique', ta: 'பொதுக் கடன்' },
       { emoji: '⚖️', fr: 'accroître les inégalités', ta: 'சமத்துவமின்மையை அதிகரித்தல்' }
     ],
     quiz: [
       { question: '"la délocalisation" —', options: ['உற்பத்தியை வெளிநாட்டுக்கு மாற்றுதல்', 'வீடு மாற்றம்', 'ஏற்றுமதி'], answer: 0 },
-      { question: '"le PIB" =', options: ['GDP', 'வரி', 'பணவீக்கம்'], answer: 0 },
+      { question: '"le PIB" =', options: ['மொத்த உள்நாட்டு உற்பத்தி', 'வரி', 'பணவீக்கம்'], answer: 0 },
       { question: '"accroître" —', options: ['குறைத்தல்', 'அதிகரித்தல்', 'நிறுத்துதல்'], answer: 1 }
     ]
   },
@@ -77,7 +77,7 @@ export default [
       { emoji: '📈', fr: 'le progrès scientifique', ta: 'அறிவியல் முன்னேற்றம்' }
     ],
     quiz: [
-      { question: 'புதிதாக உருவாக்கப்பட்டது (தொலைபேசி போல) —', options: ['une découverte', 'une invention', 'une hypothèse'], answer: 1 },
+      { fr: 'Une création nouvelle (comme le téléphone) —', question: 'புதிதாக உருவாக்கப்பட்டது (தொலைபேசி போல) —', options: ['une découverte', 'une invention', 'une hypothèse'], answer: 1 },
       { question: '"un brevet" —', options: ['காப்புரிமை', 'சான்றிதழ்', 'ஆய்வகம்'], answer: 0 },
       { question: '"mener une expérience" —', options: ['அனுபவம் பெறுதல் மட்டும்', 'சோதனை நடத்துதல்', 'பயணம் செய்தல்'], answer: 1 }
     ]
@@ -89,14 +89,14 @@ export default [
     french: 'Intelligence artificielle et numérique',
     description: 'AI இன் சவால்கள், டிஜிட்டல் மாற்றம், நெறிமுறைகள்.',
     explanation: [
-      'சொற்கள்: le numérique (டிஜிட்டல்), la transformation numérique, l’apprentissage automatique (machine learning), les mégadonnées (big data), un modèle de langage.',
+      'சொற்கள்: le numérique (எண்ணிமம்), la transformation numérique, l’apprentissage automatique (இயந்திரக் கற்றல்), les mégadonnées (பெருந்தரவு), un modèle de langage.',
       'சவால்கள்: les biais algorithmiques (வழிமுறைச் சார்பு), la protection des données (RGPD), la fracture numérique (டிஜிட்டல் இடைவெளி), la désinformation, l’éthique.',
       'நுணுக்கமான கருத்து: "Si l’IA présente des avantages indéniables, elle soulève néanmoins des questions éthiques." (soulever des questions = கேள்விகளை எழுப்புதல்)'
     ],
     vocabulary: [
       { emoji: '💻', fr: 'le numérique', ta: 'டிஜிட்டல் துறை' },
       { emoji: '🧠', fr: 'l’apprentissage automatique', ta: 'இயந்திரக் கற்றல்' },
-      { emoji: '🗃️', fr: 'les mégadonnées', ta: 'பெருந்தரவு (big data)' },
+      { emoji: '🗃️', fr: 'les mégadonnées', ta: 'பெருந்தரவு' },
       { emoji: '⚖️', fr: 'les biais algorithmiques', ta: 'வழிமுறைச் சார்புகள்' },
       { emoji: '🔐', fr: 'la protection des données', ta: 'தரவுப் பாதுகாப்பு' },
       { emoji: '🌉', fr: 'la fracture numérique', ta: 'டிஜிட்டல் இடைவெளி' },
@@ -106,7 +106,7 @@ export default [
     quiz: [
       { question: '"la fracture numérique" —', options: ['உடைந்த கணினி', 'டிஜிட்டல் இடைவெளி (வசதியுள்ளோர்/இல்லாதோர்)', 'இணையத் தாக்குதல்'], answer: 1 },
       { question: '"soulever une question" —', options: ['கேள்வியை எழுப்புதல்', 'கேள்விக்குப் பதிலளித்தல்', 'கேள்வியைத் தவிர்த்தல்'], answer: 0 },
-      { question: '"l’apprentissage automatique" =', options: ['machine learning', 'தானியங்கிக் கார்', 'ஆன்லைன் வகுப்பு'], answer: 0 }
+      { question: '"l’apprentissage automatique" =', options: ['இயந்திரக் கற்றல்', 'தானியங்கிக் கார்', 'இணைய வகுப்பு'], answer: 0 }
     ]
   },
   {
@@ -213,7 +213,7 @@ export default [
     ],
     quiz: [
       { question: '"être acquitté" —', options: ['தண்டிக்கப்படுதல்', 'விடுவிக்கப்படுதல்', 'கைது செய்யப்படுதல்'], answer: 1 },
-      { question: '"faire appel" (நீதிமன்றம்) —', options: ['தொலைபேசி அழைப்பு', 'மேல்முறையீடு', 'சாட்சி சொல்லுதல்'], answer: 1 },
+      { fr: '« faire appel » (au tribunal) —', question: '"faire appel" (நீதிமன்றம்) —', options: ['தொலைபேசி அழைப்பு', 'மேல்முறையீடு', 'சாட்சி சொல்லுதல்'], answer: 1 },
       { question: '"la liberté d’expression" —', options: ['கருத்துச் சுதந்திரம்', 'பயணச் சுதந்திரம்', 'மதச் சுதந்திரம்'], answer: 0 }
     ]
   },
@@ -225,8 +225,8 @@ export default [
     description: 'தொலைவேலை, தானியக்கம், புதிய தொழில்கள், வேலை-வாழ்க்கை சமநிலை.',
     explanation: [
       'மாற்றங்கள்: le télétravail, le travail hybride, l’automatisation des tâches, l’ubérisation (தளம் சார்ந்த வேலை), les nouveaux métiers, la reconversion professionnelle (தொழில் மாற்றம்).',
-      'நலன்: l’équilibre vie professionnelle / vie privée, le burn-out (உழைப்புச் சோர்வு), le droit à la déconnexion (வேலை நேரத்துக்குப் பின் இணைப்பைத் துண்டிக்கும் உரிமை).',
-      'தொழில் வாழ்க்கை: un CDI / CDD, un travailleur indépendant (freelance), la précarité (நிலையற்ற வேலை), la retraite (ஓய்வு).'
+      'நலன்: l’équilibre vie professionnelle / vie privée, l’épuisement professionnel ou le burn-out (உழைப்புச் சோர்வு), le droit à la déconnexion (வேலை நேரத்துக்குப் பின் இணைப்பைத் துண்டிக்கும் உரிமை).',
+      'தொழில் வாழ்க்கை: un CDI / CDD, un travailleur indépendant (சுயதொழில் செய்பவர்), la précarité (நிலையற்ற வேலை), la retraite (ஓய்வு).'
     ],
     vocabulary: [
       { emoji: '🏠', fr: 'le travail hybride', ta: 'கலப்பு வேலை முறை' },
@@ -251,8 +251,8 @@ export default [
     french: 'Médias et désinformation',
     description: 'போலிச் செய்திகள், சதிக் கோட்பாடுகள், ஊடகக் கல்வி.',
     explanation: [
-      'சொற்கள்: la désinformation (திட்டமிட்ட தவறான தகவல்), une infox / une fake news, une rumeur, la théorie du complot (சதிக் கோட்பாடு), la manipulation.',
-      'ஊடகம்: la liberté de la presse, l’indépendance des médias, un journaliste d’investigation, une source fiable (நம்பகமான ஆதாரம்), le fact-checking / la vérification des faits.',
+      'சொற்கள்: la désinformation (திட்டமிட்ட தவறான தகவல்), une infox (போலிச் செய்தி), une rumeur, la théorie du complot (சதிக் கோட்பாடு), la manipulation.',
+      'ஊடகம்: la liberté de la presse, l’indépendance des médias, un journaliste d’investigation, une source fiable (நம்பகமான ஆதாரம்), la vérification des faits (உண்மை சரிபார்ப்பு).',
       'ஊடகக் கல்வி: "l’éducation aux médias", développer son esprit critique (விமர்சனச் சிந்தனை), croiser les sources (பல ஆதாரங்களை ஒப்பிடுதல்).'
     ],
     vocabulary: [
@@ -295,7 +295,7 @@ export default [
     quiz: [
       { question: '"le patrimoine" —', options: ['பாரம்பரியம்', 'தந்தை', 'நாடு'], answer: 0 },
       { question: '"une exposition" —', options: ['கண்காட்சி', 'விளக்கம்', 'வெடிப்பு'], answer: 0 },
-      { question: 'சமையல், இசை, மொழி —', options: ['le patrimoine matériel', 'le patrimoine immatériel'], answer: 1 }
+      { fr: 'La cuisine, la musique, la langue —', question: 'சமையல், இசை, மொழி —', options: ['le patrimoine matériel', 'le patrimoine immatériel'], answer: 1 }
     ]
   },
   {
@@ -320,7 +320,7 @@ export default [
       { emoji: '🎬', fr: 'le septième art', ta: 'ஏழாவது கலை (சினிமா)' }
     ],
     quiz: [
-      { question: '"une nouvelle" (இலக்கியம்) —', options: ['சிறுகதை', 'நாவல்', 'கவிதை'], answer: 0 },
+      { fr: '« une nouvelle » (en littérature) —', question: '"une nouvelle" (இலக்கியம்) —', options: ['சிறுகதை', 'நாவல்', 'கவிதை'], answer: 0 },
       { question: '"un chef-d’œuvre" —', options: ['சமையல்காரரின் உணவு', 'தலைசிறந்த படைப்பு', 'முதல் படைப்பு'], answer: 1 },
       { question: '"le septième art" —', options: ['ஓவியம்', 'சினிமா', 'இசை'], answer: 1 }
     ]
@@ -347,7 +347,7 @@ export default [
       { emoji: '➡️', fr: 'avoir tendance à', ta: '... செய்யும் போக்கு' }
     ],
     quiz: [
-      { question: '"susceptible" (பிரெஞ்சில்) —', options: ['சந்தேகத்துக்குரிய', 'எளிதில் புண்படும்', 'சாத்தியமான'], answer: 1 },
+      { fr: '« susceptible » (en français) —', question: '"susceptible" (பிரெஞ்சில்) —', options: ['சந்தேகத்துக்குரிய', 'எளிதில் புண்படும்', 'சாத்தியமான'], answer: 1 },
       { question: '"têtu" —', options: ['பிடிவாதமான', 'புத்திசாலி', 'சோம்பலான'], answer: 0 },
       { question: '"la résilience" —', options: ['எதிர்ப்பு', 'மீண்டெழும் திறன்', 'ஓய்வு'], answer: 1 }
     ]
@@ -360,7 +360,7 @@ export default [
     description: 'ராஜதந்திரம், ஒப்பந்தங்கள், உலக அமைப்புகள்.',
     explanation: [
       'சொற்கள்: la diplomatie, un ambassadeur / une ambassade, un traité (ஒப்பந்தம்), un accord, un sommet (உச்சி மாநாடு), les négociations.',
-      'அமைப்புகள்: l’ONU (ஐக்கிய நாடுகள்), l’Union européenne (l’UE), l’OTAN (NATO), l’OMS (WHO), la Francophonie (பிரெஞ்சு பேசும் நாடுகள் அமைப்பு).',
+      'அமைப்புகள்: l’ONU (ஐக்கிய நாடுகள்), l’Union européenne (l’UE), l’OTAN (வட அட்லாண்டிக் ஒப்பந்த அமைப்பு), l’OMS (உலக சுகாதார நிறுவனம்), la Francophonie (பிரெஞ்சு பேசும் நாடுகள் அமைப்பு).',
       'பிரச்சினைகள்: un conflit, des sanctions, les réfugiés, l’aide humanitaire, maintenir la paix, une coopération bilatérale (இருதரப்பு ஒத்துழைப்பு).'
     ],
     vocabulary: [
@@ -374,7 +374,7 @@ export default [
       { emoji: '🕊️', fr: 'maintenir la paix', ta: 'அமைதியைப் பேணுதல்' }
     ],
     quiz: [
-      { question: '"un sommet" (அரசியல்) —', options: ['மலை உச்சி மட்டும்', 'உச்சி மாநாடு', 'தேர்தல்'], answer: 1 },
+      { fr: '« un sommet » (en politique) —', question: '"un sommet" (அரசியல்) —', options: ['மலை உச்சி மட்டும்', 'உச்சி மாநாடு', 'தேர்தல்'], answer: 1 },
       { question: '"l’ONU" =', options: ['ஐக்கிய நாடுகள் சபை', 'ஐரோப்பிய ஒன்றியம்', 'உலக சுகாதார அமைப்பு'], answer: 0 },
       { question: '"une ambassade" —', options: ['தூதரகம்', 'தூதர்', 'ஒப்பந்தம்'], answer: 0 }
     ]
@@ -402,8 +402,8 @@ export default [
     ],
     quiz: [
       { question: '"Il faut nuancer" —', options: ['நுணுக்கமாகப் பார்க்க வேண்டும்', 'முழுமையாக மறுக்க வேண்டும்', 'விவாதத்தை நிறுத்த வேண்டும்'], answer: 0 },
-      { question: '"rebondir sur..." (விவாதத்தில்) —', options: ['குதித்தல்', 'ஒரு கருத்தைத் தொடர்ந்து பேசுதல்', 'விலகுதல்'], answer: 1 },
-      { question: 'மரியாதையாக மறுக்க —', options: ['T’as tort !', 'Je ne partage pas votre point de vue.', 'N’importe quoi !'], answer: 1 }
+      { fr: '« rebondir sur… » (dans un débat) —', question: '"rebondir sur..." (விவாதத்தில்) —', options: ['குதித்தல்', 'ஒரு கருத்தைத் தொடர்ந்து பேசுதல்', 'விலகுதல்'], answer: 1 },
+      { fr: 'Pour refuser poliment —', question: 'மரியாதையாக மறுக்க —', options: ['T’as tort !', 'Je ne partage pas votre point de vue.', 'N’importe quoi !'], answer: 1 }
     ]
   },
   {
@@ -439,9 +439,9 @@ export default [
       { fr: 'un problème < une crise < une catastrophe', ta: 'பிரச்சினை < நெருக்கடி < பேரழிவு' }
     ],
     quiz: [
-      { question: '"responsable" இன் எதிர்ச் சொல் —', options: ['inresponsable', 'irresponsable', 'malresponsable'], answer: 1 },
-      { question: 'மிகத் தீவிரமான பயம் —', options: ['la crainte', 'l’inquiétude', 'la terreur'], answer: 2 },
-      { question: '"lisible" (படிக்கக்கூடிய) ↔', options: ['illisible', 'inlisible', 'malisible'], answer: 0 }
+      { fr: 'Le contraire de « responsable » —', question: '"responsable" இன் எதிர்ச் சொல் —', options: ['inresponsable', 'irresponsable', 'malresponsable'], answer: 1 },
+      { fr: 'Une peur très forte —', question: 'மிகத் தீவிரமான பயம் —', options: ['la crainte', 'l’inquiétude', 'la terreur'], answer: 2 },
+      { fr: '« lisible » ↔ son contraire', question: '"lisible" (படிக்கக்கூடிய) ↔', options: ['illisible', 'inlisible', 'malisible'], answer: 0 }
     ]
   },
   {

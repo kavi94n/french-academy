@@ -51,7 +51,7 @@ export default [
     ],
     quiz: [
       { question: '"Le petit-déjeuner est compris ?" —', options: ['காலை உணவு எங்கே?', 'காலை உணவு அடங்குமா?', 'காலை உணவு எப்போது?'], answer: 1 },
-      { question: 'இருவர் அறை —', options: ['une chambre simple', 'une chambre double', 'une suite'], answer: 1 },
+      { fr: 'Une chambre pour deux personnes —', question: 'இருவர் அறை —', options: ['une chambre simple', 'une chambre double', 'une suite'], answer: 1 },
       { question: '"la réception" —', options: ['வரவேற்பு', 'உணவகம்', 'லிஃப்ட்'], answer: 0 }
     ]
   },
@@ -105,7 +105,7 @@ export default [
     ],
     quiz: [
       { question: '"remplir un formulaire" —', options: ['படிவம் நிரப்புதல்', 'படிவம் அனுப்புதல்', 'படிவம் கிழித்தல்'], answer: 0 },
-      { question: 'தங்கும் அனுமதிக்கு எங்கே?', options: ['à la poste', 'à la préfecture', 'à la banque'], answer: 1 },
+      { fr: 'Où demander un titre de séjour ?', question: 'தங்கும் அனுமதிக்கு எங்கே?', options: ['à la poste', 'à la préfecture', 'à la banque'], answer: 1 },
       { question: '"Il manque un document" —', options: ['ஒரு ஆவணம் அதிகம்', 'ஒரு ஆவணம் குறைகிறது', 'ஆவணம் சரி'], answer: 1 }
     ]
   },
@@ -133,7 +133,7 @@ export default [
     quiz: [
       { question: '"Ne quittez pas" —', options: ['போகாதீர்கள்', 'லைனில் இருங்கள்', 'துண்டியுங்கள்'], answer: 1 },
       { question: '"rappeler" —', options: ['நினைவுபடுத்துதல் / திரும்ப அழைத்தல்', 'துண்டித்தல்', 'செய்தி அனுப்புதல்'], answer: 0 },
-      { question: 'தொலைபேசியில் முதல் சொல் —', options: ['Salut !', 'Allô ?', 'Voilà !'], answer: 1 }
+      { fr: 'Le premier mot au téléphone —', question: 'தொலைபேசியில் முதல் சொல் —', options: ['Salut !', 'Allô ?', 'Voilà !'], answer: 1 }
     ]
   },
   {
@@ -197,7 +197,7 @@ export default [
     french: 'Émotions et sentiments',
     description: 'மகிழ்ச்சி, சோகம், கோபம், பயம், ஆச்சரியம்.',
     explanation: [
-      'être + உணர்வுப் பெயரடை: "Je suis content(e) / triste / fâché(e) / surpris(e)." பெயரடை பாலுக்கு ஏற்ப மாறும்.',
+      'être + உணர்வுப் பெயரடை (adjectif): "Je suis content(e) / triste / fâché(e) / surpris(e)." பெயரடை பாலுக்கு ஏற்ப மாறும்.',
       'avoir + பெயர்ச்சொல்: avoir peur (பயம்), avoir honte (வெட்கம்), avoir de la chance (அதிர்ஷ்டம்).',
       'காரணம் சொல்ல: "Je suis heureux parce que j’ai réussi mon examen." "Ça me rend triste." (இது என்னைச் சோகமாக்குகிறது).'
     ],
@@ -213,7 +213,7 @@ export default [
     ],
     quiz: [
       { question: '"Elle est fâchée" —', options: ['அவள் மகிழ்ச்சியாக இருக்கிறாள்', 'அவள் கோபமாக இருக்கிறாள்', 'அவள் சோர்வாக இருக்கிறாள்'], answer: 1 },
-      { question: '"பயப்படுகிறேன்" —', options: ['Je suis peur.', 'J’ai peur.', 'Je fais peur.'], answer: 1 },
+      { fr: '« J’ai peur » — la bonne phrase —', question: '"பயப்படுகிறேன்" —', options: ['Je suis peur.', 'J’ai peur.', 'Je fais peur.'], answer: 1 },
       { question: 'Marie est très ___ . (surpris)', options: ['surpris', 'surprise', 'surprises'], answer: 1 }
     ]
   },
@@ -241,7 +241,7 @@ export default [
     quiz: [
       { question: '"les voisins" —', options: ['உறவினர்கள்', 'அண்டை வீட்டார்', 'சக ஊழியர்கள்'], answer: 1 },
       { question: '"se disputer" —', options: ['சண்டையிடுதல்', 'விவாதித்தல் (நட்பாக)', 'சந்தித்தல்'], answer: 0 },
-      { question: 'அலுவலகத்தில் பொதுவான வாழ்த்து —', options: ['faire la bise', 'serrer la main', 'faire un câlin'], answer: 1 }
+      { fr: 'La salutation habituelle au bureau —', question: 'அலுவலகத்தில் பொதுவான வாழ்த்து —', options: ['faire la bise', 'serrer la main', 'faire un câlin'], answer: 1 }
     ]
   },
   {
@@ -268,7 +268,7 @@ export default [
     quiz: [
       { question: '"les déchets" —', options: ['கழிவுகள்', 'மரங்கள்', 'ஆறுகள்'], answer: 0 },
       { question: '"le réchauffement climatique" —', options: ['குளிர்காலம்', 'புவி வெப்பமயமாதல்', 'மழைக்காலம்'], answer: 1 },
-      { question: 'தண்ணீரைச் சேமித்தல் —', options: ['gaspiller l’eau', 'économiser l’eau', 'boire l’eau'], answer: 1 }
+      { fr: 'Économiser l’eau en français —', question: 'தண்ணீரைச் சேமித்தல் —', options: ['gaspiller l’eau', 'économiser l’eau', 'boire l’eau'], answer: 1 }
     ]
   },
   {
@@ -293,7 +293,7 @@ export default [
       { emoji: '🚨', fr: 'Au secours !', ta: 'காப்பாற்றுங்கள்!' }
     ],
     quiz: [
-      { question: 'பிரான்ஸில் தீயணைப்பு எண் —', options: ['15', '17', '18'], answer: 2 },
+      { fr: 'Le numéro des pompiers en France —', question: 'பிரான்ஸில் தீயணைப்பு எண் —', options: ['15', '17', '18'], answer: 2 },
       { question: '"un timbre" —', options: ['அஞ்சல் தலை', 'கடிதம்', 'முகவரி'], answer: 0 },
       { question: '"Au secours !" —', options: ['வணக்கம்!', 'காப்பாற்றுங்கள்!', 'நன்றி!'], answer: 1 }
     ]
@@ -322,7 +322,7 @@ export default [
     quiz: [
       { question: '"La voiture est en panne" —', options: ['கார் புதியது', 'கார் பழுதாகியுள்ளது', 'கார் வேகமானது'], answer: 1 },
       { question: '"J’ai raté le bus" —', options: ['பேருந்தைப் பிடித்தேன்', 'பேருந்தைத் தவறவிட்டேன்', 'பேருந்தில் ஏறினேன்'], answer: 1 },
-      { question: 'காவல் நிலையத்தில் புகார் அளிக்க —', options: ['porter plainte', 'porter un sac', 'faire la queue'], answer: 0 }
+      { fr: 'Au commissariat, pour signaler un problème —', question: 'காவல் நிலையத்தில் புகார் அளிக்க —', options: ['porter plainte', 'porter un sac', 'faire la queue'], answer: 0 }
     ]
   },
   {
@@ -347,9 +347,9 @@ export default [
       { emoji: '🪔', fr: 'fêter Diwali', ta: 'தீபாவளி கொண்டாடுதல்' }
     ],
     quiz: [
-      { question: 'அழைப்பை ஏற்க —', options: ['C’est dommage.', 'Avec plaisir !', 'Je suis occupé.'], answer: 1 },
+      { fr: 'Pour accepter une invitation —', question: 'அழைப்பை ஏற்க —', options: ['C’est dommage.', 'Avec plaisir !', 'Je suis occupé.'], answer: 1 },
       { question: '"Ça te dit de venir ?" —', options: ['வர விருப்பமா?', 'நீ வந்தாயா?', 'நீ எப்போது வருவாய்?'], answer: 0 },
-      { question: 'திருமணத்தில் சொல்வது —', options: ['Joyeux anniversaire !', 'Félicitations !', 'Bon voyage !'], answer: 1 }
+      { fr: 'Ce qu’on dit à un mariage —', question: 'திருமணத்தில் சொல்வது —', options: ['Joyeux anniversaire !', 'Félicitations !', 'Bon voyage !'], answer: 1 }
     ]
   }
 ];

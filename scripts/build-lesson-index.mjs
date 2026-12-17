@@ -4,9 +4,7 @@
 //      npm run build:index -- --check   (échoue si l'index n'est plus à jour ; aussi vérifié par check:content)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
 const target = new URL('../src/data/lesson-index.json', import.meta.url);
 
 export async function renderLessonIndex(server) {
@@ -27,7 +25,10 @@ export async function renderLessonIndex(server) {
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
-  const server = await createServer({ mode: 'test', root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
+  // Node loads the lessons itself (scripts/vite-load.mjs): Vite's module runner hangs at random on Windows.
+  const { openModules } = await import('./vite-load.mjs');
+  const modules = await openModules();
+  const server = modules.server();
   try {
     const content = await renderLessonIndex(server);
     if (process.argv.includes('--check')) {
@@ -44,6 +45,6 @@ if (isMain) {
       console.log(`Écrit : src/data/lesson-index.json (${count} leçons)`);
     }
   } finally {
-    await server.close();
+    await modules.close();
   }
 }

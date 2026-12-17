@@ -1,12 +1,15 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { freeEntitlements, renderWithProviders, signedIn, signedOut } from '../test/render';
+import { freeEntitlements, launchVisitor, renderWithProviders, signedIn, signedOut } from '../test/render';
 
 // Contenu réel des leçons, mais chargement contrôlé (pour simuler un échec réseau).
 // Comme le vrai chargeur : promesse mise en cache par niveau (exigé par use()), échec conservé jusqu'à
 // forgetFailedLevel() (bouton « réessayer »).
 const loader = vi.hoisted(() => ({ fail: 0, cache: new Map(), failed: new Set() }));
+// Titre affiché dans un intitulé plus long (français d'abord, tamoul entre parenthèses).
+const titled = (text) => new RegExp(String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+
 vi.mock('../data/content-loader', async (importOriginal) => {
   const real = await importOriginal();
   return {
@@ -68,16 +71,17 @@ describe('page de leçon', () => {
   });
 
   it('charge le contenu du niveau puis affiche explication, vocabulaire et quiz', async () => {
-    await openLesson('/cours/A1/1');
-    expect(await screen.findByRole('heading', { level: 1, name: LESSON.title }, { timeout: 5000 })).toBeInTheDocument();
+    await openLesson('/cours/A1/1', signedIn());
+    expect(await screen.findByRole('heading', { level: 1, name: titled(LESSON.french) }, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByText(LESSON.explanation[0])).toBeInTheDocument();
-    expect(screen.getAllByText(LESSON.vocabulary[0].fr).length).toBeGreaterThan(0);
-    expect(screen.getByText(`1. ${LESSON.quiz[0].question}`)).toBeInTheDocument();
+    // Les mots français sont des boutons séparés (dictionnaire au toucher) : on compare le texte entier.
+    expect(screen.getAllByText((_, element) => element?.textContent === LESSON.vocabulary[0].fr).length).toBeGreaterThan(0);
+    expect(screen.getByText(`1. ${LESSON.quiz[0].fr ?? LESSON.quiz[0].question}`)).toBeInTheDocument();
   });
 
-  it('visiteur : invité à se connecter, aucun enregistrement', async () => {
+  it('visiteur (période gratuite) : invité à se connecter, aucun enregistrement', async () => {
     const user = userEvent.setup();
-    await openLesson('/cours/A1/1');
+    await openLesson('/cours/A1/1', launchVisitor);
     await screen.findByRole('heading', { level: 1 }, { timeout: 5000 });
     await answerQuiz(user, LESSON.quiz.length);
     expect(screen.getByRole('link', { name: 'உள்நுழையுங்கள்' })).toBeInTheDocument();
@@ -118,39 +122,46 @@ describe('page de leçon', () => {
     const user = userEvent.setup();
     loader.fail = 1;
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {}); // erreur attendue, journalisée par React
-    await openLesson('/cours/A1/1');
+    await openLesson('/cours/A1/1', signedIn());
     expect(await screen.findByText(/பாடத்தை ஏற்ற முடியவில்லை/, {}, { timeout: 5000 })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'மீண்டும் முயலுங்கள்' }));
-    expect(await screen.findByRole('heading', { level: 1, name: LESSON.title }, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: titled(LESSON.french) }, { timeout: 5000 })).toBeInTheDocument();
     errors.mockRestore();
   });
 
   it('navigation : lien vers la leçon suivante du programme', async () => {
-    await openLesson('/cours/A1/1');
+    await openLesson('/cours/A1/1', signedIn());
     await screen.findByRole('heading', { level: 1 }, { timeout: 5000 });
     await waitFor(() => expect(screen.getAllByRole('link').some((link) => /→$/.test(link.textContent))).toBe(true));
   });
 });
 
-describe('accès par formule (premier mois gratuit, puis A1 gratuit)', () => {
+describe('accès par formule (essai de 24 h, puis accès payant uniquement)', () => {
   const B1 = lessonsByLevel.B1[0];
 
-  it('visiteur : A1 ouvert, B1 verrouillé avec l’offre « premier mois gratuit »', async () => {
+  it('visiteur : leçon verrouillée avec l’offre « 24 h gratuites »', async () => {
     await openLesson(`/cours/B1/${B1.id}`);
-    expect(screen.getByRole('heading', { name: /B1 நிலை பிரீமியம்/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /B1 நிலைக்குச் சந்தா தேவை/ })).toBeInTheDocument();
+    expect(screen.getByText(/24 மணிநேரம் இலவசம்/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'இலவசமாகப் பதிவு செய்யுங்கள்' })).toHaveAttribute('href', '/inscription');
-    expect(screen.queryByRole('heading', { name: B1.title })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: titled(B1.title) })).not.toBeInTheDocument();
   });
 
   it('élève en essai : B1 ouvert', async () => {
     await openLesson(`/cours/B1/${B1.id}`, signedIn());
-    expect(await screen.findByRole('heading', { name: B1.title })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: titled(B1.title) })).toBeInTheDocument();
+  });
+
+  it('essai terminé sans paiement : même A1 est verrouillé', async () => {
+    await openLesson('/cours/A1/1', signedIn({ entitlements: freeEntitlements }));
+    expect(screen.getByRole('heading', { name: /A1 நிலைக்குச் சந்தா தேவை/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'சந்தா விவரங்கள்' })).toHaveAttribute('href', '/abonnement');
   });
 
   it('essai terminé (formule gratuite) : B1 verrouillé, lien vers l’abonnement', async () => {
     await openLesson(`/cours/B1/${B1.id}`, signedIn({ entitlements: freeEntitlements }));
     expect(screen.getByRole('link', { name: 'சந்தா விவரங்கள்' })).toHaveAttribute('href', '/abonnement');
-    expect(screen.queryByRole('heading', { name: B1.title })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: titled(B1.title) })).not.toBeInTheDocument();
   });
 
   it('droits en cours de chargement : ni contenu ni verrou affiché trop tôt', async () => {
@@ -161,7 +172,7 @@ describe('accès par formule (premier mois gratuit, puis A1 gratuit)', () => {
 
   it('droits illisibles (panne) : l’élève connecté n’est pas bloqué', async () => {
     await openLesson(`/cours/B1/${B1.id}`, signedIn({ entitlements: null }));
-    expect(await screen.findByRole('heading', { name: B1.title })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: titled(B1.title) })).toBeInTheDocument();
   });
 });
 
@@ -171,16 +182,16 @@ describe('période de lancement gratuite', () => {
 
   it('active : un visiteur ouvre B2 sans verrou', async () => {
     await openLesson(`/cours/B2/${B2.id}`, { ...signedOut, launchOffer: launch });
-    expect(await screen.findByRole('heading', { name: B2.title })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: titled(B2.title) })).toBeInTheDocument();
   });
 
   it('active : un élève en formule gratuite ouvre B2', async () => {
     await openLesson(`/cours/B2/${B2.id}`, signedIn({ entitlements: freeEntitlements, launchOffer: launch }));
-    expect(await screen.findByRole('heading', { name: B2.title })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: titled(B2.title) })).toBeInTheDocument();
   });
 
   it('inactive : verrou habituel', async () => {
     await openLesson(`/cours/B2/${B2.id}`, { ...signedOut, launchOffer: { ...launch, active: false } });
-    expect(screen.getByRole('heading', { name: /B2 நிலை பிரீமியம்/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /B2 நிலைக்குச் சந்தா தேவை/ })).toBeInTheDocument();
   });
 });

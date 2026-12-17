@@ -32,7 +32,7 @@ const B1 = [
         answer: 1
       },
       {
-        question: 'பழக்கத்தைக் குறிக்க எந்த வடிவம்?',
+        fr: 'Quel temps exprime une habitude dans le passé ?', question: 'பழக்கத்தைக் குறிக்க எந்த வடிவம்?',
         options: ['Passé composé', 'Imparfait', 'Futur proche', 'Impératif'],
         answer: 1
       }
@@ -58,17 +58,17 @@ const B1 = [
     ],
     quiz: [
       {
-        question: '"என் கருத்தில்" —',
+        fr: '« À mon avis » — la bonne expression —', question: '"என் கருத்தில்" —',
         options: ['À mon avis', 'À ma place', 'Mon idée', 'Par moi'],
         answer: 0
       },
       {
-        question: '"நான் உடன்படவில்லை" —',
+        fr: '« Je ne suis pas d’accord » — la bonne phrase —', question: '"நான் உடன்படவில்லை" —',
         options: ['Je suis d’accord.', 'Je ne suis pas d’accord.', 'Ça dépend.', 'Bien sûr.'],
         answer: 1
       },
       {
-        question: '"Ça dépend" என்பதன் பொருள்?',
+        fr: 'Que veut dire « Ça dépend » ?', question: '"Ça dépend" என்பதன் பொருள்?',
         options: ['அது தவறு', 'அது பொறுத்தது', 'அது சரி', 'அது முடிந்தது'],
         answer: 1
       }
@@ -111,7 +111,7 @@ const B1 = [
   },
   {
     id: 4,
-    title: 'தொடர்புச் சுட்டுப்பெயர்கள்',
+    title: 'தொடர்புச் சுட்டுப்பெயர்கள் (pronom)',
     french: 'Les pronoms relatifs : qui, que, où, dont',
     description: 'வாக்கியங்களை இணைத்தல்.',
     explanation: [
@@ -161,7 +161,7 @@ const B1 = [
     ],
     vocabulary: [
       { fr: 'un entretien d’embauche', ta: 'வேலை நேர்காணல்' },
-      { fr: 'un CV', ta: 'சுயவிவரம் (Resume)' },
+      { fr: 'un CV', ta: 'சுயவிவரக் குறிப்பு (CV)' },
       { fr: 'J’ai trois ans d’expérience.', ta: 'எனக்கு மூன்று ஆண்டு அனுபவம் உள்ளது.' },
       { fr: 'Quelles sont vos qualités ?', ta: 'உங்கள் பலங்கள் என்ன?' },
       { fr: 'le salaire', ta: 'சம்பளம்' },
@@ -169,12 +169,12 @@ const B1 = [
     ],
     quiz: [
       {
-        question: '"வேலை நேர்காணல்" —',
+        fr: '« Entretien d’embauche » — le bon mot —', question: '"வேலை நேர்காணல்" —',
         options: ['un entretien d’embauche', 'un rendez-vous médical', 'une réunion', 'un congé'],
         answer: 0
       },
       {
-        question: 'மிகவும் மரியாதையான கேள்வி எது?',
+        fr: 'Quelle est la question la plus polie ?', question: 'மிகவும் மரியாதையான கேள்வி எது?',
         options: ['Répète !', 'Tu peux répéter ?', 'Pourriez-vous répéter ?', 'Quoi ?'],
         answer: 2
       },
@@ -214,8 +214,8 @@ const B1 = [
         answer: 0
       },
       {
-        question: '"Pourriez-vous..." எதற்குப் பயன்படுகிறது?',
-        options: ['கட்டளை', 'மரியாதையான வேண்டுகோள்', 'கடந்த காலம்', 'எதிர்மறை'],
+        fr: 'À quoi sert « Pourriez-vous… » ?', question: '"Pourriez-vous..." எதற்குப் பயன்படுகிறது?',
+        options: ['கட்டளை', 'மரியாதையான வேண்டுகோள்', 'கடந்த காலம்', 'எதிர்மறை (négation)'],
         answer: 1
       }
     ]
@@ -228,7 +228,7 @@ const B1 = [
     explanation: [
       'Plus-que-parfait = avoir / être (imparfait) + participe passé : j’avais mangé, j’étais parti(e).',
       'இரண்டு கடந்தகாலச் செயல்களில் முதலில் நடந்ததைக் காட்ட: "Quand je suis arrivé, le film avait déjà commencé" (நான் வந்தபோது படம் ஏற்கனவே தொடங்கியிருந்தது).',
-      'passé composé போலவே "être" உடன் வரும் வினைச்சொற்களில் participle மாறும்: "Elle était déjà partie."'
+      'passé composé போலவே "être" உடன் வரும் வினைச்சொற்களில் participe passé மாறும்: "Elle était déjà partie."'
     ],
     vocabulary: [
       { fr: 'J’avais oublié mes clés.', ta: 'நான் என் சாவிகளை மறந்திருந்தேன்.' },
@@ -259,7 +259,7 @@ const B1 = [
     id: 8,
     title: 'Y மற்றும் En',
     french: 'Les pronoms y et en',
-    description: 'இடம் மற்றும் அளவைக் குறிக்கும் சிறு சுட்டுப்பெயர்கள்.',
+    description: 'இடம் மற்றும் அளவைக் குறிக்கும் சிறு சுட்டுப்பெயர்கள் (pronom).',
     explanation: [
       '"y" இடத்தை அல்லது "à + பொருள்" ஐக் குறிக்கும்: "Je vais à Paris" → "J’y vais". "Je pense à mon examen" → "J’y pense".',
       '"en" "de + பெயர்ச்சொல்" அல்லது அளவைக் குறிக்கும்: "Je mange du riz" → "J’en mange". "J’ai deux frères" → "J’en ai deux".',
@@ -296,9 +296,9 @@ const B1 = [
     french: 'Exprimer ses sentiments',
     description: 'மகிழ்ச்சி, பயம், ஏமாற்றம் — உணர்வுகளைச் சொல்லுதல்.',
     explanation: [
-      'être + உணர்வுப் பெயரடை + de + infinitif: "Je suis content(e) de te voir" (உன்னைப் பார்த்ததில் மகிழ்ச்சி).',
+      'être + உணர்வுப் பெயரடை (adjectif) + de + infinitif: "Je suis content(e) de te voir" (உன்னைப் பார்த்ததில் மகிழ்ச்சி).',
       '"avoir" உடன் வரும் உணர்வுகள்: avoir peur de (பயம்), avoir envie de (விருப்பம்), avoir honte de (வெட்கம்).',
-      'அன்றாடப் பேச்சு (informal): "J’en ai marre !" (எனக்குச் சலித்துவிட்டது!), "Ça m’énerve !" (இது எரிச்சலூட்டுகிறது!) — நண்பர்களிடம் மட்டும்.'
+      'அன்றாடப் பேச்சு நடை: "J’en ai marre !" (எனக்குச் சலித்துவிட்டது!), "Ça m’énerve !" (இது எரிச்சலூட்டுகிறது!) — நண்பர்களிடம் மட்டும்.'
     ],
     vocabulary: [
       { fr: 'Je suis ravi(e) de vous rencontrer.', ta: 'உங்களைச் சந்தித்ததில் மிக்க மகிழ்ச்சி.' },
@@ -306,7 +306,7 @@ const B1 = [
       { fr: 'J’ai envie de dormir.', ta: 'எனக்குத் தூங்க வேண்டும் போல் இருக்கிறது.' },
       { fr: 'Je suis déçu(e).', ta: 'நான் ஏமாற்றமடைந்தேன்.' },
       { fr: 'Je suis inquiet / inquiète.', ta: 'நான் கவலையாக இருக்கிறேன்.' },
-      { fr: 'J’en ai marre !', ta: 'எனக்குச் சலித்துவிட்டது! (informal)' }
+      { fr: 'J’en ai marre !', ta: 'எனக்குச் சலித்துவிட்டது! (பேச்சு நடை)' }
     ],
     quiz: [
       {
@@ -315,7 +315,7 @@ const B1 = [
         answer: 1
       },
       {
-        question: '"Je suis déçu" என்பதன் பொருள்?',
+        fr: 'Que veut dire « Je suis déçu » ?', question: '"Je suis déçu" என்பதன் பொருள்?',
         options: ['நான் மகிழ்ச்சியாக இருக்கிறேன்', 'நான் ஏமாற்றமடைந்தேன்', 'நான் பயப்படுகிறேன்', 'நான் சோர்வாக இருக்கிறேன்'],
         answer: 1
       },
@@ -334,7 +334,7 @@ const B1 = [
     explanation: [
       'தகவலின் ஆதாரத்தைச் சொல்ல: "selon" / "d’après" (... படி): "Selon les experts, ..." (நிபுணர்களின் கூற்றுப்படி).',
       'பத்திரிகை நிபந்தனை வினை: உறுதிப்படுத்தப்படாத செய்திக்கு conditionnel பயன்படும்: "Il y aurait dix blessés" (பத்துப் பேர் காயமடைந்திருக்கலாம்).',
-      'பொய்ச் செய்திகளைப் பற்றிப் பேச: "une fausse information" / "les fake news", "vérifier ses sources" (ஆதாரங்களைச் சரிபார்த்தல்).'
+      'பொய்ச் செய்திகளைப் பற்றிப் பேச: "une fausse information" / "une infox", "vérifier ses sources" (ஆதாரங்களைச் சரிபார்த்தல்).'
     ],
     vocabulary: [
       { fr: 'les informations / les infos', ta: 'செய்திகள்' },
@@ -346,12 +346,12 @@ const B1 = [
     ],
     quiz: [
       {
-        question: '"Selon le journal..." என்பதன் பொருள்?',
+        fr: 'Que veut dire « Selon le journal… » ?', question: '"Selon le journal..." என்பதன் பொருள்?',
         options: ['செய்தித்தாளுக்கு எதிராக', 'செய்தித்தாளின்படி', 'செய்தித்தாள் இல்லாமல்', 'செய்தித்தாளுக்காக'],
         answer: 1
       },
       {
-        question: '"Il y aurait dix blessés" — இந்தச் செய்தி:',
+        fr: '« Il y aurait dix blessés » — cette information est :', question: '"Il y aurait dix blessés" — இந்தச் செய்தி:',
         options: ['உறுதியானது', 'உறுதிப்படுத்தப்படவில்லை', 'கடந்த காலம்', 'பொய்'],
         answer: 1
       },

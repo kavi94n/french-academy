@@ -1,6 +1,9 @@
 import { useRef, useState } from 'react';
 import SpeakButton from '../SpeakButton';
 import { buildTyping, checkAnswer } from '../../lib/exercises';
+import { ExerciseFeedback, ExerciseProgress, PracticeDone } from './ExerciseFeedback';
+import { outcomeOf } from '../../lib/exercise-outcome';
+import { useReviewRecorder } from '../../hooks/useReviewRecorder';
 
 const ACCENTS = ['é', 'è', 'ê', 'à', 'â', 'ç', 'ô', 'î', 'ï', 'û', 'ù', 'œ'];
 
@@ -18,14 +21,10 @@ function Typing({ vocabulary, onRestart }) {
   const [result, setResult] = useState(null);
   const [score, setScore] = useState(0);
   const inputRef = useRef(null);
+  const recordMistake = useReviewRecorder();
 
   if (index >= questions.length) {
-    return (
-      <div className="practice-done" role="status">
-        <p>🎉 மதிப்பெண்: {score} / {questions.length}</p>
-        <button type="button" className="secondary-button" onClick={onRestart}>புதிய சுற்று</button>
-      </div>
-    );
+    return <PracticeDone score={score} total={questions.length} onRestart={onRestart} />;
   }
 
   const question = questions[index];
@@ -41,6 +40,7 @@ function Typing({ vocabulary, onRestart }) {
     const outcome = checkAnswer(value, question.answer);
     setResult(outcome);
     if (outcome !== 'wrong') setScore((s) => s + 1);
+    else recordMistake({ fr: question.answer, ta: question.prompt, wrong: value });
   }
 
   function insert(char) {
@@ -56,7 +56,7 @@ function Typing({ vocabulary, onRestart }) {
 
   return (
     <form className="typing" onSubmit={submit}>
-      <p className="hint">{index + 1} / {questions.length} · பிரெஞ்சில் எழுதுங்கள்:</p>
+      <ExerciseProgress value={index} total={questions.length}>பிரெஞ்சில் எழுதுங்கள்:</ExerciseProgress>
       <p className="typing-prompt">{question.emoji && <span aria-hidden="true">{question.emoji} </span>}{question.prompt}</p>
       <input ref={inputRef} className="auth-input" lang="fr" autoComplete="off" autoCapitalize="off" spellCheck={false}
         aria-label="பிரெஞ்சில் உங்கள் விடை" value={value} readOnly={Boolean(result)}
@@ -69,11 +69,11 @@ function Typing({ vocabulary, onRestart }) {
         </div>
       )}
       {result && (
-        <p className={`hint ${result === 'wrong' ? 'error' : 'success'}`} role="status">
+        <ExerciseFeedback outcome={outcomeOf(result)}>
           {FEEDBACK[result]} {result !== 'correct' && <strong lang="fr">{question.answer}</strong>} <SpeakButton text={question.answer} />
-        </p>
+        </ExerciseFeedback>
       )}
-      <button type="submit" className="primary-button" disabled={!result && !value.trim()}>
+      <button type="submit" className={`primary-button ${result ? 'cta-button next-button' : ''}`} disabled={!result && !value.trim()}>
         {result ? 'அடுத்தது →' : 'சரிபார்'}
       </button>
     </form>

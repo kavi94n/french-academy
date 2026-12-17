@@ -6,10 +6,10 @@ export default [
     cover: '🎯',
     title: 'COD மற்றும் COI — ஆழமாக',
     french: 'Les pronoms COD et COI approfondis',
-    description: 'கடந்த காலம், கட்டளை, infinitif உடன் சுட்டுப்பெயர்களின் இடம்.',
+    description: 'கடந்த காலம், கட்டளை, infinitif உடன் சுட்டுப்பெயர்களின் (pronom) இடம்.',
     explanation: [
-      'Passé composé இல் சுட்டுப்பெயர் avoir/être க்கு முன்: "Je l’ai vu." "Je lui ai parlé." COD முன்னால் வருவதால் இணக்கம்: "Ces photos, je les ai prises."',
-      'infinitif உடன் சுட்டுப்பெயர் infinitif க்கு முன்: "Je vais le faire." "Je peux t’aider ?" "Il faut leur répondre."',
+      'Passé composé இல் சுட்டுப்பெயர் (pronom) avoir/être க்கு முன்: "Je l’ai vu." "Je lui ai parlé." COD முன்னால் வருவதால் இணக்கம் (accord): "Ces photos, je les ai prises."',
+      'infinitif உடன் சுட்டுப்பெயர் (pronom) infinitif க்கு முன்: "Je vais le faire." "Je peux t’aider ?" "Il faut leur répondre."',
       'வினையைப் பாருங்கள்: téléphoner à, parler à, répondre à, demander à → COI (lui/leur); aider, appeler, écouter, attendre → COD (le/la/les).'
     ],
     visuals: [
@@ -38,18 +38,18 @@ export default [
   {
     id: 12,
     cover: '👯',
-    title: 'இரட்டைச் சுட்டுப்பெயர்கள்',
+    title: 'இரட்டைச் சுட்டுப்பெயர்கள் (pronom)',
     french: 'La double pronominalisation',
-    description: 'Je te le donne. Je le lui donne. — இரண்டு சுட்டுப்பெயர்கள் ஒன்றாக.',
+    description: 'Je te le donne. Je le lui donne. — இரண்டு சுட்டுப்பெயர்கள் (pronom) ஒன்றாக.',
     explanation: [
-      'ஒரு வாக்கியத்தில் COD மற்றும் COI இரண்டும் சுட்டுப்பெயராக மாறினால், ஒரு நிலையான வரிசை உண்டு.',
+      'ஒரு வாக்கியத்தில் COD மற்றும் COI இரண்டும் சுட்டுப்பெயராக (pronom) மாறினால், ஒரு நிலையான வரிசை உண்டு.',
       'வரிசை: me / te / nous / vous → le / la / les → lui / leur → y → en. "Il me le donne." "Je le lui donne." "Je leur en parle."',
       'கட்டளையில் (நேர்மறை): வினை + COD + COI: "Donne-le-moi !" "Envoie-la-leur !"'
     ],
     visuals: [
       {
         type: 'formula',
-        title: 'சுட்டுப்பெயர் வரிசை',
+        title: 'சுட்டுப்பெயர் (pronom) வரிசை',
         parts: [
           { text: 'me te nous vous', ta: '1' },
           { text: '→', op: true },
@@ -115,18 +115,18 @@ export default [
   {
     id: 14,
     cover: '🗝️',
-    title: 'உடைமைப் பெயர்ச்சொற்கள்',
+    title: 'உடைமைப் (possession) பெயர்ச்சொற்கள்',
     french: 'Les pronoms possessifs',
     description: 'le mien, la tienne, les nôtres — "என்னுடையது".',
     explanation: [
-      'உடைமைச் சொல் + பெயர்ச்சொல்லுக்குப் பதில்: "mon livre" → "le mien" (என்னுடையது). பொருளின் பால், எண்ணுக்கு ஏற்ப மாறும்.',
+      'உடைமைச் சொல் (possessif) + பெயர்ச்சொல்லுக்குப் பதில்: "mon livre" → "le mien" (என்னுடையது). பொருளின் பால், எண்ணுக்கு ஏற்ப மாறும்.',
       'வடிவங்கள்: le mien / la mienne / les miens / les miennes; le tien...; le sien...; le nôtre / la nôtre / les nôtres; le vôtre...; le leur / la leur / les leurs.',
       'à / de உடன் இணைவு: "Je pense au mien" (à + le mien), "Il parle des siens".'
     ],
     visuals: [
       {
         type: 'table',
-        title: 'உடைமைப் பெயர்ச்சொற்கள்',
+        title: 'உடைமைப் (possession) பெயர்ச்சொற்கள்',
         headers: ['', 'ஆ.ஒ', 'பெ.ஒ', 'ஆ.ப', 'பெ.ப'],
         rows: [
           ['je', 'le mien', 'la mienne', 'les miens', 'les miennes'],
@@ -142,7 +142,8 @@ export default [
       { fr: 'Ce stylo, c’est le mien.', ta: 'இந்தப் பேனா என்னுடையது.' },
       { fr: 'Ta maison est plus grande que la mienne.', ta: 'உன் வீடு என்னுடையதை விடப் பெரியது.' },
       { fr: 'Nos enfants jouent avec les leurs.', ta: 'எங்கள் குழந்தைகள் அவர்களுடையவர்களுடன் விளையாடுகிறார்கள்.' },
-      { fr: 'C’est à vous ? — Oui, c’est le nôtre.', ta: 'இது உங்களுடையதா? — ஆம், எங்களுடையது.' }
+      { fr: 'C’est à vous ? — Oui, c’est le nôtre.', ta: 'இது உங்களுடையதா? — ஆம், எங்களுடையது.' },
+      { fr: 'Je pense souvent aux miens.', ta: 'என் உறவினர்களை அடிக்கடி நினைக்கிறேன்.' }
     ],
     quiz: [
       { question: 'C’est ta voiture ? — Oui, c’est ___ .', options: ['le mien', 'la mienne', 'les miennes'], answer: 1 },
@@ -153,12 +154,12 @@ export default [
   {
     id: 15,
     cover: '🌫️',
-    title: 'பொதுச் சுட்டுப்பெயர்கள்',
+    title: 'பொதுச் சுட்டுப்பெயர்கள் (pronom)',
     french: 'Les pronoms indéfinis',
     description: 'chacun, plusieurs, certains, quelques-uns, aucun, n’importe qui.',
     explanation: [
       'அளவு: chacun(e) (ஒவ்வொருவரும்), plusieurs (பலர்), certains / certaines (சிலர்), quelques-uns (சில), tous / toutes (அனைவரும்).',
-      'எதிர்மறை: aucun(e) ... ne (ஒன்றும் இல்லை / யாரும் இல்லை): "Aucun étudiant n’est venu." "Je n’en ai aucun."',
+      'எதிர்மறை (négation): aucun(e) ... ne (ஒன்றும் இல்லை / யாரும் இல்லை): "Aucun étudiant n’est venu." "Je n’en ai aucun."',
       '"n’importe" (எதுவாயினும்): n’importe qui (யாராயினும்), n’importe quoi (எதுவாயினும் / முட்டாள்தனம்), n’importe où, n’importe quand.'
     ],
     vocabulary: [
@@ -178,12 +179,12 @@ export default [
   {
     id: 16,
     cover: '🤔',
-    title: 'கேள்விப் பெயரடைகளும் சுட்டுப்பெயர்களும்',
+    title: 'கேள்விப் பெயரடைகளும் (adjectif) சுட்டுப்பெயர்களும் (pronom)',
     french: 'Les adjectifs et pronoms interrogatifs',
     description: 'quel / quelle ? lequel / laquelle ? — "எந்த? எது?"',
     explanation: [
-      'பெயரடை "quel" பெயர்ச்சொல்லுடன்: quel livre ?, quelle robe ?, quels films ?, quelles chaussures ? "Quelle est ta couleur préférée ?"',
-      'சுட்டுப்பெயர் "lequel" பெயர்ச்சொல்லுக்குப் பதில் (பல தேர்வுகளிலிருந்து): lequel, laquelle, lesquels, lesquelles: "J’ai deux robes. Laquelle tu préfères ?"',
+      'பெயரடை (adjectif) "quel" பெயர்ச்சொல்லுடன்: quel livre ?, quelle robe ?, quels films ?, quelles chaussures ? "Quelle est ta couleur préférée ?"',
+      'சுட்டுப்பெயர் (pronom) "lequel" பெயர்ச்சொல்லுக்குப் பதில் (பல தேர்வுகளிலிருந்து): lequel, laquelle, lesquels, lesquelles: "J’ai deux robes. Laquelle tu préfères ?"',
       'à / de உடன்: auquel, auxquels / duquel, desquels: "Auquel de ces films penses-tu ?"'
     ],
     visuals: [
@@ -219,7 +220,7 @@ export default [
     french: 'Les propositions subordonnées relatives',
     description: 'ce qui, ce que, ce dont — "எது ... அது".',
     explanation: [
-      'முன்பெயர் (antécédent) இல்லாதபோது "ce" சேர்க்கவும்: ce qui (எழுவாய்), ce que (பொருள்), ce dont (de + ...).',
+      'முன்பெயர் (antécédent) இல்லாதபோது "ce" சேர்க்கவும்: ce qui (எழுவாய் — sujet), ce que (பொருள்), ce dont (de + ...).',
       '"Ce qui m’intéresse, c’est la musique." (எனக்கு ஆர்வமூட்டுவது இசை). "Dis-moi ce que tu veux." (உனக்கு என்ன வேண்டும் என்று சொல்).',
       '"Ce dont j’ai besoin, c’est de repos." (avoir besoin de → dont). முன்னிடைச் சொல்லுடன்: "la personne avec qui je travaille".'
     ],
@@ -229,7 +230,7 @@ export default [
         title: 'ce qui / ce que / ce dont',
         columns: [
           { title: 'ce qui + வினை', tone: 'blue', items: [{ fr: 'Ce qui est important...' }] },
-          { title: 'ce que + எழுவாய்', tone: 'green', items: [{ fr: 'Ce que je veux...' }] },
+          { title: 'ce que + எழுவாய் (sujet)', tone: 'green', items: [{ fr: 'Ce que je veux...' }] },
           { title: 'ce dont (de)', tone: 'pink', items: [{ fr: 'Ce dont je parle...' }] }
         ]
       }
@@ -256,7 +257,7 @@ export default [
     explanation: [
       'complétive = "que" உடன் தொடங்கும் உட்பிரிவு, முக்கிய வினையின் பொருளாக: "Je sais que tu es là."',
       'நம்பிக்கை, கூற்று, உறுதி → indicatif: penser que, croire que, dire que, savoir que, être sûr que: "Je pense qu’il viendra."',
-      'விருப்பம், கட்டாயம், உணர்வு, சந்தேகம் → subjonctif: vouloir que, il faut que, aimer que, avoir peur que, douter que: "Je veux qu’il vienne." எதிர்மறை "Je ne pense pas qu’il vienne" → subjonctif.'
+      'விருப்பம், கட்டாயம், உணர்வு, சந்தேகம் → subjonctif: vouloir que, il faut que, aimer que, avoir peur que, douter que: "Je veux qu’il vienne." எதிர்மறை (négation) "Je ne pense pas qu’il vienne" → subjonctif.'
     ],
     visuals: [
       {
@@ -290,7 +291,7 @@ export default [
     explanation: [
       '"parce que" — புதிய காரணம், "pourquoi ?" க்குப் பதில். "puisque" — கேட்பவருக்குத் தெரிந்த காரணம்: "Puisque tu es là, aide-moi !" (நீ இங்கேதான் இருக்கிறாய், உதவு!)',
       '"comme" — எப்போதும் வாக்கியத் தொடக்கத்தில்: "Comme il pleuvait, nous sommes restés." "étant donné que / vu que" — முறைசார், உண்மையான சூழல்.',
-      'பெயர்ச்சொல்லுடன்: à cause de (எதிர்மறை), grâce à (நேர்மறை), en raison de (முறைசார் — அறிவிப்புகளில்): "en raison des travaux".'
+      'பெயர்ச்சொல்லுடன்: à cause de (எதிர்மறை — négation), grâce à (நேர்மறை), en raison de (முறைசார் — அறிவிப்புகளில்): "en raison des travaux".'
     ],
     visuals: [
       {
@@ -309,11 +310,12 @@ export default [
       { fr: 'Comme j’étais malade, je ne suis pas venu.', ta: 'உடம்பு சரியில்லாததால் நான் வரவில்லை.' },
       { fr: 'Puisque tu insistes, je viens.', ta: 'நீ வற்புறுத்துவதால், நான் வருகிறேன்.' },
       { fr: 'Étant donné que le train est annulé, prenons le bus.', ta: 'ரயில் ரத்தானதால், பேருந்தில் செல்வோம்.' },
-      { fr: 'Le magasin est fermé en raison des travaux.', ta: 'பணிகள் காரணமாகக் கடை மூடப்பட்டுள்ளது.' }
+      { fr: 'Le magasin est fermé en raison des travaux.', ta: 'பணிகள் காரணமாகக் கடை மூடப்பட்டுள்ளது.' },
+      { fr: 'Grâce à ton aide, j’ai fini à temps.', ta: 'உன் உதவியால் நேரத்துக்கு முடித்தேன்.' }
     ],
     quiz: [
       { question: '___ il faisait froid, j’ai mis un manteau. (தொடக்கத்தில்)', options: ['Parce que', 'Comme', 'Car'], answer: 1 },
-      { question: '"Puisque" எப்போது?', options: ['புதிய காரணம்', 'இருவருக்கும் தெரிந்த காரணம்', 'நோக்கம்'], answer: 1 },
+      { fr: 'Quand utilise-t-on « puisque » ?', question: '"Puisque" எப்போது?', options: ['புதிய காரணம்', 'இருவருக்கும் தெரிந்த காரணம்', 'நோக்கம்'], answer: 1 },
       { question: 'Vol annulé ___ la grève.', options: ['parce que', 'en raison de', 'comme'], answer: 1 }
     ]
   },
@@ -326,7 +328,7 @@ export default [
     explanation: [
       'எளியவை: donc (ஆகவே), alors (அதனால் — பேச்சில்), c’est pourquoi (அதனால்தான்): "Il pleut, donc je prends un parapluie."',
       '"si bien que / de sorte que" + indicatif — விளைவு: "Il a beaucoup travaillé, si bien qu’il a réussi."',
-      'தீவிரம் + விளைவு: si / tellement + பெயரடை + que: "Il était si fatigué qu’il s’est endormi." tant de / tellement de + பெயர் + que: "J’ai tellement de travail que je ne dors pas."'
+      'தீவிரம் + விளைவு: si / tellement + பெயரடை (adjectif) + que: "Il était si fatigué qu’il s’est endormi." tant de / tellement de + பெயர் + que: "J’ai tellement de travail que je ne dors pas."'
     ],
     visuals: [
       {
@@ -350,7 +352,7 @@ export default [
     quiz: [
       { question: 'Il fait beau, ___ on va à la plage.', options: ['parce que', 'donc', 'puisque'], answer: 1 },
       { question: 'Il parlait ___ vite que je n’ai rien compris.', options: ['si', 'tant de', 'donc'], answer: 0 },
-      { question: '"si bien que" எதைக் காட்டுகிறது?', options: ['காரணம்', 'விளைவு', 'நோக்கம்'], answer: 1 }
+      { fr: 'Qu’exprime « si bien que » ?', question: '"si bien que" எதைக் காட்டுகிறது?', options: ['காரணம்', 'விளைவு', 'நோக்கம்'], answer: 1 }
     ]
   },
   {
@@ -360,17 +362,17 @@ export default [
     french: 'Le but : pour que, afin que, pour',
     description: 'pour + infinitif / pour que + subjonctif.',
     explanation: [
-      'ஒரே எழுவாய் → pour / afin de + infinitif: "Je travaille pour gagner de l’argent."',
-      'வேறு எழுவாய் → pour que / afin que + subjonctif: "Je parle lentement pour que tu comprennes." (நீ புரிந்துகொள்வதற்காக மெதுவாகப் பேசுகிறேன்)',
-      'எதிர்மறை நோக்கம்: pour ne pas + infinitif ("pour ne pas oublier"), de peur que / de crainte que + subjonctif (... ஆகிவிடுமோ என்ற பயத்தில்).'
+      'ஒரே எழுவாய் (sujet) → pour / afin de + infinitif: "Je travaille pour gagner de l’argent."',
+      'வேறு எழுவாய் (sujet) → pour que / afin que + subjonctif: "Je parle lentement pour que tu comprennes." (நீ புரிந்துகொள்வதற்காக மெதுவாகப் பேசுகிறேன்)',
+      'எதிர்மறை (négation) நோக்கம்: pour ne pas + infinitif ("pour ne pas oublier"), de peur que / de crainte que + subjonctif (... ஆகிவிடுமோ என்ற பயத்தில்).'
     ],
     visuals: [
       {
         type: 'compare',
-        title: 'எழுவாய் ஒன்றா, வேறா?',
+        title: 'எழுவாய் (sujet) ஒன்றா, வேறா?',
         columns: [
-          { title: 'அதே எழுவாய் → pour + inf.', tone: 'blue', items: [{ fr: 'J’économise pour voyager.' }] },
-          { title: 'வேறு எழுவாய் → pour que + subj.', tone: 'pink', items: [{ fr: 'J’économise pour que mes enfants voyagent.' }] }
+          { title: 'அதே எழுவாய் (sujet) → pour + inf.', tone: 'blue', items: [{ fr: 'J’économise pour voyager.' }] },
+          { title: 'வேறு எழுவாய் (sujet) → pour que + subj.', tone: 'pink', items: [{ fr: 'J’économise pour que mes enfants voyagent.' }] }
         ]
       }
     ],
@@ -378,7 +380,8 @@ export default [
       { fr: 'Je note tout pour ne pas oublier.', ta: 'மறக்காமல் இருக்க எல்லாவற்றையும் குறித்துக்கொள்கிறேன்.' },
       { fr: 'Parle fort pour que tout le monde entende.', ta: 'எல்லோருக்கும் கேட்கும்படி சத்தமாகப் பேசு.' },
       { fr: 'Je vous envoie le plan afin que vous trouviez l’adresse.', ta: 'முகவரியைக் கண்டுபிடிக்க வரைபடம் அனுப்புகிறேன்.' },
-      { fr: 'Il est parti tôt de peur qu’il y ait des bouchons.', ta: 'போக்குவரத்து நெரிசல் இருக்குமோ என்று சீக்கிரம் கிளம்பினான்.' }
+      { fr: 'Il est parti tôt de peur qu’il y ait des bouchons.', ta: 'போக்குவரத்து நெரிசல் இருக்குமோ என்று சீக்கிரம் கிளம்பினான்.' },
+      { fr: 'J’économise pour acheter une voiture.', ta: 'கார் வாங்கப் பணம் சேமிக்கிறேன்.' }
     ],
     quiz: [
       { question: 'J’explique encore pour que tu ___ . (comprendre)', options: ['comprends', 'comprennes', 'comprendre'], answer: 1 },

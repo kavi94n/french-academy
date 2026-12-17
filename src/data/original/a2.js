@@ -10,8 +10,8 @@ const A2 = [
     description: 'முடிந்த செயல்களைப் பற்றிப் பேசுதல்.',
     explanation: [
       'Passé composé = avoir/être (நிகழ்காலம்) + participe passé. உதாரணம்: "J’ai mangé" (நான் சாப்பிட்டேன்).',
-      '-er வினைச்சொற்களின் participle "-é" இல் முடியும்: parler → parlé, manger → mangé.',
-      'இயக்க வினைச்சொற்கள் (aller, venir, partir, arriver...) "être" உடன் வரும்: "Je suis allé(e)". அப்போது participle பால்/எண்ணுக்கு ஏற்ப மாறும்.'
+      '-er வினைச்சொற்களின் participe passé "-é" இல் முடியும்: parler → parlé, manger → mangé.',
+      'இயக்க வினைச்சொற்கள் (aller, venir, partir, arriver...) "être" உடன் வரும்: "Je suis allé(e)". அப்போது participe passé பால்/எண்ணுக்கு ஏற்ப மாறும்.'
     ],
     vocabulary: [
       { fr: 'J’ai mangé.', ta: 'நான் சாப்பிட்டேன்.' },
@@ -59,7 +59,7 @@ const A2 = [
     ],
     quiz: [
       {
-        question: 'மரியாதையாக ஆர்டர் செய்ய சிறந்த வழி?',
+        fr: 'Quelle est la meilleure façon de commander poliment ?', question: 'மரியாதையாக ஆர்டர் செய்ய சிறந்த வழி?',
         options: ['Je veux un thé.', 'Je voudrais un thé.', 'Donne un thé.', 'Un thé, vite.'],
         answer: 1
       },
@@ -69,7 +69,7 @@ const A2 = [
         answer: 2
       },
       {
-        question: '"L’addition" என்றால் என்ன?',
+        fr: 'Qu’est-ce que « l’addition » ?', question: '"L’addition" என்றால் என்ன?',
         options: ['மெனு', 'பில்', 'தண்ணீர்', 'மேசை'],
         answer: 1
       }
@@ -95,17 +95,17 @@ const A2 = [
     ],
     quiz: [
       {
-        question: '"tout droit" என்றால்?',
+        fr: 'Que veut dire « tout droit » ?', question: '"tout droit" என்றால்?',
         options: ['வலது', 'இடது', 'நேராக', 'பின்னால்'],
         answer: 2
       },
       {
-        question: '"இடது பக்கம் திரும்புங்கள்" —',
+        fr: '« Tournez à gauche » — la bonne phrase —', question: '"இடது பக்கம் திரும்புங்கள்" —',
         options: ['Tournez à droite.', 'Tournez à gauche.', 'Allez tout droit.', 'Prenez à droite.'],
         answer: 1
       },
       {
-        question: '"C’est près d’ici" என்பதன் பொருள்?',
+        fr: 'Que veut dire « C’est près d’ici » ?', question: '"C’est près d’ici" என்பதன் பொருள்?',
         options: ['இது தூரம்', 'இது இங்கே அருகில்', 'இது மூடியுள்ளது', 'இது இலவசம்'],
         answer: 1
       }
@@ -118,7 +118,7 @@ const A2 = [
     description: 'Se réveiller, se lever... பிரதிபலிப்பு வினைச்சொற்கள்.',
     explanation: [
       'பிரதிபலிப்பு வினைச்சொற்கள் (verbes pronominaux) "se" உடன் வரும்: se lever (எழுதல்), se laver (குளித்தல்).',
-      'சுட்டுப்பெயர்கள்: je me, tu te, il/elle se, nous nous, vous vous, ils/elles se.',
+      'சுட்டுப்பெயர்கள் (pronom): je me, tu te, il/elle se, nous nous, vous vous, ils/elles se.',
       'உதாரணம்: "Je me lève à 6 heures" (நான் 6 மணிக்கு எழுகிறேன்).'
     ],
     vocabulary: [
@@ -140,7 +140,7 @@ const A2 = [
         answer: 0
       },
       {
-        question: '"Il s’habille" என்பதன் பொருள்?',
+        fr: 'Que veut dire « Il s’habille » ?', question: '"Il s’habille" என்பதன் பொருள்?',
         options: ['அவன் குளிக்கிறான்', 'அவன் உடை அணிகிறான்', 'அவன் தூங்குகிறான்', 'அவன் சாப்பிடுகிறான்'],
         answer: 1
       }
@@ -170,7 +170,7 @@ const A2 = [
         answer: 0
       },
       {
-        question: '"மழை பெய்யப் போகிறது" —',
+        fr: '« Il va pleuvoir » — la bonne phrase —', question: '"மழை பெய்யப் போகிறது" —',
         options: ['Il pleut.', 'Il va pleuvoir.', 'Il a plu.', 'Il pleuvait.'],
         answer: 1
       },
@@ -206,12 +206,12 @@ const A2 = [
         answer: 1
       },
       {
-        question: '"இது மிகவும் விலை அதிகம்" —',
+        fr: '« C’est trop cher » — la bonne phrase —', question: '"இது மிகவும் விலை அதிகம்" —',
         options: ['C’est pas cher.', 'C’est trop cher.', 'C’est gratuit.', 'C’est combien ?'],
         answer: 1
       },
       {
-        question: '"Combien ça coûte ?" என்பதன் பொருள்?',
+        fr: 'Que veut dire « Combien ça coûte ? » ?', question: '"Combien ça coûte ?" என்பதன் பொருள்?',
         options: ['இது என்ன?', 'இது எங்கே?', 'இதன் விலை எவ்வளவு?', 'இது யாருடையது?'],
         answer: 2
       }
@@ -248,7 +248,7 @@ const A2 = [
         answer: 2
       },
       {
-        question: '"J’ai de la fièvre" என்பதன் பொருள்?',
+        fr: 'Que veut dire « J’ai de la fièvre » ?', question: '"J’ai de la fièvre" என்பதன் பொருள்?',
         options: ['எனக்குப் பசிக்கிறது', 'எனக்குக் காய்ச்சல்', 'எனக்குக் குளிர்கிறது', 'நான் சோர்வாக இருக்கிறேன்'],
         answer: 1
       }
@@ -285,7 +285,7 @@ const A2 = [
         answer: 1
       },
       {
-        question: '"la cuisine" என்றால்?',
+        fr: 'Que veut dire « la cuisine » ?', question: '"la cuisine" என்றால்?',
         options: ['படுக்கையறை', 'குளியலறை', 'சமையலறை', 'தோட்டம்'],
         answer: 2
       }
@@ -293,13 +293,13 @@ const A2 = [
   },
   {
     id: 9,
-    title: 'பொருள் சுட்டுப்பெயர்கள்',
+    title: 'பொருள் சுட்டுப்பெயர்கள் (pronom)',
     french: 'Les pronoms COD et COI',
     description: 'le, la, les, lui, leur — பெயர்ச்சொல்லை மீண்டும் சொல்லாமல் இருக்க.',
     explanation: [
       'நேரடிப் பொருள் (COD) — le, la, l’, les: "Je regarde la télé" → "Je la regarde".',
       'மறைமுகப் பொருள் (COI) — "à + நபர்" க்குப் பதிலாக lui (ஒருமை), leur (பன்மை): "Je parle à Marie" → "Je lui parle".',
-      'பிரெஞ்சில் இந்தச் சுட்டுப்பெயர் வினைச்சொல்லுக்கு முன்னால் வரும் — தமிழைப் போலவே! எதிர்மறையில்: "Je ne la regarde pas".'
+      'பிரெஞ்சில் இந்தச் சுட்டுப்பெயர் (pronom) வினைச்சொல்லுக்கு முன்னால் வரும் — தமிழைப் போலவே! எதிர்மறையில் (négation): "Je ne la regarde pas".'
     ],
     vocabulary: [
       { fr: 'Je le connais.', ta: 'எனக்கு அவனைத் தெரியும்.' },
@@ -333,8 +333,8 @@ const A2 = [
     description: 'plus ... que, moins ... que, aussi ... que, le meilleur.',
     explanation: [
       'ஒப்பீடு: plus ... que (அதிகம்), moins ... que (குறைவு), aussi ... que (சமம்). "Chennai est plus grande que Madurai."',
-      'ஒழுங்கற்றவை: bon → meilleur (சிறந்த — பெயரடை), bien → mieux (சிறப்பாக — வினையடை). "plus bon" என்று சொல்லக் கூடாது!',
-      'மிக உயர்ந்தது (superlatif): le / la / les + plus / moins + பெயரடை: "C’est la plus belle ville", "C’est le meilleur restaurant".'
+      'ஒழுங்கற்றவை: bon → meilleur (சிறந்த — பெயரடை (adjectif)), bien → mieux (சிறப்பாக — வினையடை). "plus bon" என்று சொல்லக் கூடாது!',
+      'மிக உயர்ந்தது (superlatif): le / la / les + plus / moins + பெயரடை (adjectif): "C’est la plus belle ville", "C’est le meilleur restaurant".'
     ],
     vocabulary: [
       { fr: 'Le train est plus rapide que le bus.', ta: 'ரயில் பேருந்தை விட வேகமானது.' },
@@ -355,7 +355,7 @@ const A2 = [
         answer: 2
       },
       {
-        question: '"aussi ... que" எதைக் குறிக்கிறது?',
+        fr: 'Qu’exprime « aussi … que » ?', question: '"aussi ... que" எதைக் குறிக்கிறது?',
         options: ['அதிகம்', 'குறைவு', 'சமம்', 'மிக அதிகம்'],
         answer: 2
       }

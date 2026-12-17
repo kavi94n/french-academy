@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { buildListening } from '../../lib/exercises';
 import { canSpeak, speakFrench } from '../../lib/speech';
+import { ExerciseFeedback, ExerciseProgress, PracticeDone } from './ExerciseFeedback';
+import { useReviewRecorder } from '../../hooks/useReviewRecorder';
 
 // Écouter le français, choisir le sens en tamoul. Sans synthèse vocale, le texte est affiché.
 function Listening({ vocabulary, onRestart }) {
@@ -8,28 +10,26 @@ function Listening({ vocabulary, onRestart }) {
   const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState(null);
   const [score, setScore] = useState(0);
+  const recordMistake = useReviewRecorder();
 
   if (index >= questions.length) {
-    return (
-      <div className="practice-done" role="status">
-        <p>🎉 மதிப்பெண்: {score} / {questions.length}</p>
-        <button type="button" className="secondary-button" onClick={onRestart}>புதிய சுற்று</button>
-      </div>
-    );
+    return <PracticeDone score={score} total={questions.length} onRestart={onRestart} />;
   }
 
   const question = questions[index];
   const answered = choice !== null;
+  const correct = choice === question.answer;
 
   function pick(option) {
     if (answered) return;
     setChoice(option);
     if (option === question.answer) setScore((s) => s + 1);
+    else recordMistake({ fr: question.fr, ta: question.options[question.answer], wrong: question.options[option] });
   }
 
   return (
     <div className="listening">
-      <p className="hint">{index + 1} / {questions.length} · கேட்டு, சரியான பொருளைத் தேர்ந்தெடுங்கள்.</p>
+      <ExerciseProgress value={index} total={questions.length}>கேட்டு, சரியான பொருளைத் தேர்ந்தெடுங்கள்.</ExerciseProgress>
       {canSpeak ? (
         <button type="button" className="primary-button listen-button" onClick={() => speakFrench(question.fr)}>
           🔊 கேளுங்கள்
@@ -41,17 +41,20 @@ function Listening({ vocabulary, onRestart }) {
       <div className="quiz-options">
         {question.options.map((option, optionIndex) => (
           <button key={option} type="button" disabled={answered} onClick={() => pick(optionIndex)}
-            className={`quiz-option ${answered && optionIndex === question.answer ? 'correct' : ''} ${answered && optionIndex === choice && choice !== question.answer ? 'wrong' : ''}`}>
+            className={`quiz-option ${answered && optionIndex === question.answer ? 'correct' : ''} ${answered && optionIndex === choice && !correct ? 'wrong' : ''}`}>
             {option}
           </button>
         ))}
       </div>
       {answered && (
         <>
-          <p className={`hint ${choice === question.answer ? 'success' : 'error'}`} role="status">
-            {choice === question.answer ? '✓ சரி!' : '✗ தவறு'}
-          </p>
-          <button type="button" className="secondary-button" onClick={() => { setIndex((i) => i + 1); setChoice(null); }}>
+          <ExerciseFeedback outcome={correct ? 'correct' : 'wrong'}>
+            {correct ? '✓ சரி!' : (
+              <>✗ தவறு. சரியான பொருள்: <strong>{question.options[question.answer]}</strong></>
+            )}
+          </ExerciseFeedback>
+          <button type="button" className="primary-button cta-button next-button"
+            onClick={() => { setIndex((i) => i + 1); setChoice(null); }}>
             அடுத்தது →
           </button>
         </>

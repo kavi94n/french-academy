@@ -1,5 +1,6 @@
 import SpeakableText from '../SpeakableText';
 import SpeakButton from '../SpeakButton';
+import TamilText from '../TamilText';
 
 // Rubriques du format complet (data/enrichments/<niveau>.js). Chaque rubrique n'apparaît que si la
 // leçon la contient : les leçons non encore enrichies s'affichent comme avant.
@@ -31,7 +32,7 @@ export function Details({ lesson }) {
       {lesson.details.map((part) => (
         <div key={part.title}>
           <h4>{part.title}</h4>
-          <p>{part.ta}</p>
+          <TamilText text={part.ta} />
         </div>
       ))}
     </section>

@@ -81,13 +81,14 @@ const B2 = [
     explanation: [
       'செயப்பாட்டு வினை = être (தேவையான காலத்தில்) + participe passé. செய்பவர் "par" மூலம் சொல்லப்படுவார்.',
       'செய்வினை: "Le chef prépare le repas." → செயப்பாட்டு வினை: "Le repas est préparé par le chef."',
-      'Participle எழுவாயின் பால்/எண்ணுக்கு ஏற்ப மாறும்: "La lettre a été écrite."'
+      'Participe passé எழுவாயின் (sujet) பால்/எண்ணுக்கு ஏற்ப மாறும்: "La lettre a été écrite."'
     ],
     vocabulary: [
       { fr: 'Le pont a été construit en 1900.', ta: 'அந்தப் பாலம் 1900 இல் கட்டப்பட்டது.' },
       { fr: 'La décision sera prise demain.', ta: 'முடிவு நாளை எடுக்கப்படும்.' },
       { fr: 'Ce livre est lu par des millions de gens.', ta: 'இந்தப் புத்தகம் கோடிக்கணக்கானோரால் படிக்கப்படுகிறது.' },
-      { fr: 'être apprécié(e) de tous', ta: 'எல்லோராலும் விரும்பப்படுதல்' }
+      { fr: 'être apprécié(e) de tous', ta: 'எல்லோராலும் விரும்பப்படுதல்' },
+      { fr: 'Les travaux seront terminés avant l’été.', ta: 'பணிகள் கோடைக்கு முன் முடிக்கப்படும்.' }
     ],
     quiz: [
       {
@@ -96,7 +97,7 @@ const B2 = [
         answer: 1
       },
       {
-        question: 'செயப்பாட்டு வினையில் செய்பவரை அறிமுகப்படுத்தும் சொல்?',
+        fr: 'Quel mot introduit celui qui fait l’action à la voix passive ?', question: 'செயப்பாட்டு வினையில் செய்பவரை அறிமுகப்படுத்தும் சொல்?',
         options: ['pour', 'par', 'avec', 'sur'],
         answer: 1
       },
@@ -115,7 +116,7 @@ const B2 = [
     explanation: [
       'காரணம்: parce que, car, puisque, grâce à (நல்ல காரணம்), à cause de (கெட்ட காரணம்).',
       'விளைவு: donc, alors, c’est pourquoi, par conséquent.',
-      'எதிர்மறை: mais, pourtant, cependant, en revanche, alors que.'
+      'எதிர்மறை (négation): mais, pourtant, cependant, en revanche, alors que.'
     ],
     vocabulary: [
       { fr: 'cependant', ta: 'இருப்பினும்' },
@@ -137,7 +138,7 @@ const B2 = [
         answer: 1
       },
       {
-        question: '"இருப்பினும்" —',
+        fr: '« Cependant » — le mot correspondant —', question: '"இருப்பினும்" —',
         options: ['cependant', 'car', 'ensuite', 'puisque'],
         answer: 0
       }
@@ -157,7 +158,8 @@ const B2 = [
       { fr: 'Elle a dit qu’elle viendrait.', ta: 'அவள் வருவேன் என்று சொன்னாள்.' },
       { fr: 'Il m’a demandé si j’étais libre.', ta: 'நான் சும்மா இருக்கிறேனா என்று அவன் கேட்டான்.' },
       { fr: 'Ils ont expliqué qu’ils avaient raté le train.', ta: 'ரயிலைத் தவறவிட்டதாக அவர்கள் விளக்கினர்.' },
-      { fr: 'affirmer / répondre / ajouter', ta: 'உறுதிப்படுத்துதல் / பதிலளித்தல் / சேர்த்தல்' }
+      { fr: 'affirmer / répondre / ajouter', ta: 'உறுதிப்படுத்துதல் / பதிலளித்தல் / சேர்த்தல்' },
+      { fr: 'Il m’a demandé où se trouvait la gare.', ta: 'ரயில் நிலையம் எங்கே இருக்கிறது என்று அவன் என்னிடம் கேட்டான்.' }
     ],
     quiz: [
       {
@@ -206,7 +208,7 @@ const B2 = [
         answer: 1
       },
       {
-        question: '"Elle chante en cuisinant" என்பதன் பொருள்?',
+        fr: 'Que veut dire « Elle chante en cuisinant » ?', question: '"Elle chante en cuisinant" என்பதன் பொருள்?',
         options: ['அவள் சமைத்த பிறகு பாடுகிறாள்', 'அவள் சமைத்துக்கொண்டே பாடுகிறாள்', 'அவள் பாடிய பின் சமைக்கிறாள்', 'அவள் சமைக்க விரும்புகிறாள்'],
         answer: 1
       }
@@ -232,17 +234,17 @@ const B2 = [
     ],
     quiz: [
       {
-        question: 'கட்டுரையை முடிக்கப் பொருத்தமானது —',
+        fr: 'Pour conclure un texte argumentatif —', question: 'கட்டுரையை முடிக்கப் பொருத்தமானது —',
         options: ['Tout d’abord', 'En conclusion', 'De plus', 'Premièrement'],
         answer: 1
       },
       {
-        question: 'இன்னொரு வாதத்தைச் சேர்க்க —',
+        fr: 'Pour ajouter un autre argument —', question: 'இன்னொரு வாதத்தைச் சேர்க்க —',
         options: ['Néanmoins', 'En outre', 'Pour conclure', 'Bien que'],
         answer: 1
       },
       {
-        question: '"Néanmoins" என்பதன் பொருள்?',
+        fr: 'Que veut dire « Néanmoins » ?', question: '"Néanmoins" என்பதன் பொருள்?',
         options: ['ஆகவே', 'இருப்பினும்', 'முதலில்', 'உதாரணமாக'],
         answer: 1
       }
@@ -252,11 +254,11 @@ const B2 = [
     id: 8,
     title: 'மரபுத்தொடர்கள்',
     french: 'Les expressions idiomatiques',
-    description: 'நேரடிப் பொருள் இல்லாத பிரபலமான பிரெஞ்சு மரபுத்தொடர்கள்.',
+    description: 'நேரடிப் பொருள் (COD) இல்லாத பிரபலமான பிரெஞ்சு மரபுத்தொடர்கள்.',
     explanation: [
       'மரபுத்தொடர்களை (expressions idiomatiques) சொல்லுக்குச் சொல் மொழிபெயர்க்க முடியாது — தமிழில் "கை கொடுத்தல்" போல.',
       'பிரெஞ்சுக்காரர்கள் அன்றாடப் பேச்சில் இவற்றை அடிக்கடி பயன்படுத்துவர். இவற்றைப் புரிந்துகொள்வது B2 நிலைக்கு முக்கியம்.',
-      'கவனம்: சில மரபுத்தொடர்கள் informal — நேர்காணல், கடிதங்களில் தவிர்க்கவும்.'
+      'கவனம்: சில மரபுத்தொடர்கள் பேச்சு நடைக்கு மட்டும் — நேர்காணல், கடிதங்களில் தவிர்க்கவும்.'
     ],
     vocabulary: [
       { fr: 'poser un lapin à quelqu’un', ta: 'சந்திப்புக்கு வராமல் ஏமாற்றுதல் (நேரடி: முயல் வைத்தல்)' },
@@ -268,7 +270,7 @@ const B2 = [
     ],
     quiz: [
       {
-        question: '"Il m’a posé un lapin" — என்ன நடந்தது?',
+        fr: '« Il m’a posé un lapin » — que s’est-il passé ?', question: '"Il m’a posé un lapin" — என்ன நடந்தது?',
         options: ['அவன் எனக்கு முயல் கொடுத்தான்', 'அவன் சந்திப்புக்கு வரவில்லை', 'அவன் என்னை அழைத்தான்', 'அவன் தாமதமாக வந்தான்'],
         answer: 1
       },
@@ -339,17 +341,17 @@ const B2 = [
     ],
     quiz: [
       {
-        question: 'பெயர் தெரியாத நபருக்குக் கடிதம் தொடங்க —',
+        fr: 'Pour commencer une lettre à une personne inconnue —', question: 'பெயர் தெரியாத நபருக்குக் கடிதம் தொடங்க —',
         options: ['Salut,', 'Cher ami,', 'Madame, Monsieur,', 'Coucou,'],
         answer: 2
       },
       {
-        question: '"afin de" என்பதன் பொருள்?',
+        fr: 'Que veut dire « afin de » ?', question: '"afin de" என்பதன் பொருள்?',
         options: ['இருந்தாலும்', '... க்காக (நோக்கம்)', 'பின்னர்', 'ஏனென்றால்'],
         answer: 1
       },
       {
-        question: 'முறைசார் கடிதத்தின் பொருத்தமான முடிவு —',
+        fr: 'La formule finale adaptée à une lettre formelle —', question: 'முறைசார் கடிதத்தின் பொருத்தமான முடிவு —',
         options: ['Bisous !', 'À plus !', 'Veuillez agréer mes salutations distinguées.', 'Salut !'],
         answer: 2
       }

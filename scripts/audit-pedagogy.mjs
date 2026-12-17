@@ -46,7 +46,7 @@ export function auditLesson(lesson) {
 }
 
 if (process.argv[1]?.endsWith('audit-pedagogy.mjs')) {
-  const server = await createServer({ mode: 'test', logLevel: 'silent', server: { middlewareMode: true }, appType: 'custom' });
+  const server = await createServer({ mode: 'test', logLevel: 'silent', server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
   const { lessonsByLevel } = await server.ssrLoadModule('/src/data/lessons.js');
   const { getLessonVisuals } = await server.ssrLoadModule('/src/data/visuals.js');
   const { findTopic, getProgramme } = await server.ssrLoadModule('/src/data/programme.js');

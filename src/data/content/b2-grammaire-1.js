@@ -26,7 +26,8 @@ export default [
       { fr: 'Je regrette que tu n’aies pas pu venir.', ta: 'உன்னால் வர முடியாமல் போனதற்கு வருந்துகிறேன்.' },
       { fr: 'Bien qu’elle ait beaucoup travaillé, elle a échoué.', ta: 'நிறைய உழைத்தும் அவள் தோல்வியடைந்தாள்.' },
       { fr: 'Il est possible qu’il soit déjà parti.', ta: 'அவன் ஏற்கனவே கிளம்பியிருக்கலாம்.' },
-      { fr: 'Je ne crois pas qu’ils aient compris.', ta: 'அவர்கள் புரிந்துகொண்டதாக நான் நினைக்கவில்லை.' }
+      { fr: 'Je ne crois pas qu’ils aient compris.', ta: 'அவர்கள் புரிந்துகொண்டதாக நான் நினைக்கவில்லை.' },
+      { fr: 'Nous sommes heureux que vous soyez venus si nombreux.', ta: 'நீங்கள் இவ்வளவு பேர் வந்ததில் எங்களுக்கு மகிழ்ச்சி.' }
     ],
     quiz: [
       { question: 'Je suis ravi que vous ___ venus hier.', options: ['êtes', 'soyez', 'seriez'], answer: 1 },
@@ -39,11 +40,11 @@ export default [
     cover: '⚖️',
     title: 'Indicatif அல்லது Subjonctif?',
     french: 'Indicatif ou subjonctif',
-    description: 'உறுதி vs அகநிலை — நுணுக்கமான தேர்வுகள்.',
+    description: 'உறுதி / அகநிலை — நுணுக்கமான தேர்வுகள்.',
     explanation: [
       'Indicatif = உண்மை, உறுதி: penser, croire, espérer (!), il est certain / évident / probable que. "J’espère qu’il viendra." — espérer எப்போதும் indicatif!',
       'Subjonctif = விருப்பம், உணர்வு, சந்தேகம், சாத்தியம்: il est possible que, il semble que, douter que, il est rare que.',
-      'எதிர்மறை / கேள்வி மாற்றும்: "Je pense qu’il a raison" → "Je ne pense pas qu’il ait raison" / "Penses-tu qu’il ait raison ?" பொருள் மாறும் வினைகள்: "Il semble que" (subj.) vs "Il me semble que" (ind.).'
+      'எதிர்மறை (négation) / கேள்வி மாற்றும்: "Je pense qu’il a raison" → "Je ne pense pas qu’il ait raison" / "Penses-tu qu’il ait raison ?" பொருள் மாறும் வினைகள்: "Il semble que" (subj.), ஆனால் "Il me semble que" (ind.).'
     ],
     visuals: [
       {
@@ -71,7 +72,7 @@ export default [
   {
     id: 13,
     cover: '🔗',
-    title: 'கால இணக்கம்',
+    title: 'கால இணக்கம் (concordance des temps)',
     french: 'Concordance des temps',
     description: 'முக்கிய வினையின் காலத்துக்கு ஏற்ப உட்பிரிவின் காலம்.',
     explanation: [
@@ -95,7 +96,8 @@ export default [
       { fr: 'Je pensais que tu étais parti.', ta: 'நீ கிளம்பிவிட்டாய் என்று நினைத்தேன்.' },
       { fr: 'Elle savait qu’il réussirait.', ta: 'அவன் வெற்றி பெறுவான் என்று அவளுக்குத் தெரியும்.' },
       { fr: 'On m’a dit que le magasin avait fermé.', ta: 'கடை மூடப்பட்டதாக என்னிடம் சொன்னார்கள்.' },
-      { fr: 'Il fallait que nous partions.', ta: 'நாங்கள் கிளம்ப வேண்டியிருந்தது.' }
+      { fr: 'Il fallait que nous partions.', ta: 'நாங்கள் கிளம்ப வேண்டியிருந்தது.' },
+      { fr: 'Il m’a promis qu’il m’appellerait.', ta: 'என்னை அழைப்பதாக அவன் வாக்குறுதி அளித்தான்.' }
     ],
     quiz: [
       { question: 'Je croyais qu’il ___ demain. (arriver — பின்)', options: ['arrivera', 'arriverait', 'arrivait'], answer: 1 },
@@ -131,7 +133,8 @@ export default [
       { fr: 'Selon la presse, le ministre aurait démissionné.', ta: 'பத்திரிகைகளின்படி, அமைச்சர் ராஜினாமா செய்திருக்கலாம்.' },
       { fr: 'Tu aurais dû me le dire.', ta: 'நீ அதை என்னிடம் சொல்லியிருக்க வேண்டும்.' },
       { fr: 'J’aurais tellement voulu être là.', ta: 'நான் அங்கே இருந்திருக்க மிகவும் விரும்பியிருப்பேன்.' },
-      { fr: 'Si j’avais pris le train, je serais déjà arrivé.', ta: 'ரயிலில் வந்திருந்தால் இதற்குள் வந்திருப்பேன்.' }
+      { fr: 'Si j’avais pris le train, je serais déjà arrivé.', ta: 'ரயிலில் வந்திருந்தால் இதற்குள் வந்திருப்பேன்.' },
+      { fr: 'Pourriez-vous m’aider, s’il vous plaît ?', ta: 'தயவுசெய்து எனக்கு உதவ முடியுமா? (மரியாதை)' }
     ],
     quiz: [
       { question: '"L’accident aurait fait 3 victimes" —', options: ['உறுதியான தகவல்', 'உறுதிப்படுத்தப்படாத தகவல்', 'எதிர்காலம்'], answer: 1 },
@@ -165,12 +168,13 @@ export default [
       { fr: 'Si seulement tu m’avais prévenu !', ta: 'நீ மட்டும் என்னிடம் சொல்லியிருந்தால்!' },
       { fr: 'Je n’avais jamais vu un tel paysage.', ta: 'அப்படி ஒரு காட்சியை நான் அதுவரை பார்த்ததே இல்லை.' },
       { fr: 'Elle avait déjà quitté la salle.', ta: 'அவள் ஏற்கனவே அறையை விட்டு வெளியேறியிருந்தாள்.' },
-      { fr: 'Il m’a avoué qu’il avait menti.', ta: 'தான் பொய் சொன்னதாக அவன் ஒப்புக்கொண்டான்.' }
+      { fr: 'Il m’a avoué qu’il avait menti.', ta: 'தான் பொய் சொன்னதாக அவன் ஒப்புக்கொண்டான்.' },
+      { fr: 'Quand nous sommes arrivés, tout le monde était déjà parti.', ta: 'நாங்கள் வந்தபோது எல்லோரும் ஏற்கெனவே கிளம்பியிருந்தார்கள்.' }
     ],
     quiz: [
       { question: 'Si seulement j’___ plus tôt ! (partir)', options: ['étais parti', 'serais parti', 'suis parti'], answer: 0 },
       { question: 'Il a dit qu’il ___ la vérité. (dire — முன்பு)', options: ['a dit', 'avait dit', 'dirait'], answer: 1 },
-      { question: 'PQP கதையில் எதைக் காட்டும்?', options: ['பின்னோக்கு (முந்தைய நிகழ்வு)', 'எதிர்காலம்', 'கட்டளை'], answer: 0 }
+      { fr: 'Dans un récit, qu’exprime le plus-que-parfait ?', question: 'PQP கதையில் எதைக் காட்டும்?', options: ['பின்னோக்கு (முந்தைய நிகழ்வு)', 'எதிர்காலம்', 'கட்டளை'], answer: 0 }
     ]
   },
   {
@@ -200,11 +204,12 @@ export default [
       { fr: 'Une fois que tu auras compris, ce sera facile.', ta: 'புரிந்துகொண்டவுடன் எளிதாகிவிடும்.' },
       { fr: 'D’ici juin, j’aurai fini ma thèse.', ta: 'ஜூனுக்குள் என் ஆய்வேட்டை முடித்திருப்பேன்.' },
       { fr: 'Il aura oublié notre rendez-vous.', ta: 'அவன் நம் சந்திப்பை மறந்திருக்கக்கூடும்.' },
-      { fr: 'Lorsqu’ils seront partis, on rangera.', ta: 'அவர்கள் கிளம்பிய பின் நாம் ஒழுங்குபடுத்துவோம்.' }
+      { fr: 'Lorsqu’ils seront partis, on rangera.', ta: 'அவர்கள் கிளம்பிய பின் நாம் ஒழுங்குபடுத்துவோம்.' },
+      { fr: 'Dès que j’aurai reçu le colis, je te préviendrai.', ta: 'பொதி கிடைத்தவுடன் உனக்குத் தெரிவிப்பேன்.' }
     ],
     quiz: [
       { question: 'Dès que j’___ mon salaire, je paierai. (recevoir)', options: ['ai reçu', 'aurai reçu', 'recevrai'], answer: 1 },
-      { question: '"Elle aura manqué le bus" — இங்கே பொருள்:', options: ['எதிர்காலத் திட்டம்', 'அனுமானம்', 'கட்டளை'], answer: 1 },
+      { fr: '« Elle aura manqué le bus » — ici, le sens est :', question: '"Elle aura manqué le bus" — இங்கே பொருள்:', options: ['எதிர்காலத் திட்டம்', 'அனுமானம்', 'கட்டளை'], answer: 1 },
       { question: 'D’ici ce soir, nous ___ arrivés.', options: ['aurons', 'serons', 'sommes'], answer: 1 }
     ]
   },
@@ -238,7 +243,8 @@ export default [
       { fr: 'Il était une fois un roi qui eut trois filles.', ta: 'ஒரு காலத்தில் மூன்று மகள்கள் கொண்ட ஒரு அரசன் இருந்தான்.' },
       { fr: 'Napoléon fut couronné en 1804.', ta: 'நெப்போலியன் 1804 இல் முடிசூட்டப்பட்டார்.' },
       { fr: 'Elle ouvrit la lettre et pleura.', ta: 'அவள் கடிதத்தைத் திறந்து அழுதாள்.' },
-      { fr: 'Ils vécurent heureux.', ta: 'அவர்கள் மகிழ்ச்சியாக வாழ்ந்தனர்.' }
+      { fr: 'Ils vécurent heureux.', ta: 'அவர்கள் மகிழ்ச்சியாக வாழ்ந்தனர்.' },
+      { fr: 'Le roi fit construire un grand palais.', ta: 'அரசன் ஒரு பெரிய அரண்மனையைக் கட்டுவித்தான்.' }
     ],
     quiz: [
       { question: '"il fit" — infinitif?', options: ['finir', 'faire', 'fuir'], answer: 1 },
@@ -249,12 +255,12 @@ export default [
   {
     id: 18,
     cover: '👯‍♀️',
-    title: 'இரட்டைச் சுட்டுப்பெயர்கள் — ஆழமாக',
+    title: 'இரட்டைச் சுட்டுப்பெயர்கள் (pronom) — ஆழமாக',
     french: 'Double pronominalisation approfondie',
     description: 'கடந்த காலம், infinitif, கட்டளை, y + en.',
     explanation: [
-      'Passé composé இல் இரண்டு சுட்டுப்பெயர்களும் avoir/être க்கு முன், COD முன்னால் இருப்பதால் இணக்கம்: "Ces lettres ? Je les lui ai envoyées."',
-      'infinitif உடன்: "Je vais te la présenter." "Il faut le leur dire." எதிர்மறைக் கட்டளை: "Ne me le dis pas." நேர்மறை: "Dis-le-moi." "Parle-lui-en."',
+      'Passé composé இல் இரண்டு சுட்டுப்பெயர்களும் (pronom) avoir/être க்கு முன், COD முன்னால் இருப்பதால் இணக்கம் (accord): "Ces lettres ? Je les lui ai envoyées."',
+      'infinitif உடன்: "Je vais te la présenter." "Il faut le leur dire." எதிர்மறைக் (négation) கட்டளை: "Ne me le dis pas." நேர்மறை: "Dis-le-moi." "Parle-lui-en."',
       'y + en ஒன்றாக: "Il y en a." "Je vous y emmène." வரிசை எப்போதும்: me/te/se/nous/vous → le/la/les → lui/leur → y → en.'
     ],
     vocabulary: [
@@ -273,7 +279,7 @@ export default [
   {
     id: 19,
     cover: '🧬',
-    title: 'கூட்டுத் தொடர்புச் சுட்டுப்பெயர்கள்',
+    title: 'கூட்டுத் தொடர்புச் சுட்டுப்பெயர்கள் (pronom)',
     french: 'Pronoms relatifs composés : lequel, auquel, duquel',
     description: 'முன்னிடைச் சொல் + lequel.',
     explanation: [
@@ -309,12 +315,12 @@ export default [
   {
     id: 20,
     cover: '🕸️',
-    title: 'சிக்கலான தொடர்புச் சுட்டுப்பெயர்கள்',
+    title: 'சிக்கலான தொடர்புச் சுட்டுப்பெயர்கள் (pronom)',
     french: 'Pronoms relatifs complexes',
-    description: 'ce à quoi, ce dont, quoi, où (நேரம்), dont (உடைமை).',
+    description: 'ce à quoi, ce dont, quoi, où (நேரம்), dont (உடைமை — possession).',
     explanation: [
       'முன்பெயர் இல்லாத முன்னிடைச் சொல்லுடன்: ce à quoi (à + chose): "Ce à quoi je pense, c’est..."; ce dont: "Ce dont il se plaint...".',
-      '"dont" உடைமையைக் காட்ட: "l’homme dont la fille est médecin" (மகள் மருத்துவராக உள்ள மனிதர்). "un livre dont j’ai oublié le titre".',
+      '"dont" உடைமையைக் (possession) காட்ட: "l’homme dont la fille est médecin" (மகள் மருத்துவராக உள்ள மனிதர்). "un livre dont j’ai oublié le titre".',
       '"où" நேரத்துக்கும்: "le jour où", "l’époque où", "au moment où". "quoi" முன்னிடைச் சொல்லுக்குப் பின் (பொதுவான பொருள்): "Il n’y a pas de quoi."'
     ],
     visuals: [
@@ -324,7 +330,7 @@ export default [
         items: [
           { emoji: '💭', fr: 'ce à quoi', ta: 'à + பொருள் (முன்பெயர் இல்லை)' },
           { emoji: '🗣️', fr: 'ce dont', ta: 'de + பொருள் (முன்பெயர் இல்லை)' },
-          { emoji: '👨‍👧', fr: 'dont + உடைமை', ta: 'l’homme dont la fille...' },
+          { emoji: '👨‍👧', fr: 'dont + உடைமை (possession)', ta: 'l’homme dont la fille...' },
           { emoji: '📅', fr: 'où + நேரம்', ta: 'le jour où...' }
         ]
       }
@@ -345,11 +351,11 @@ export default [
   {
     id: 21,
     cover: '🏷️',
-    title: 'Participe présent மற்றும் வினைப் பெயரடை',
+    title: 'Participe présent மற்றும் வினைப் பெயரடை (adjectif)',
     french: 'Participes présents et adjectifs verbaux',
-    description: 'fatiguant vs fatigant — நுணுக்கமான எழுத்து வேறுபாடுகள்.',
+    description: 'fatiguant / fatigant — நுணுக்கமான எழுத்து வேறுபாடுகள்.',
     explanation: [
-      'Participe présent (வினை, மாறாது): "des enfants obéissant à leurs parents". Adjectif verbal (பெயரடை, பால்/எண் இணக்கம்): "des enfants obéissants".',
+      'Participe présent (வினை, மாறாது): "des enfants obéissant à leurs parents". Adjectif verbal (பெயரடை, பால்/எண் இணக்கம் (accord)): "des enfants obéissants".',
       'சோதனை: பின்னால் பொருள் / வினையடை இருந்தால் → participe; "très" சேர்க்க முடிந்தால் → adjectif.',
       'எழுத்து மாறுபடும் ஜோடிகள்: fatiguant / fatigant, convainquant / convaincant, différant / différent, précédant / précédent, négligeant / négligent.'
     ],
@@ -368,7 +374,7 @@ export default [
       }
     ],
     vocabulary: [
-      { fr: 'un travail fatigant', ta: 'களைப்பூட்டும் வேலை (பெயரடை)' },
+      { fr: 'un travail fatigant', ta: 'களைப்பூட்டும் வேலை (பெயரடை — adjectif)' },
       { fr: 'En fatiguant ses élèves, il...', ta: 'தன் மாணவர்களைக் களைப்படையச் செய்து... (வினை)' },
       { fr: 'des arguments convaincants', ta: 'நம்பவைக்கும் வாதங்கள்' },
       { fr: 'la semaine précédente', ta: 'முந்தைய வாரம்' },

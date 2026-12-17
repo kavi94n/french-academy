@@ -1,21 +1,31 @@
-import { Component, Suspense, use, useEffect, useState } from 'react';
+import { Component, Suspense, use, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import LessonVisual from '../components/LessonVisual';
 import LevelLock from '../components/LevelLock';
 import Practice from '../components/practice/Practice';
 import TamilNotes from '../components/TamilNotes';
 import GradedExercises from '../components/lesson/GradedExercises';
+import { LessonStep, LessonStepBar } from '../components/lesson/LessonSteps';
 import { Comparison, ConversationTips, Details, DraftNotice, Examples, Objectives, RulesAndFormation, Summary } from '../components/lesson/LessonParts';
 import Quiz from '../components/Quiz';
 import SpeakableText from '../components/SpeakableText';
 import SpeakButton from '../components/SpeakButton';
 import SpeechModeSelector from '../components/SpeechModeSelector';
-import { forgetFailedLevel, loadLevelLessons } from '../data/content-loader';
+import TextSizeControl from '../components/TextSizeControl';
+import EasyReadingToggle from '../components/EasyReadingToggle';
+import TamilText from '../components/TamilText';
+import ReportError from '../components/ReportError';
+import { forgetFailedLevel, loadEnrichment, loadLevelLessons } from '../data/content-loader';
 import { getLessonSummary } from '../data/lesson-catalog';
 import { findTopic, getOrderedLessons } from '../data/programme';
 import { useAuth } from '../hooks/useAuth';
 import { useLevelAccess } from '../hooks/useLevelAccess';
+import { useTextSize } from '../hooks/useTextSize';
+import { recordLessonActivity } from '../lib/activity-log';
+import { ReviewSourceContext } from '../lib/review-context';
 import { saveLessonResult } from '../lib/progress';
+import { isBetaMode } from '../lib/beta';
+import { saveGuestLessonResult } from '../lib/guest-progress';
 import { setSpeechContextLevel, TAMIL } from '../lib/speech';
 import NotFound from './NotFound';
 
@@ -39,11 +49,15 @@ function Lesson() {
   );
 }
 
-// Reads the level's content (src/data/levels/<level>.js), downloaded only when a lesson is opened.
+// Reads the level's content (src/data/levels/<level>.js), downloaded only when a lesson is opened,
+// then this lesson's full-format sections (src/data/enrichments/<level>/<id>.js, one small file per
+// lesson; null when the lesson has none). Both promises are cached, as use() requires.
 function LessonContent({ niveau, lessonId }) {
   const lessons = use(loadLevelLessons(niveau));
-  const lesson = lessons.find((item) => item.id === lessonId);
-  if (!lesson) return <NotFound />;
+  const enrichment = use(loadEnrichment(niveau, lessonId));
+  const base = lessons.find((item) => item.id === lessonId);
+  if (!base) return <NotFound />;
+  const lesson = enrichment ? { ...base, ...enrichment } : base;
   return <LessonView niveau={niveau} lesson={lesson} />;
 }
 
@@ -74,6 +88,8 @@ class LessonLoadBoundary extends Component {
 function LessonView({ niveau, lesson }) {
   const { user } = useAuth();
   const [saveMessage, setSaveMessage] = useState('');
+  const textSize = useTextSize();
+  const reviewSource = useMemo(() => ({ level: niveau, lessonId: lesson.id }), [niveau, lesson.id]);
   useEffect(() => setSpeechContextLevel(niveau), [niveau]);
 
   const { cover, visuals } = lesson; // resolved by buildLevel (src/data/level-data.js)
@@ -85,8 +101,15 @@ function LessonView({ niveau, lesson }) {
   const next = lessons[index + 1];
 
   async function handleFinish(score, total) {
+    recordLessonActivity(); // série de jours et objectif du jour, même sans meilleur score
     if (!user) {
-      setSaveMessage('login');
+      if (isBetaMode()) {
+        // Bêta publique : meilleur résultat gardé dans ce navigateur.
+        const { error, improved } = saveGuestLessonResult({ level: niveau, lessonId: lesson.id, score, total });
+        setSaveMessage(error ? 'error' : improved ? 'saved-device' : 'kept');
+      } else {
+        setSaveMessage('login');
+      }
       return;
     }
     setSaveMessage('saving');
@@ -102,7 +125,9 @@ function LessonView({ niveau, lesson }) {
   }
 
   return (
-    <article className="lesson-page section">
+    <article className="lesson-page section" data-text-size={textSize}>
+      {/* Les erreurs des exercices et du quiz vont dans le carnet de l'élève connecté (📕 என் தவறுகள்). */}
+      <ReviewSourceContext.Provider value={reviewSource}>
       <Link to={`/cours/${niveau}`} className="back-link">
         ← {niveau} பாடங்களுக்குத் திரும்ப
       </Link>
@@ -114,21 +139,28 @@ function LessonView({ niveau, lesson }) {
         <span className="course-level-badge">
           {found ? `${niveau} – ${found.section.title} · ${found.topic.n}` : `${niveau} · Leçon ${lesson.id}`}
         </span>
-        <h1>{lesson.title}</h1>
-        <h2>
-          {lesson.french} <SpeakButton text={lesson.french} />
-        </h2>
+        <h1 lang="fr">
+          {lesson.french} <SpeakButton text={lesson.french} withText />
+        </h1>
+        <h2>({lesson.title})</h2>
         <p>{lesson.description}</p>
-        <SpeechModeSelector />
+        <div className="lesson-tools">
+          <SpeechModeSelector />
+          <TextSizeControl />
+          <EasyReadingToggle />
+        </div>
         <DraftNotice lesson={lesson} />
       </header>
 
+      <LessonStepBar />
+
+      <LessonStep id="learn">
       <Objectives lesson={lesson} />
 
       <section className="lesson-block">
         <h3>📖 விளக்கம்</h3>
         {lesson.explanation.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+          <TamilText key={paragraph} text={paragraph} />
         ))}
         {visuals.map((visual, visualIndex) => (
           <LessonVisual key={visualIndex} visual={visual} />
@@ -140,7 +172,9 @@ function LessonView({ niveau, lesson }) {
       <Examples lesson={lesson} />
       <TamilNotes notes={lesson.tamilNotes} />
       <Comparison lesson={lesson} />
+      </LessonStep>
 
+      <LessonStep id="words">
       <section className="lesson-block">
         <h3>🗣️ சொற்களும் சொற்றொடர்களும்</h3>
         {hasPictureVocab ? (
@@ -152,7 +186,7 @@ function LessonView({ niveau, lesson }) {
                 </span>
                 <strong><SpeakableText text={item.fr} /></strong>
                 <small>{item.ta} <SpeakButton text={item.ta} lang={TAMIL} /></small>
-                <SpeakButton text={item.fr} />
+                <SpeakButton text={item.fr} withText />
               </div>
             ))}
           </div>
@@ -169,8 +203,14 @@ function LessonView({ niveau, lesson }) {
         )}
       </section>
 
+      </LessonStep>
+
+      <LessonStep id="practice">
       <Practice vocabulary={lesson.vocabulary} />
       <GradedExercises exercises={lesson.exercises} />
+      </LessonStep>
+
+      <LessonStep id="quiz">
 
       <section className="lesson-block">
         <h3>✍️ வினாடி வினா</h3>
@@ -182,6 +222,7 @@ function LessonView({ niveau, lesson }) {
           </p>
         )}
         {saveMessage === 'saving' && <p className="hint">சேமிக்கிறது...</p>}
+        {saveMessage === 'saved-device' && <p className="hint success">✓ உங்கள் முன்னேற்றம் இந்தச் சாதனத்தில் சேமிக்கப்பட்டது!</p>}
         {saveMessage === 'saved' && <p className="hint success">✓ உங்கள் முன்னேற்றம் சேமிக்கப்பட்டது!</p>}
         {saveMessage === 'kept' && (
           <p className="hint">உங்கள் முந்தைய சிறந்த மதிப்பெண் வைத்திருக்கப்பட்டது.</p>
@@ -193,6 +234,7 @@ function LessonView({ niveau, lesson }) {
 
       <Summary lesson={lesson} />
       <ConversationTips lesson={lesson} />
+      </LessonStep>
 
       <section className="lesson-block tutor-cta">
         <p>இந்தப் பாடத்தை AI ஆசிரியருடன் பேசிப் பயிற்சி செய்யுங்கள்!</p>
@@ -204,6 +246,10 @@ function LessonView({ niveau, lesson }) {
         </Link>
       </section>
 
+      <div className="report-error-row">
+        <ReportError excerpt={lesson.french} />
+      </div>
+
       <nav className="lesson-nav">
         {previous ? (
           <Link to={`/cours/${niveau}/${previous.id}`} className="secondary-button">
@@ -213,11 +259,12 @@ function LessonView({ niveau, lesson }) {
           <span />
         )}
         {next && (
-          <Link to={`/cours/${niveau}/${next.id}`} className="primary-button">
-            {next.title} →
+          <Link to={`/cours/${niveau}/${next.id}`} className="primary-button cta-button">
+            அடுத்த பாடம்: {next.title} →
           </Link>
         )}
       </nav>
+      </ReviewSourceContext.Provider>
     </article>
   );
 }

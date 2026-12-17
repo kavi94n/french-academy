@@ -66,7 +66,8 @@ export default [
       { fr: 'J’aurai terminé avant midi.', ta: 'மதியத்துக்கு முன் முடித்திருப்பேன்.' },
       { fr: 'Elle sera partie quand tu viendras.', ta: 'நீ வரும்போது அவள் கிளம்பியிருப்பாள்.' },
       { fr: 'Dès que j’aurai mangé, je sortirai.', ta: 'சாப்பிட்டவுடன் வெளியே போவேன்.' },
-      { fr: 'Dans un an, nous aurons déménagé.', ta: 'ஒரு வருடத்தில் நாங்கள் வீடு மாறியிருப்போம்.' }
+      { fr: 'Dans un an, nous aurons déménagé.', ta: 'ஒரு வருடத்தில் நாங்கள் வீடு மாறியிருப்போம்.' },
+      { fr: 'Quand tu arriveras, j’aurai fini.', ta: 'நீ வரும்போது நான் முடித்திருப்பேன்.' }
     ],
     quiz: [
       { question: 'Quand tu rentreras, j’___ le dîner. (préparer)', options: ['ai préparé', 'aurai préparé', 'avais préparé'], answer: 1 },
@@ -100,12 +101,13 @@ export default [
       { fr: 'J’aurais dû partir plus tôt.', ta: 'நான் சீக்கிரம் கிளம்பியிருக்க வேண்டும்.' },
       { fr: 'Tu aurais pu m’appeler !', ta: 'நீ என்னை அழைத்திருக்கலாம்!' },
       { fr: 'J’aurais aimé te voir.', ta: 'உன்னைப் பார்க்க விரும்பியிருப்பேன்.' },
-      { fr: 'Si j’avais su, je ne serais pas venu.', ta: 'தெரிந்திருந்தால் வந்திருக்க மாட்டேன்.' }
+      { fr: 'Si j’avais su, je ne serais pas venu.', ta: 'தெரிந்திருந்தால் வந்திருக்க மாட்டேன்.' },
+      { fr: 'Elle serait venue, mais elle était malade.', ta: 'அவள் வந்திருப்பாள், ஆனால் உடம்பு சரியில்லை.' }
     ],
     quiz: [
       { question: 'J’___ dû t’écouter.', options: ['aurai', 'aurais', 'avais'], answer: 1 },
       { question: 'Si j’avais eu de l’argent, j’___ cette maison. (acheter)', options: ['achèterais', 'aurais acheté', 'avais acheté'], answer: 1 },
-      { question: '"Tu aurais pu..." எதைக் காட்டுகிறது?', options: ['எதிர்காலத் திட்டம்', 'கடந்தகால வருத்தம் / குற்றச்சாட்டு', 'கட்டளை'], answer: 1 }
+      { fr: 'Qu’exprime « Tu aurais pu… » ?', question: '"Tu aurais pu..." எதைக் காட்டுகிறது?', options: ['எதிர்காலத் திட்டம்', 'கடந்தகால வருத்தம் / குற்றச்சாட்டு', 'கட்டளை'], answer: 1 }
     ]
   },
   {
@@ -152,10 +154,10 @@ export default [
     cover: '📣',
     title: 'கட்டளை வடிவம் — ஆழமாக',
     french: 'Impératif approfondi',
-    description: 'சுட்டுப்பெயர்களுடன், y / en உடன், மரியாதை மாற்றுகள்.',
+    description: 'சுட்டுப்பெயர்களுடன் (pronom), y / en உடன், மரியாதை மாற்றுகள்.',
     explanation: [
       'y / en உடன் நேர்மறைக் கட்டளையில் "-er" வினைகளின் tu வடிவம் "s" பெறும்: "Vas-y !" "Manges-en !" "Penses-y !"',
-      'இரண்டு சுட்டுப்பெயர்கள் (நேர்மறை): வினை-COD-COI: "Donne-le-moi." "Envoie-les-leur." எதிர்மறை: "Ne me le donne pas."',
+      'இரண்டு சுட்டுப்பெயர்கள் (நேர்மறை): வினை-COD-COI: "Donne-le-moi." "Envoie-les-leur." எதிர்மறை (négation): "Ne me le donne pas."',
       'மென்மையான கட்டளை: "Tu pourrais fermer la porte ?" "Veuillez patienter." (தயவுசெய்து காத்திருங்கள் — முறைசார்) "Merci de ne pas fumer." (புகைக்க வேண்டாம்).'
     ],
     vocabulary: [
@@ -168,8 +170,8 @@ export default [
     ],
     quiz: [
       { question: '(tu) Va + y →', options: ['Va-y !', 'Vas-y !', 'Y va !'], answer: 1 },
-      { question: '"Donne-moi le livre" → சுட்டுப்பெயர்களுடன்', options: ['Donne-moi-le !', 'Donne-le-moi !', 'Le-moi donne !'], answer: 1 },
-      { question: 'முறைசார் அறிவிப்பு —', options: ['Attends !', 'Veuillez attendre.', 'Attendons !'], answer: 1 }
+      { fr: '« Donne-moi le livre » → avec des pronoms', question: '"Donne-moi le livre" → சுட்டுப்பெயர்களுடன் (pronom)', options: ['Donne-moi-le !', 'Donne-le-moi !', 'Le-moi donne !'], answer: 1 },
+      { fr: 'Une annonce formelle —', question: 'முறைசார் அறிவிப்பு —', options: ['Attends !', 'Veuillez attendre.', 'Attendons !'], answer: 1 }
     ]
   },
   {
@@ -198,7 +200,8 @@ export default [
       { emoji: '🛬', fr: 'Il vient d’arriver.', ta: 'அவன் இப்போதுதான் வந்தான்.' },
       { emoji: '📞', fr: 'Je viens de l’appeler.', ta: 'நான் இப்போதுதான் அவனை அழைத்தேன்.' },
       { emoji: '🎓', fr: 'Elle vient de finir ses études.', ta: 'அவள் இப்போதுதான் படிப்பை முடித்தாள்.' },
-      { emoji: '🚌', fr: 'Le bus vient de partir.', ta: 'பேருந்து இப்போதுதான் கிளம்பியது.' }
+      { emoji: '🚌', fr: 'Le bus vient de partir.', ta: 'பேருந்து இப்போதுதான் கிளம்பியது.' },
+      { fr: 'Nous venons de déménager.', ta: 'நாங்கள் இப்போதுதான் வீடு மாறினோம்.' }
     ],
     quiz: [
       { question: 'Nous ___ de rentrer. (venir)', options: ['venons', 'venez', 'viennent'], answer: 0 },

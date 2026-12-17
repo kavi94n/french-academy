@@ -9,7 +9,7 @@ export default [
     description: 'avoir / être + participe — "... செய்த பிறகு".',
     explanation: [
       'Infinitif passé = avoir / être (infinitif) + participe passé: avoir mangé, être parti(e).',
-      'après + infinitif passé (ஒரே எழுவாய்): "Après avoir mangé, il est sorti." (சாப்பிட்ட பிறகு வெளியே போனான்). "Après être arrivée, elle a appelé."',
+      'après + infinitif passé (ஒரே எழுவாய் (sujet)): "Après avoir mangé, il est sorti." (சாப்பிட்ட பிறகு வெளியே போனான்). "Après être arrivée, elle a appelé."',
       'முக்கிய வினைக்கு முன் முடிந்த செயல்: "Je regrette de ne pas être venu." "Il pense avoir réussi." "Merci de m’avoir aidé !"'
     ],
     visuals: [
@@ -43,17 +43,17 @@ export default [
     cover: '🔤',
     title: 'பெயர்ச்சொல்லாக்கம்',
     french: 'Nominalisation',
-    description: 'வினை / பெயரடை → பெயர்ச்சொல் — தலைப்புகள், முறைசார் எழுத்து.',
+    description: 'வினை / பெயரடை (adjectif) → பெயர்ச்சொல் — தலைப்புகள், முறைசார் எழுத்து.',
     explanation: [
       'வினையிலிருந்து: -tion / -ation (organiser → l’organisation), -ment (lancer → le lancement), -age (nettoyer → le nettoyage), -ure (ouvrir → l’ouverture).',
-      'பெயரடையிலிருந்து: -té (beau → la beauté), -esse (riche → la richesse), -eur (long → la longueur), -ise (franc → la franchise).',
+      'பெயரடையிலிருந்து (adjectif): -té (beau → la beauté), -esse (riche → la richesse), -eur (long → la longueur), -ise (franc → la franchise).',
       'பயன்: செய்தித் தலைப்புகள் ("Hausse des prix"), சுருக்கமான முறைசார் எழுத்து: "Les prix augmentent" → "l’augmentation des prix".'
     ],
     visuals: [
       {
         type: 'table',
         title: 'பெயர்ச்சொல் முடிவுகள்',
-        headers: ['வினை / பெயரடை', 'பெயர்ச்சொல்'],
+        headers: ['வினை / பெயரடை (adjectif)', 'பெயர்ச்சொல்'],
         rows: [
           ['augmenter', 'l’augment|ation|'],
           ['développer', 'le développe|ment|'],
@@ -74,7 +74,7 @@ export default [
     quiz: [
       { question: 'réduire → la ___', options: ['réduisation', 'réduction', 'réduisement'], answer: 1 },
       { question: 'grand → la ___', options: ['grandesse', 'grandeur', 'grandité'], answer: 1 },
-      { question: '"Le gouvernement réforme le système" → பெயர்ச்சொல்லாக்கம்', options: ['la réforme du système', 'le réformement', 'la réformation'], answer: 0 }
+      { fr: '« Le gouvernement réforme le système » → nominalisation', question: '"Le gouvernement réforme le système" → பெயர்ச்சொல்லாக்கம்', options: ['la réforme du système', 'le réformement', 'la réformation'], answer: 0 }
     ]
   },
   {
@@ -85,7 +85,7 @@ export default [
     description: 'ce qui... c’est, dislocation, ne... que.',
     explanation: [
       'c’est ... qui / que தவிர: "Ce qui me plaît, c’est sa sincérité." "Ce que je veux, c’est la paix." (Ce qui/que ... c’est ...)',
-      'Dislocation (பேச்சில்): ஒரு பகுதியைத் தொடக்கத்தில் அல்லது இறுதியில் தனிப்படுத்தி சுட்டுப்பெயரால் மீண்டும் குறிப்பிடுதல்: "Paris, je l’adore !" "Je l’adore, ce film."',
+      'Dislocation (பேச்சில்): ஒரு பகுதியைத் தொடக்கத்தில் அல்லது இறுதியில் தனிப்படுத்தி சுட்டுப்பெயரால் (pronom) மீண்டும் குறிப்பிடுதல்: "Paris, je l’adore !" "Je l’adore, ce film."',
       'ne ... que (மட்டும்): "Je ne bois que de l’eau." வலியுறுத்தும் சொற்கள்: même (கூட), surtout (குறிப்பாக), vraiment, absolument, "Moi, je..."'
     ],
     vocabulary: [
@@ -98,7 +98,7 @@ export default [
     quiz: [
       { question: '___ m’énerve, c’est le bruit.', options: ['Ce que', 'Ce qui', 'C’est'], answer: 1 },
       { question: '"Je ne mange que des légumes" —', options: ['நான் காய்கறிகள் சாப்பிடுவதில்லை', 'நான் காய்கறிகள் மட்டுமே சாப்பிடுகிறேன்', 'நான் காய்கறிகளும் சாப்பிடுகிறேன்'], answer: 1 },
-      { question: '"Mon frère, il est génial" — இது:', options: ['பிழை', 'பேச்சுவழக்கு dislocation', 'கேள்வி'], answer: 1 }
+      { fr: '« Mon frère, il est génial » — c’est :', question: '"Mon frère, il est génial" — இது:', options: ['பிழை', 'பேச்சுவழக்கு dislocation', 'கேள்வி'], answer: 1 }
     ]
   },
   {
@@ -126,7 +126,8 @@ export default [
       { fr: 'Faute de temps, je n’ai pas pu finir.', ta: 'நேரம் இல்லாததால் முடிக்க முடியவில்லை.' },
       { fr: 'Il est parti sous prétexte qu’il était malade.', ta: 'உடம்பு சரியில்லை என்ற சாக்கில் அவன் கிளம்பினான்.' },
       { fr: 'Il y avait une grève, d’où le retard.', ta: 'வேலைநிறுத்தம் இருந்தது, அதனால்தான் தாமதம்.' },
-      { fr: 'Elle a ri à tel point qu’elle a pleuré.', ta: 'அழும் அளவுக்கு அவள் சிரித்தாள்.' }
+      { fr: 'Elle a ri à tel point qu’elle a pleuré.', ta: 'அழும் அளவுக்கு அவள் சிரித்தாள்.' },
+      { fr: 'Par manque de moyens, le projet a été abandonné.', ta: 'வசதிகள் இல்லாததால் திட்டம் கைவிடப்பட்டது.' }
     ],
     quiz: [
       { question: '___ moyens, le projet a été abandonné.', options: ['Grâce à', 'Faute de', 'D’où'], answer: 1 },
@@ -202,8 +203,8 @@ export default [
       { emoji: '🍽️', fr: 'bouffer / manger / se restaurer', ta: 'சாப்பிடுதல் — மூன்று நடைகள்' }
     ],
     quiz: [
-      { question: '"une bagnole" எந்த நடை?', options: ['familier', 'courant', 'soutenu'], answer: 0 },
-      { question: 'வேலை நேர்காணலுக்குப் பொருத்தமானது —', options: ['J’ai bossé chez Renault.', 'J’ai travaillé chez Renault.', 'J’ai taffé chez Renault.'], answer: 1 },
+      { fr: '« une bagnole » appartient à quel registre ?', question: '"une bagnole" எந்த நடை?', options: ['familier', 'courant', 'soutenu'], answer: 0 },
+      { fr: 'Adapté à un entretien d’embauche —', question: 'வேலை நேர்காணலுக்குப் பொருத்தமானது —', options: ['J’ai bossé chez Renault.', 'J’ai travaillé chez Renault.', 'J’ai taffé chez Renault.'], answer: 1 },
       { question: '"Je l’ignore" =', options: ['நான் அவனைப் புறக்கணிக்கிறேன் மட்டும்', 'எனக்குத் தெரியாது (soutenu)', 'நான் அதை விரும்புகிறேன்'], answer: 1 }
     ]
   },
@@ -237,9 +238,9 @@ export default [
       { fr: 'ravi(e) / comblé(e)', ta: 'மிக்க மகிழ்ச்சி / முழு நிறைவு' }
     ],
     quiz: [
-      { question: '"faire une erreur" இன் துல்லியமான வடிவம் —', options: ['commettre une erreur', 'mettre une erreur', 'avoir une erreur'], answer: 0 },
+      { fr: 'Une forme plus précise de « faire une erreur » —', question: '"faire une erreur" இன் துல்லியமான வடிவம் —', options: ['commettre une erreur', 'mettre une erreur', 'avoir une erreur'], answer: 0 },
       { question: '"avouer" —', options: ['ஒப்புக்கொள்ளுதல்', 'மறுத்தல்', 'கேட்டல்'], answer: 0 },
-      { question: 'மிக அதிக மகிழ்ச்சி —', options: ['content', 'heureux', 'comblé'], answer: 2 }
+      { fr: 'Une très grande joie —', question: 'மிக அதிக மகிழ்ச்சி —', options: ['content', 'heureux', 'comblé'], answer: 2 }
     ]
   }
 ];

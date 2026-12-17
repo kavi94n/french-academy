@@ -23,29 +23,6 @@ export const levels = [
   }
 ];
 
-export const features = [
-  {
-    icon: '🎙️',
-    title: 'AI குரல் ஆசிரியர்',
-    description: 'AI ஆசிரியருடன் பிரெஞ்சு மொழியில் பேசி பயிற்சி செய்யுங்கள்.'
-  },
-  {
-    icon: '📚',
-    title: 'பிரெஞ்சு பாடங்கள்',
-    description: 'A1 முதல் B2 வரை இலக்கணம் மற்றும் சொற்களஞ்சியம் கற்றுக்கொள்ளுங்கள்.'
-  },
-  {
-    icon: '✍️',
-    title: 'ஊடாடும் பயிற்சிகள்',
-    description: 'பல்வேறு பயிற்சிகள் மூலம் உங்கள் பிரெஞ்சு மொழித் திறனை வளர்த்துக்கொள்ளுங்கள்.'
-  },
-  {
-    icon: '📈',
-    title: 'உங்கள் முன்னேற்றம்',
-    description: 'உங்கள் கற்றல் முன்னேற்றத்தைக் கண்காணியுங்கள்.'
-  }
-];
-
 export function getLevel(code) {
   return levels.find((item) => item.level === code) ?? null;
 }

@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import SpeakButton from '../SpeakButton';
 import { buildOrdering, checkAnswer } from '../../lib/exercises';
+import { ExerciseFeedback, ExerciseProgress, PracticeDone } from './ExerciseFeedback';
+import { outcomeOf } from '../../lib/exercise-outcome';
+import { useReviewRecorder } from '../../hooks/useReviewRecorder';
 
 // Remettre les mots d'une phrase dans l'ordre (toucher un mot pour l'ajouter ou le retirer).
 function Ordering({ vocabulary, onRestart }) {
@@ -9,14 +12,10 @@ function Ordering({ vocabulary, onRestart }) {
   const [picked, setPicked] = useState([]); // ids des mots choisis, dans l'ordre
   const [result, setResult] = useState(null);
   const [score, setScore] = useState(0);
+  const recordMistake = useReviewRecorder();
 
   if (index >= questions.length) {
-    return (
-      <div className="practice-done" role="status">
-        <p>🎉 மதிப்பெண்: {score} / {questions.length}</p>
-        <button type="button" className="secondary-button" onClick={onRestart}>புதிய சுற்று</button>
-      </div>
-    );
+    return <PracticeDone score={score} total={questions.length} onRestart={onRestart} />;
   }
 
   const question = questions[index];
@@ -28,6 +27,7 @@ function Ordering({ vocabulary, onRestart }) {
     const outcome = checkAnswer(sentence, question.answer);
     setResult(outcome);
     if (outcome !== 'wrong') setScore((s) => s + 1);
+    else recordMistake({ fr: question.answer, ta: question.ta, wrong: sentence });
   }
 
   function next() {
@@ -38,7 +38,7 @@ function Ordering({ vocabulary, onRestart }) {
 
   return (
     <div className="ordering">
-      <p className="hint">{index + 1} / {questions.length} · சொற்களைச் சரியான வரிசையில் அமையுங்கள்:</p>
+      <ExerciseProgress value={index} total={questions.length}>சொற்களைச் சரியான வரிசையில் அமையுங்கள்:</ExerciseProgress>
       <p className="typing-prompt">{question.ta}</p>
       <div className="ordering-answer" aria-label="உங்கள் வாக்கியம்" aria-live="polite">
         {picked.length === 0 && <span className="hint">…</span>}
@@ -58,12 +58,12 @@ function Ordering({ vocabulary, onRestart }) {
         ))}
       </div>
       {result && (
-        <p className={`hint ${result === 'wrong' ? 'error' : 'success'}`} role="status">
+        <ExerciseFeedback outcome={outcomeOf(result)}>
           {result === 'wrong' ? '✗ சரியான வாக்கியம்:' : '✓ சரி!'} <strong lang="fr">{question.answer}</strong> <SpeakButton text={question.answer} />
-        </p>
+        </ExerciseFeedback>
       )}
       {result ? (
-        <button type="button" className="secondary-button" onClick={next}>அடுத்தது →</button>
+        <button type="button" className="primary-button cta-button next-button" onClick={next}>அடுத்தது →</button>
       ) : (
         <button type="button" className="primary-button" disabled={!complete} onClick={check}>சரிபார்</button>
       )}
