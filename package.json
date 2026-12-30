@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "check:content": "node scripts/check-content.mjs",
     "build:index": "node scripts/build-lesson-index.mjs",
+    "review:sheets": "node scripts/review-sheets.mjs",
     "build:glossary": "node scripts/build-glossary.mjs",
     "build:lexique": "node scripts/build-lexique.mjs",
     "audio:generate": "node scripts/generate-audio.mjs",

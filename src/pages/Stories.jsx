@@ -8,7 +8,8 @@ import TamilText from '../components/TamilText';
 import ReportError from '../components/ReportError';
 import { ExerciseFeedback } from '../components/practice/ExerciseFeedback';
 import { shuffle } from '../lib/placement';
-import { getStory, nextStory, STORIES, storyText } from '../lib/stories';
+import { getStory, isScene, nextStory, STORIES, storyText } from '../lib/stories';
+import { SceneOrder, StoryListen, StoryModeTabs, StoryRepeat } from '../components/stories/StoryModes';
 import NotFound from './NotFound';
 
 // Histoires graduées : la liste (/histoires) et la lecture d'une histoire (/histoires/:id).
@@ -38,6 +39,7 @@ function StoryList() {
                   <strong lang="fr">{story.title.fr}</strong>
                   <span>{story.title.ta}</span>
                   <small>{story.sentences.length} வாக்கியங்கள் · 3 கேள்விகள்</small>
+                  {isScene(story) && <small className="story-scene-tag">🖼️ படக் காட்சி</small>}
                 </Link>
               </li>
             ))}
@@ -49,7 +51,9 @@ function StoryList() {
 }
 
 function StoryReader({ story }) {
+  const [mode, setMode] = useState('lire');
   const [showAll, setShowAll] = useState(false);
+  const scene = isScene(story);
   const [shown, setShown] = useState(() => new Set());
   const next = nextStory(story);
 
@@ -77,6 +81,12 @@ function StoryReader({ story }) {
         </div>
       </header>
 
+      <StoryModeTabs mode={mode} onChange={setMode} />
+
+      {mode === 'ecouter' && <StoryListen story={story} />}
+      {mode === 'repeter' && <StoryRepeat story={story} />}
+
+      {mode === 'lire' && (
       <section className="lesson-block story-text" aria-label="கதை">
         <p className="hint small">💡 முதலில் பிரெஞ்சில் மட்டும் படியுங்கள். தெரியாத சொல்லைத் தொடுங்கள்; பிறகு தேவைப்பட்டால் «தமிழ்» பொத்தானை அழுத்துங்கள்.</p>
         <button type="button" className="secondary-button" aria-pressed={showAll} onClick={() => setShowAll((value) => !value)}>
@@ -88,6 +98,7 @@ function StoryReader({ story }) {
             return (
               <li key={sentence.fr}>
                 <span className="story-line-fr">
+                  {sentence.img && <span className="story-line-img" aria-hidden="true">{sentence.img}</span>}
                   <SpeakButton text={sentence.fr} />
                   <SpeakableText text={sentence.fr} />
                 </span>
@@ -102,6 +113,9 @@ function StoryReader({ story }) {
           })}
         </ol>
       </section>
+      )}
+
+      {scene && <SceneOrder story={story} />}
 
       <section className="lesson-block story-note">
         <h3>📌 கவனியுங்கள்</h3>

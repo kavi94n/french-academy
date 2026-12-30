@@ -1,15 +1,26 @@
 import SpeakableText from '../SpeakableText';
 import SpeakButton from '../SpeakButton';
 import TamilText from '../TamilText';
+import { isPublished, lessonStatus, STATUS_LABELS } from '../../lib/content-status';
 
 // Rubriques du format complet (data/enrichments/<niveau>.js). Chaque rubrique n'apparaît que si la
 // leçon la contient : les leçons non encore enrichies s'affichent comme avant.
 
-export function DraftNotice({ lesson }) {
-  if (!lesson.draft) return null;
+// Mention de relecture (circuit brouillon → relu → validé → publié, voir data/review-status.js) :
+// absente seulement pour une leçon publiée.
+export function DraftNotice({ lesson, level }) {
+  const status = lessonStatus(level ?? '', lesson);
+  if (isPublished(status)) return null;
+  if (status === 'brouillon') {
+    return (
+      <p className="draft-notice" role="note">
+        📝 வரைவுப் பாடம்: தமிழ் ஆசிரியரின் சரிபார்ப்புக்குக் காத்திருக்கிறது.
+      </p>
+    );
+  }
   return (
     <p className="draft-notice" role="note">
-      📝 வரைவுப் பாடம்: தமிழ் ஆசிரியரின் சரிபார்ப்புக்குக் காத்திருக்கிறது.
+      🔎 சரிபார்ப்பு நடைபெறுகிறது ({STATUS_LABELS[status].ta} · <span lang="fr">{STATUS_LABELS[status].fr}</span>): விரைவில் வெளியிடப்படும்.
     </p>
   );
 }

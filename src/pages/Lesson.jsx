@@ -7,6 +7,7 @@ import TamilNotes from '../components/TamilNotes';
 import GradedExercises from '../components/lesson/GradedExercises';
 import { LessonStep, LessonStepBar } from '../components/lesson/LessonSteps';
 import { Comparison, ConversationTips, Details, DraftNotice, Examples, Objectives, RulesAndFormation, Summary } from '../components/lesson/LessonParts';
+import { Checkpoint, Guided, SentenceBuilding, Situation } from '../components/lesson/LessonExtras';
 import Quiz from '../components/Quiz';
 import SpeakableText from '../components/SpeakableText';
 import SpeakButton from '../components/SpeakButton';
@@ -149,7 +150,7 @@ function LessonView({ niveau, lesson }) {
           <TextSizeControl />
           <EasyReadingToggle />
         </div>
-        <DraftNotice lesson={lesson} />
+        <DraftNotice lesson={lesson} level={niveau} />
       </header>
 
       <LessonStepBar />
@@ -206,8 +207,11 @@ function LessonView({ niveau, lesson }) {
       </LessonStep>
 
       <LessonStep id="practice">
+      <Guided lesson={lesson} />
       <Practice vocabulary={lesson.vocabulary} />
       <GradedExercises exercises={lesson.exercises} />
+      <SentenceBuilding lesson={lesson} level={niveau} />
+      <Situation lesson={lesson} />
       </LessonStep>
 
       <LessonStep id="quiz">
@@ -232,6 +236,7 @@ function LessonView({ niveau, lesson }) {
         )}
       </section>
 
+      <Checkpoint lesson={lesson} />
       <Summary lesson={lesson} />
       <ConversationTips lesson={lesson} />
       </LessonStep>
