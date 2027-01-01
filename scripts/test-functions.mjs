@@ -297,6 +297,26 @@ describe('tuteur : module partagé et outil de comparaison (aucun appel)', () =>
     assert.ok(source.indexOf('consume_tutor_message', source.indexOf('body.mode === "correct"')) < source.indexOf('correctionRequest'), 'quota vérifié avant l’appel au modèle');
   });
 
+  test('explications tamoules pré-écrites : règles relisibles et correspondance avec la phrase', async () => {
+    const c = await import('../supabase/functions/_shared/correction.ts');
+    const data = JSON.parse(read('supabase/functions/_shared/tamil-explanations.json'));
+    assert.ok(data.rules.length >= 10, 'jeu de règles de départ');
+    for (const rule of data.rules) {
+      assert.ok(rule.wrong && rule.right && rule.explanation_ta && rule.example_fr, JSON.stringify(rule));
+      assert.match(rule.explanation_ta, /[\u0B80-\u0BFF]/, `explication en écriture tamoule : ${rule.wrong}`);
+    }
+    const hit = c.matchExplanation(data.rules, 'Je suis allé au travail hier avec le voiture', 'Je suis allé au travail hier avec la voiture');
+    assert.equal(hit.example_fr, 'La voiture est rouge.');
+    assert.match(hit.explanation_ta, /voiture/);
+    assert.match(c.matchExplanation(data.rules, 'Je ai faim.', 'J’ai faim.').explanation_ta, /[\u0B80-\u0BFF]/);
+    assert.match(c.matchExplanation(data.rules, 'elle est content', 'elle est contente').explanation_ta, /[\u0B80-\u0BFF]/, 'sans accents ni casse');
+    assert.equal(c.matchExplanation(data.rules, 'Je suis content.', 'Je suis content.'), null, 'aucune règle : on garde le modèle');
+    assert.equal(c.matchExplanation(data.rules, 'Je suis allé au marché.', 'Je suis allé au marché.'), null, 'pas de mot faux : pas de règle');
+    const source = read('supabase/functions/ai-tutor/index.ts');
+    assert.match(source, /tamil-explanations\.json/);
+    assert.match(source, /matchExplanation\(tamilExplanations\.rules/);
+  });
+
   test('simulations orales : rôle choisi dans une liste fermée', async () => {
     const { SCENARIOS, systemPrompt } = await import('../supabase/functions/_shared/tutor.ts');
     assert.deepEqual(Object.keys(SCENARIOS).sort(), ['administration', 'aeroport', 'entretien', 'gare', 'medecin', 'prefecture', 'quotidien', 'restaurant', 'travail']);

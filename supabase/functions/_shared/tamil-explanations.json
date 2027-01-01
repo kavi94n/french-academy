@@ -1,0 +1,101 @@
+{
+  "note": "Explications tamoules pré-écrites pour les erreurs fréquentes, utilisées par le mode « correct » de ai-tutor quand la phrase de l'élève correspond à une règle. À RELIRE et corriger par un enseignant de FLE tamoulophone avant la publication. Champs : wrong = ce que dit l'élève (reconnu sans accents ni ponctuation), right = la forme correcte qui doit apparaître dans la correction, explanation_ta = explication en tamoul, example_fr = exemple en français avec la même règle.",
+  "rules": [
+    {
+      "wrong": "Je ne aime pas.",
+      "right": "Je n’aime pas.",
+      "explanation_ta": "உயிரெழுத்துக்கு முன் ne → n’. Je n’aime pas.",
+      "example_fr": "Je n’aime pas le café."
+    },
+    {
+      "wrong": "Je pas parle anglais.",
+      "right": "Je ne parle pas anglais.",
+      "explanation_ta": "மறுப்பு (négation) : ne + வினை + pas, வினையைச் சுற்றி. Je ne parle pas anglais.",
+      "example_fr": "Il ne mange pas de viande."
+    },
+    {
+      "wrong": "Je ai faim.",
+      "right": "J’ai faim.",
+      "explanation_ta": "உயிரெழுத்துக்கு முன் je → j’. J’ai faim.",
+      "example_fr": "J’ai froid."
+    },
+    {
+      "wrong": "Je suis vingt ans.",
+      "right": "J’ai vingt ans.",
+      "explanation_ta": "வயதுக்கு avoir (வைத்திரு) பயன்படுத்த வேண்டும்: J’ai vingt ans.",
+      "example_fr": "J’ai froid."
+    },
+    {
+      "wrong": "Je mangé.",
+      "right": "J’ai mangé.",
+      "explanation_ta": "passé composé-க்கு துணை வினை (auxiliaire) avoir கட்டாயம்: J’ai mangé.",
+      "example_fr": "J’ai mangé hier."
+    },
+    {
+      "wrong": "J’ai allé au marché.",
+      "right": "Je suis allé au marché.",
+      "explanation_ta": "aller, venir, partir போன்ற வினைகள் être (இரு) எடுக்கும்: Je suis allé au marché.",
+      "example_fr": "Je suis allé au travail."
+    },
+    {
+      "wrong": "Suis étudiant.",
+      "right": "Je suis étudiant.",
+      "explanation_ta": "பிரெஞ்சில் பிரதிப்பெயர் (pronom) je கட்டாயம்: Je suis étudiant.",
+      "example_fr": "Je suis fatigué."
+    },
+    {
+      "wrong": "Je étudiant.",
+      "right": "Je suis étudiant.",
+      "explanation_ta": "être (இரு) விடுபடக் கூடாது: Je suis étudiant.",
+      "example_fr": "Je suis fatigué."
+    },
+    {
+      "wrong": "Tu es mon professeur.",
+      "right": "Vous êtes mon professeur.",
+      "explanation_ta": "மரியாதைக்கு vous — தமிழின் நீங்கள் போல. Vous êtes mon professeur.",
+      "example_fr": "Vous parlez français ?"
+    },
+    {
+      "wrong": "J’aime café.",
+      "right": "J’aime le café.",
+      "explanation_ta": "பெயர்ச்சொல்லுக்கு முன் article (le, la, les…) கட்டாயம்: J’aime le café.",
+      "example_fr": "J’aime le thé."
+    },
+    {
+      "wrong": "le table",
+      "right": "la table",
+      "explanation_ta": "table பெண்பால் (féminin) — பாலைச் சொல்லோடு சேர்த்தே மனப்பாடம் செய்யுங்கள்: la table.",
+      "example_fr": "La table est grande."
+    },
+    {
+      "wrong": "le voiture",
+      "right": "la voiture",
+      "explanation_ta": "voiture பெண்பால் (féminin): la voiture.",
+      "example_fr": "La voiture est rouge."
+    },
+    {
+      "wrong": "la problème",
+      "right": "le problème",
+      "explanation_ta": "-e முடிவு எப்போதும் பெண்பால் அல்ல. problème ஆண்பால் (masculin): le problème.",
+      "example_fr": "Le problème est difficile."
+    },
+    {
+      "wrong": "un étudiante",
+      "right": "une étudiante",
+      "explanation_ta": "பெண்ணுக்கு une (féminin); ஆணுக்கு un étudiant (masculin).",
+      "example_fr": "Une étudiante en France."
+    },
+    {
+      "wrong": "une rouge voiture",
+      "right": "une voiture rouge",
+      "explanation_ta": "நிறம் (couleur) போன்ற பெயரடைகள் பெயர்ச்சொல்லுக்குப் பின் வரும்: une voiture rouge.",
+      "example_fr": "Une voiture rouge."
+    },
+    {
+      "wrong": "Elle est content.",
+      "right": "Elle est contente.",
+      "explanation_ta": "elle பெண்பால் (féminin) — பெயரடைக்கு -e சேர்க்க வேண்டும்: elle est contente.",
+      "example_fr": "La fille est contente."
+    }
+  ]
+}

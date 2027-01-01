@@ -62,6 +62,25 @@ export function cleanCorrection(raw: Record<string, unknown> | null, sentence: s
   return { has_error: true, original: sentence, corrected, explanation_ta: explanation, example_fr: example, reply_fr: reply };
 }
 
+export type TamilRule = { wrong: string; right: string; explanation_ta: string; example_fr: string };
+
+// Explication tamoule pré-écrite (tamil-explanations.json) si la phrase de l'élève contient le mot
+// faux « wrong » ET que la correction du modèle contient la forme correcte « right ».
+// Comparaison sans accents, casse ni ponctuation, comme pour la reconnaissance vocale.
+export function matchExplanation(rules: TamilRule[], original: string, corrected: string): { explanation_ta: string; example_fr: string } | null {
+  const said = plain(original);
+  const fixed = plain(corrected);
+  for (const rule of Array.isArray(rules) ? rules : []) {
+    const wrong = plain(text(rule?.wrong, 200));
+    const right = plain(text(rule?.right, 200));
+    if (wrong && right && said.includes(wrong) && fixed.includes(right)) {
+      const explanation = text(rule.explanation_ta, 500);
+      if (explanation) return { explanation_ta: explanation, example_fr: text(rule.example_fr, 300) };
+    }
+  }
+  return null;
+}
+
 // Message de secours après le second JSON invalide : la conversation continue sans planter.
 export function fallbackCorrection(sentence: string): CorrectionReply {
   return {

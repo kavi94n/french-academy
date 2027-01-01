@@ -10,7 +10,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders as buildCors, isAllowedOrigin, parseAllowedOrigins } from "../_shared/cors.ts";
 import { cleanReply, earlyFrench, frenchAfter, LEVELS, openingOf, parseReply, sanitizeHistory, SCENARIOS, systemPrompt, TUTOR_EFFORT, TUTOR_MAX_TOKENS } from "../_shared/tutor.ts";
 import { checkSystemPrompt, cleanCheck, cleanWrite, extractJson, validateCheck, validateWrite, writeSystemPrompt } from "../_shared/checker.ts";
-import { cleanCorrection, correctionSystemPrompt, fallbackCorrection, validateCorrection, type CorrectionReply } from "../_shared/correction.ts";
+import { cleanCorrection, correctionSystemPrompt, fallbackCorrection, matchExplanation, validateCorrection, type CorrectionReply } from "../_shared/correction.ts";
+import tamilExplanations from "../_shared/tamil-explanations.json" with { type: "json" };
 
 const ALLOWED_ORIGINS = parseAllowedOrigins(Deno.env.get("ALLOWED_ORIGINS"));
 
@@ -138,6 +139,12 @@ Deno.serve(async (req) => {
         const { code, status } = errorCode(error);
         return json({ error: code }, status);
       }
+    }
+    // Erreur connue (article, pronom, passé composé…) : l'explication tamoule pré-écrite, relisable
+    // dans tamil-explanations.json, remplace celle du modèle. Sinon on garde la réponse du modèle.
+    if (correction?.has_error) {
+      const known = matchExplanation(tamilExplanations.rules, correction.original, correction.corrected);
+      if (known) correction = { ...correction, ...known };
     }
     return json(correction ?? fallbackCorrection(payload.sentence));
   }
