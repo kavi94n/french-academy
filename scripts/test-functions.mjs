@@ -263,6 +263,60 @@ describe('tuteur : module partagé et outil de comparaison (aucun appel)', () =>
     assert.ok(source.indexOf('consume_tutor_message', source.indexOf('body.mode === "check"')) < source.indexOf('anthropic.beta.messages.create', source.indexOf('body.mode === "check"')), 'quota vérifié avant l’appel au modèle');
   });
 
+  test('correction d’une phrase : JSON validé, pas d’erreur inventée, message de secours', async () => {
+    const c = await import('../supabase/functions/_shared/correction.ts');
+    assert.deepEqual(c.validateCorrection({ level: 'A2', sentence: ' Je  suis allé au travail avec le voiture ' }),
+      { level: 'A2', sentence: 'Je suis allé au travail avec le voiture' });
+    assert.equal(c.validateCorrection({ level: 'A1' }), null, 'phrase obligatoire');
+    assert.equal(c.validateCorrection({ sentence: 'x'.repeat(1001) }), null, 'phrase trop longue');
+    assert.equal(c.validateCorrection({ sentence: 'Bonjour', level: 'C2' }).level, 'A1', 'niveau inconnu remplacé par A1');
+    const wrong = c.cleanCorrection({ has_error: true, original: 'x', corrected: 'Je suis allé au travail avec la voiture',
+      explanation_ta: '« voiture » est féminin (la).', example_fr: 'La voiture est rouge.',
+      reply_fr: 'On dit « la voiture ». Et toi, comment tu vas au travail ?' }, 'Je suis allé au travail avec le voiture');
+    assert.equal(wrong.has_error, true);
+    assert.equal(wrong.corrected, 'Je suis allé au travail avec la voiture');
+    assert.equal(wrong.explanation_ta, '« voiture » est féminin (la).');
+    assert.deepEqual(c.cleanCorrection({ has_error: false, corrected: 'importe quoi', explanation_ta: 'x', example_fr: 'y', reply_fr: 'Bien ! Et toi ?' }, 'Je suis content.'),
+      { has_error: false, original: 'Je suis content.', corrected: 'Je suis content.', explanation_ta: '', example_fr: '', reply_fr: 'Bien ! Et toi ?' },
+      'phrase correcte : aucune erreur inventée');
+    assert.equal(c.cleanCorrection({ has_error: true, corrected: 'Je suis content.', explanation_ta: 'x', example_fr: 'y', reply_fr: 'z' }, 'Je suis content.'), null, 'correction identique : invalide');
+    assert.equal(c.cleanCorrection({ has_error: true, corrected: 'Je suis allé au marché.', explanation_ta: 'x', example_fr: 'y', reply_fr: 'z' }, 'je suis alle au marche'), null, 'identique sans accents ni ponctuation');
+    assert.equal(c.cleanCorrection({ has_error: true, corrected: 'La voiture est rouge.', explanation_ta: '', example_fr: 'x', reply_fr: 'y' }, 'Le voiture'), null, 'explication tamoule obligatoire');
+    assert.equal(c.cleanCorrection({ has_error: true, corrected: 'La voiture est rouge.', explanation_ta: 'x', example_fr: '', reply_fr: 'y' }, 'Le voiture'), null, 'exemple français obligatoire');
+    assert.equal(c.cleanCorrection({ has_error: true, corrected: 'La voiture est rouge.', explanation_ta: 'x', example_fr: 'y' }, 'Le voiture'), null, 'réponse sans question : invalide');
+    assert.equal(c.cleanCorrection(null, 'x'), null, 'JSON absent : invalide');
+    assert.equal(c.fallbackCorrection('Bonjour').has_error, false, 'secours : pas d’erreur inventée');
+    assert.match(c.fallbackCorrection('Bonjour').reply_fr, /répéter/);
+    assert.match(c.correctionSystemPrompt('A1'), /ONE JSON object only/);
+    assert.match(c.correctionSystemPrompt('A1'), /Never invent an error/);
+    assert.match(c.correctionSystemPrompt('A1'), /Tamil script/);
+    const source = read('supabase/functions/ai-tutor/index.ts');
+    assert.match(source, /body\.mode === "correct"/);
+    assert.match(source, /attempt < 2/, 'un seul nouvel essai');
+    assert.match(source, /fallbackCorrection\(payload\.sentence\)/, 'message de secours après le second échec');
+    assert.ok(source.indexOf('consume_tutor_message', source.indexOf('body.mode === "correct"')) < source.indexOf('correctionRequest'), 'quota vérifié avant l’appel au modèle');
+  });
+
+  test('explications tamoules pré-écrites : règles relisibles et correspondance avec la phrase', async () => {
+    const c = await import('../supabase/functions/_shared/correction.ts');
+    const data = JSON.parse(read('supabase/functions/_shared/tamil-explanations.json'));
+    assert.ok(data.rules.length >= 10, 'jeu de règles de départ');
+    for (const rule of data.rules) {
+      assert.ok(rule.wrong && rule.right && rule.explanation_ta && rule.example_fr, JSON.stringify(rule));
+      assert.match(rule.explanation_ta, /[\u0B80-\u0BFF]/, `explication en écriture tamoule : ${rule.wrong}`);
+    }
+    const hit = c.matchExplanation(data.rules, 'Je suis allé au travail hier avec le voiture', 'Je suis allé au travail hier avec la voiture');
+    assert.equal(hit.example_fr, 'La voiture est rouge.');
+    assert.match(hit.explanation_ta, /voiture/);
+    assert.match(c.matchExplanation(data.rules, 'Je ai faim.', 'J’ai faim.').explanation_ta, /[\u0B80-\u0BFF]/);
+    assert.match(c.matchExplanation(data.rules, 'elle est content', 'elle est contente').explanation_ta, /[\u0B80-\u0BFF]/, 'sans accents ni casse');
+    assert.equal(c.matchExplanation(data.rules, 'Je suis content.', 'Je suis content.'), null, 'aucune règle : on garde le modèle');
+    assert.equal(c.matchExplanation(data.rules, 'Je suis allé au marché.', 'Je suis allé au marché.'), null, 'pas de mot faux : pas de règle');
+    const source = read('supabase/functions/ai-tutor/index.ts');
+    assert.match(source, /tamil-explanations\.json/);
+    assert.match(source, /matchExplanation\(tamilExplanations\.rules/);
+  });
+
   test('simulations orales : rôle choisi dans une liste fermée', async () => {
     const { SCENARIOS, systemPrompt } = await import('../supabase/functions/_shared/tutor.ts');
     assert.deepEqual(Object.keys(SCENARIOS).sort(), ['administration', 'aeroport', 'entretien', 'gare', 'medecin', 'prefecture', 'quotidien', 'restaurant', 'travail']);

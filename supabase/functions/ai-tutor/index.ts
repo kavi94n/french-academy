@@ -10,6 +10,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders as buildCors, isAllowedOrigin, parseAllowedOrigins } from "../_shared/cors.ts";
 import { cleanReply, earlyFrench, frenchAfter, LEVELS, openingOf, parseReply, sanitizeHistory, SCENARIOS, systemPrompt, TUTOR_EFFORT, TUTOR_MAX_TOKENS } from "../_shared/tutor.ts";
 import { checkSystemPrompt, cleanCheck, cleanWrite, extractJson, validateCheck, validateWrite, writeSystemPrompt } from "../_shared/checker.ts";
+import { cleanCorrection, correctionSystemPrompt, fallbackCorrection, matchExplanation, validateCorrection, type CorrectionReply } from "../_shared/correction.ts";
+import tamilExplanations from "../_shared/tamil-explanations.json" with { type: "json" };
 
 const ALLOWED_ORIGINS = parseAllowedOrigins(Deno.env.get("ALLOWED_ORIGINS"));
 
@@ -67,7 +69,7 @@ Deno.serve(async (req) => {
   const { data: userData, error: userError } = await supabase.auth.getUser();
   if (userError || !userData.user) return json({ error: "Not authenticated" }, 401);
 
-  let body: { messages?: unknown; level?: unknown; topic?: unknown; stream?: unknown; mode?: unknown; scenario?: unknown; check?: unknown };
+  let body: { messages?: unknown; level?: unknown; topic?: unknown; stream?: unknown; mode?: unknown; scenario?: unknown; check?: unknown; sentence?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -104,6 +106,47 @@ Deno.serve(async (req) => {
       const { code, status } = errorCode(error);
       return json({ error: code }, status);
     }
+  }
+
+  // Correction d'une phrase : un JSON validé (has_error, original, corrected, explanation_ta,
+  // example_fr, reply_fr). Un seul nouvel essai si le JSON est invalide, puis un message de secours.
+  // Le quota n'est consommé qu'une fois, pour les deux essais.
+  if (body.mode === "correct") {
+    const payload = validateCorrection(body);
+    if (!payload) return json({ error: "invalid_request" }, 400);
+    const { data: correctionUsage, error: correctionUsageError } = await supabase.rpc("consume_tutor_message");
+    if (correctionUsageError) return json({ error: "usage_check_failed" }, 500);
+    const correctionQuota = Array.isArray(correctionUsage) ? correctionUsage[0] : correctionUsage;
+    if (!correctionQuota?.allowed) {
+      return json({ error: "daily_limit", used: correctionQuota?.used ?? 0, daily_limit: correctionQuota?.daily_limit ?? 0 }, 429);
+    }
+    const correctionRequest = {
+      model: MODEL,
+      max_tokens: TUTOR_MAX_TOKENS,
+      output_config: { effort: TUTOR_EFFORT },
+      ...FALLBACK_OPTIONS,
+      system: correctionSystemPrompt(payload.level),
+      messages: [{ role: "user" as const, content: JSON.stringify({ sentence: payload.sentence }) }],
+    };
+    let correction: CorrectionReply | null = null;
+    for (let attempt = 0; attempt < 2 && !correction; attempt++) {
+      try {
+        const response = await anthropic.beta.messages.create(correctionRequest);
+        if (response.stop_reason === "refusal") return json({ error: "refused" }, 422);
+        const raw = extractJson(response.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("\n"));
+        correction = cleanCorrection(raw, payload.sentence);
+      } catch (error) {
+        const { code, status } = errorCode(error);
+        return json({ error: code }, status);
+      }
+    }
+    // Erreur connue (article, pronom, passé composé…) : l'explication tamoule pré-écrite, relisable
+    // dans tamil-explanations.json, remplace celle du modèle. Sinon on garde la réponse du modèle.
+    if (correction?.has_error) {
+      const known = matchExplanation(tamilExplanations.rules, correction.original, correction.corrected);
+      if (known) correction = { ...correction, ...known };
+    }
+    return json(correction ?? fallbackCorrection(payload.sentence));
   }
 
   const messages = sanitizeHistory(body.messages);
